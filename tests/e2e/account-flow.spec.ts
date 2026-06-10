@@ -54,7 +54,7 @@ test.describe("SQ-002 account entry flow", () => {
     await expect(page.getByRole("button", { name: /github/i })).toBeVisible();
     await expect(page.getByLabel(/email/i)).toBeVisible();
     await expect(
-      page.getByRole("button", { name: /send sign-in link/i }),
+      page.getByRole("button", { name: /send email link instead/i }),
     ).toBeVisible();
   });
 
@@ -71,12 +71,12 @@ test.describe("SQ-002 account entry flow", () => {
   }) => {
     await page.goto("/signin");
 
-    const email = page.getByLabel(/email/i);
+    const email = page.getByLabel(/email address/i);
 
     await expect(email).toHaveAttribute("type", "email");
 
     await email.fill("not-an-email");
-    await page.getByRole("button", { name: /send sign-in link/i }).click();
+    await page.getByRole("button", { name: /^create account$/i }).click();
 
     await expect(page.getByText(/enter a valid email address/i)).toBeVisible();
   });
@@ -97,7 +97,7 @@ test.describe("SQ-003 email password auth", () => {
     await page.goto("/signin");
 
     await expect(
-      page.getByRole("heading", { name: /create an account/i }),
+      page.getByRole("heading", { name: /^create an account$/i }),
     ).toBeVisible();
     await expect(
       page.getByText(/create an account with email and password/i),
