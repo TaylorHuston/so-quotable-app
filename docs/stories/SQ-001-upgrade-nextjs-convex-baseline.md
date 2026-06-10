@@ -31,6 +31,7 @@ Primary:
 - `package-lock.json`
 - `next.config.ts`
 - `eslint.config.mjs`
+- `tailwind.config.ts`
 - `components/ConvexClientProvider.tsx`
 - `middleware.ts`
 - `convex/auth.ts`
@@ -73,3 +74,4 @@ Manual:
 - ESLint is intentionally held below latest `10.4.1` because dependencies bundled with `eslint-config-next@16.2.9`, including React/import/a11y ESLint plugins, do not all accept ESLint 10 yet.
 - `@auth/core` is set to `0.41.2` to satisfy `@convex-dev/auth@0.0.94`; npm's `latest` dist tag reports `0.34.3` even though `0.41.2` is published and required by the peer range.
 - `npm audit` reports a moderate advisory through Next.js' bundled PostCSS. The available audit fix points to an old Next.js 9 release, so this remains a framework-upstream caveat while using the latest stable Next.js.
+- Phase 2 replaced `next lint` with `eslint .`, migrated `eslint.config.mjs` to the native Next.js 16 flat config exports, ignored generated Convex files, converted Tailwind's plugin import to ESM, and named the Convex auth config default export.
