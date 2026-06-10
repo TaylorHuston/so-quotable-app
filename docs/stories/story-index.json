@@ -1,0 +1,535 @@
+{
+  "schema_version": 1,
+  "source": "docs/stories/*.md",
+  "generated_by": ".agents/skills/story-plan/scripts/story-index.mjs",
+  "stories": [
+    {
+      "id": "SQ-001",
+      "title": "Upgrade Next.js And Convex Baseline",
+      "status": "implemented",
+      "path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+      "implemented_by": [
+        "app/(splash)/layout.tsx",
+        "app/layout.tsx",
+        "app/product/layout.tsx",
+        "app/signin/page.tsx",
+        "components/ConvexClientProvider.tsx",
+        "convex/_generated/ai/guidelines.md",
+        "convex/auth.config.ts",
+        "convex/auth.ts",
+        "convex/http.ts",
+        "convex/messages.ts",
+        "convex/schema.ts",
+        "convex/tsconfig.json",
+        "convex/users.ts",
+        "eslint.config.mjs",
+        "next.config.ts",
+        "package-lock.json",
+        "package.json",
+        "proxy.ts",
+        "tailwind.config.ts",
+        "tsconfig.json"
+      ],
+      "verification_paths": [],
+      "verification_routes": [],
+      "verification_commands": [
+        "npm run build",
+        "npm run lint",
+        "npx convex dev --once"
+      ]
+    },
+    {
+      "id": "SQ-002",
+      "title": "Create Account From Homepage",
+      "status": "implemented",
+      "path": "docs/stories/SQ-002-create-account-from-homepage.md",
+      "implemented_by": [
+        "app/(splash)/GetStarted/GetStarted.tsx",
+        "app/(splash)/layout.tsx",
+        "app/(splash)/page.tsx",
+        "app/generator/page.tsx",
+        "app/layout.tsx",
+        "app/signin/page.tsx",
+        "components/ConvexClientProvider.tsx",
+        "components/ui/button.tsx",
+        "components/ui/input.tsx",
+        "convex/_generated/ai/guidelines.md",
+        "convex/_generated/api.d.ts",
+        "convex/auth.config.ts",
+        "convex/auth.ts",
+        "convex/http.ts",
+        "convex/schema.ts",
+        "convex/testAuthCleanup.ts",
+        "convex/users.ts",
+        "next.config.ts",
+        "package.json",
+        "playwright.config.ts",
+        "proxy.ts",
+        "tests/e2e/account-flow.spec.ts"
+      ],
+      "verification_paths": [
+        "tests/e2e/account-flow.spec.ts"
+      ],
+      "verification_routes": [
+        "/generator",
+        "/signin"
+      ],
+      "verification_commands": [
+        "git diff --check",
+        "npm run build",
+        "npm run lint",
+        "npm run test:e2e",
+        "npx convex dev --once"
+      ]
+    }
+  ],
+  "files": {
+    "app/(splash)/GetStarted/GetStarted.tsx": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "app/(splash)/layout.tsx": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "app/(splash)/page.tsx": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "app/generator/page.tsx": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "app/layout.tsx": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "app/product/layout.tsx": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      }
+    ],
+    "app/signin/page.tsx": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "components/ConvexClientProvider.tsx": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "components/ui/button.tsx": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "components/ui/input.tsx": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "convex/_generated/ai/guidelines.md": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "convex/_generated/api.d.ts": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "convex/auth.config.ts": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "convex/auth.ts": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "convex/http.ts": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "convex/messages.ts": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      }
+    ],
+    "convex/schema.ts": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "convex/testAuthCleanup.ts": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "convex/tsconfig.json": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      }
+    ],
+    "convex/users.ts": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "eslint.config.mjs": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      }
+    ],
+    "next.config.ts": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "package-lock.json": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      }
+    ],
+    "package.json": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "playwright.config.ts": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "proxy.ts": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "tailwind.config.ts": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      }
+    ],
+    "tests/e2e/account-flow.spec.ts": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "tsconfig.json": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "implemented"
+      }
+    ]
+  },
+  "routes": {
+    "/generator": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "/signin": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ]
+  },
+  "verification_commands": {
+    "git diff --check": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "npm run build": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "verified"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "npm run lint": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "verified"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "npm run test:e2e": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "npx convex dev --once": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "verified"
+      },
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ]
+  }
+}
