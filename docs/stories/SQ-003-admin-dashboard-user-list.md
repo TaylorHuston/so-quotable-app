@@ -1,0 +1,77 @@
+---
+id: SQ-003
+status: in_progress
+created: 2026-06-10
+modified: 2026-06-10
+last_verified:
+---
+
+# Admin Dashboard User List
+
+## Story
+
+As an admin,
+I want to navigate to `/admin` and see an admin dashboard with a list of user accounts,
+so that I can inspect who has access to So Quoteable before admin management tools are added.
+
+## Acceptance Criteria
+
+- An authenticated admin can navigate directly to `/admin`.
+- `/admin` renders an admin dashboard as the first screen, not a placeholder or marketing page.
+- The dashboard lists user accounts from the application user database.
+- Each listed account includes enough stable identity information to distinguish users, such as email address when available and user id when email is unavailable.
+- The current signed-in admin account is included in the list when it exists in the user table.
+- Non-admin authenticated users cannot see the dashboard or user account list.
+- Unauthenticated users who open `/admin` are redirected to the authentication UI.
+- Admin access is controlled by server-trusted user data, not by client-only state or route hiding.
+- The initial admin marker can be represented as a boolean flag on the user record unless implementation discovers a stronger local convention.
+- Empty and loading states are handled without crashing.
+- User account listing failures show a recoverable dashboard error state and do not expose partial sensitive details to unauthorized users.
+- Adding, editing, disabling, or deleting user accounts is out of scope for this story.
+
+## Implemented By
+
+Primary:
+
+- `app/admin/page.tsx`
+- `app/admin/AdminDashboard.tsx`
+- `app/admin/error.tsx`
+- `convex/schema.ts`
+- `convex/users.ts`
+- `proxy.ts`
+
+Supporting:
+
+- `components/ConvexClientProvider.tsx`
+- `components/ui/button.tsx`
+- `components/ui/card.tsx`
+- `convex/_generated/api.d.ts`
+- `convex/testAdmin.ts`
+- `tests/e2e/admin-dashboard.spec.ts`
+
+## Verified By
+
+| Type | Test / Scenario | Proves | Status |
+|---|---|---|---|
+| Automated | `tests/e2e/admin-dashboard.spec.ts` / `unauthenticated admin route redirects to sign-in` | Unauthenticated users who open `/admin` are redirected to `/signin`. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/admin-dashboard.spec.ts` / `authenticated non-admin cannot see the admin dashboard` | Authenticated non-admin users see an access-denied state and cannot see the admin dashboard, user list, or their email in the list. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/admin-dashboard.spec.ts` / `authenticated admin sees the admin dashboard and user list` | A flagged admin can open `/admin`, see the admin dashboard, and see their account email in the user list. | Passing locally on 2026-06-10 |
+| Manual | Local app with Convex and Next.js running; sign in as a seeded or flagged admin and open `/admin`. | Dashboard renders against live local services and includes user accounts from the user table. | Recommended smoke check |
+| Manual | Local app with Convex and Next.js running; sign in as a non-admin and open `/admin`. | The dashboard and user list remain hidden from non-admin users in a live browser session. | Recommended smoke check |
+| Manual | Force or observe a user-listing failure on `/admin`. | The recoverable dashboard error state appears without exposing partial sensitive details to unauthorized users. | Gap: no clean fault-injection path yet |
+
+## Verification Gaps
+
+- Production admin seeding or flagging workflow is TBD. Local/dev e2e setup uses a guarded SQ-003-only test helper in `convex/testAdmin.ts`.
+- Listing failure state is implemented with `app/admin/error.tsx`, but a forced listing-failure browser check remains manual until there is a clean fault-injection path.
+
+## Notes
+
+- Admin authorization uses an optional `isAdmin` boolean on the Convex Auth `users` document for the initial admin-only surface.
+- The initial dashboard lists user id, creation time, email, name, and admin marker only.
+- Local/dev SQ-003 browser verification passed on 2026-06-10 with `npm run test:e2e -- tests/e2e/admin-dashboard.spec.ts` and full `npm run test:e2e`.
+- If later stories add multiple admin capabilities, support roles, moderation, billing, or team administration, replace the boolean with a role or permission model rather than expanding ad hoc flags.
+- The admin dashboard should be a protected operational surface, not merely a hidden navigation link.
+- Planning signal: backend-developer for Convex user schema, server-side admin checks, and user listing query.
+- Planning signal: frontend-developer for `/admin` dashboard layout and user list states.
+- Planning signal: test-engineer for admin/non-admin route protection and provider-backed Playwright coverage.

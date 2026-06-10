@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "source": "docs/stories/*.md",
   "generated_by": ".agents/skills/story-plan/scripts/story-index.mjs",
   "stories": [
@@ -32,11 +32,7 @@
       ],
       "verification_paths": [],
       "verification_routes": [],
-      "verification_commands": [
-        "npm run build",
-        "npm run lint",
-        "npx convex dev --once"
-      ]
+      "verification_entries": []
     },
     {
       "id": "SQ-002",
@@ -74,12 +70,38 @@
         "/generator",
         "/signin"
       ],
-      "verification_commands": [
-        "git diff --check",
-        "npm run build",
-        "npm run lint",
-        "npm run test:e2e",
-        "npx convex dev --once"
+      "verification_entries": []
+    },
+    {
+      "id": "SQ-003",
+      "title": "Admin Dashboard User List",
+      "status": "in_progress",
+      "path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+      "implemented_by": [
+        "app/admin/AdminDashboard.tsx",
+        "app/admin/error.tsx",
+        "app/admin/page.tsx",
+        "components/ConvexClientProvider.tsx",
+        "components/ui/button.tsx",
+        "components/ui/card.tsx",
+        "convex/_generated/api.d.ts",
+        "convex/schema.ts",
+        "convex/testAdmin.ts",
+        "convex/users.ts",
+        "proxy.ts",
+        "tests/e2e/admin-dashboard.spec.ts"
+      ],
+      "verification_paths": [
+        "tests/e2e/admin-dashboard.spec.ts"
+      ],
+      "verification_routes": [
+        "/admin",
+        "/signin"
+      ],
+      "verification_entries": [
+        "authenticated admin sees the admin dashboard and user list",
+        "authenticated non-admin cannot see the admin dashboard",
+        "unauthenticated admin route redirects to sign-in"
       ]
     }
   ],
@@ -115,6 +137,33 @@
         "title": "Create Account From Homepage",
         "status": "implemented",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "app/admin/AdminDashboard.tsx": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      }
+    ],
+    "app/admin/error.tsx": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      }
+    ],
+    "app/admin/page.tsx": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       }
     ],
@@ -182,6 +231,13 @@
         "status": "implemented",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
+      },
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
       }
     ],
     "components/ui/button.tsx": [
@@ -190,6 +246,22 @@
         "title": "Create Account From Homepage",
         "status": "implemented",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      }
+    ],
+    "components/ui/card.tsx": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       }
     ],
@@ -224,6 +296,13 @@
         "title": "Create Account From Homepage",
         "status": "implemented",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       }
     ],
@@ -298,6 +377,22 @@
         "status": "implemented",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
+      },
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      }
+    ],
+    "convex/testAdmin.ts": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
       }
     ],
     "convex/testAuthCleanup.ts": [
@@ -331,6 +426,13 @@
         "title": "Create Account From Homepage",
         "status": "implemented",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       }
     ],
@@ -407,6 +509,13 @@
         "status": "implemented",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
+      },
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
       }
     ],
     "tailwind.config.ts": [
@@ -434,6 +543,22 @@
         "role": "verified"
       }
     ],
+    "tests/e2e/admin-dashboard.spec.ts": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "verified"
+      }
+    ],
     "tsconfig.json": [
       {
         "story_id": "SQ-001",
@@ -445,6 +570,15 @@
     ]
   },
   "routes": {
+    "/admin": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "verified"
+      }
+    ],
     "/generator": [
       {
         "story_id": "SQ-002",
@@ -461,73 +595,41 @@
         "status": "implemented",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
+      },
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "verified"
       }
     ]
   },
-  "verification_commands": {
-    "git diff --check": [
+  "verification_entries": {
+    "authenticated admin sees the admin dashboard and user list": [
       {
-        "story_id": "SQ-002",
-        "title": "Create Account From Homepage",
-        "status": "implemented",
-        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
       }
     ],
-    "npm run build": [
+    "authenticated non-admin cannot see the admin dashboard": [
       {
-        "story_id": "SQ-001",
-        "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
-        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
-        "role": "verified"
-      },
-      {
-        "story_id": "SQ-002",
-        "title": "Create Account From Homepage",
-        "status": "implemented",
-        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
       }
     ],
-    "npm run lint": [
+    "unauthenticated admin route redirects to sign-in": [
       {
-        "story_id": "SQ-001",
-        "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
-        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
-        "role": "verified"
-      },
-      {
-        "story_id": "SQ-002",
-        "title": "Create Account From Homepage",
-        "status": "implemented",
-        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
-        "role": "verified"
-      }
-    ],
-    "npm run test:e2e": [
-      {
-        "story_id": "SQ-002",
-        "title": "Create Account From Homepage",
-        "status": "implemented",
-        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
-        "role": "verified"
-      }
-    ],
-    "npx convex dev --once": [
-      {
-        "story_id": "SQ-001",
-        "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
-        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
-        "role": "verified"
-      },
-      {
-        "story_id": "SQ-002",
-        "title": "Create Account From Homepage",
-        "status": "implemented",
-        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
       }
     ]
