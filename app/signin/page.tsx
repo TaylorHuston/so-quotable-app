@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuthActions } from "@convex-dev/auth/react";
 import { GitHubLogoIcon } from "@radix-ui/react-icons";
+import { useRouter } from "next/navigation";
 import { toast, Toaster } from "sonner";
 import { useState } from "react";
 
@@ -91,6 +92,7 @@ export default function SignInPage() {
 
 function SignInWithPassword() {
   const { signIn } = useAuthActions();
+  const router = useRouter();
   const [mode, setMode] = useState<PasswordMode>("signUp");
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -138,14 +140,18 @@ function SignInWithPassword() {
           email: validation.email,
           password: validation.password,
           redirectTo: "/product",
-        }).catch(() => {
-          setIsSubmitting(false);
-          toast.error(
-            isSignUp
-              ? "Could not create that account. Try again."
-              : "Could not sign in with that email and password.",
-          );
-        });
+        })
+          .then(() => {
+            router.push("/product");
+          })
+          .catch(() => {
+            setIsSubmitting(false);
+            toast.error(
+              isSignUp
+                ? "Could not create that account. Try again."
+                : "Could not sign in with that email and password.",
+            );
+          });
       }}
       noValidate
     >

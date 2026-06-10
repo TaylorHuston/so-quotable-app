@@ -1,4 +1,25 @@
 import { expect, test } from "@playwright/test";
+import { ConvexHttpClient } from "convex/browser";
+import dotenv from "dotenv";
+import { api } from "../../convex/_generated/api";
+
+dotenv.config({ path: ".env.local" });
+
+const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL;
+
+function createConvexClient() {
+  if (!convexUrl) {
+    throw new Error("NEXT_PUBLIC_CONVEX_URL is required for auth cleanup");
+  }
+
+  return new ConvexHttpClient(convexUrl);
+}
+
+async function cleanupSq003Account(email: string) {
+  await createConvexClient().mutation(api.testAuthCleanup.cleanupSq003TestAccount, {
+    email,
+  });
+}
 
 test.describe("SQ-002 account entry flow", () => {
   test.afterEach(async ({ context, page }) => {
@@ -161,5 +182,51 @@ test.describe("SQ-003 email password auth", () => {
     await expect(
       page.getByLabel(/confirm password/i),
     ).not.toBeVisible();
+  });
+
+  test("password signup and returning login reach product", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed auth cleanup",
+    );
+
+    const email = `sq003-e2e+${Date.now()}-${test.info().workerIndex}@example.test`;
+    const password = "correct-horse-battery-staple";
+
+    await cleanupSq003Account(email);
+
+    try {
+      await page.goto("/signin");
+      await page.getByLabel(/email address/i).fill(email);
+      await page.getByLabel(/^password$/i).fill(password);
+      await page.getByLabel(/confirm password/i).fill(password);
+      await page.getByRole("button", { name: /^create account$/i }).click();
+
+      await expect(page).toHaveURL(/\/product$/);
+      await expect(page.getByRole("heading", { name: /^chat$/i })).toBeVisible();
+
+      await page.evaluate(() => {
+        window.localStorage.clear();
+        window.sessionStorage.clear();
+      });
+      await context.clearCookies();
+
+      await page.goto("/signin");
+      await page.getByRole("button", { name: /^sign in$/i }).click();
+      await page.getByLabel(/email address/i).fill(email);
+      await page.getByLabel(/^password$/i).fill(password);
+      await page.getByRole("button", { name: /^sign in$/i }).last().click();
+
+      await expect(page).toHaveURL(/\/product$/);
+      await expect(page.getByRole("heading", { name: /^chat$/i })).toBeVisible();
+
+      await page.goto("/signin");
+      await expect(page).toHaveURL(/\/product$/);
+    } finally {
+      await cleanupSq003Account(email);
+    }
   });
 });
