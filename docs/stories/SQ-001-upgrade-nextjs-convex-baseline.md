@@ -32,8 +32,9 @@ Primary:
 - `next.config.ts`
 - `eslint.config.mjs`
 - `tailwind.config.ts`
+- `tsconfig.json`
 - `components/ConvexClientProvider.tsx`
-- `middleware.ts`
+- `proxy.ts`
 - `convex/auth.ts`
 - `convex/auth.config.ts`
 - `convex/http.ts`
@@ -75,3 +76,4 @@ Manual:
 - `@auth/core` is set to `0.41.2` to satisfy `@convex-dev/auth@0.0.94`; npm's `latest` dist tag reports `0.34.3` even though `0.41.2` is published and required by the peer range.
 - `npm audit` reports a moderate advisory through Next.js' bundled PostCSS. The available audit fix points to an old Next.js 9 release, so this remains a framework-upstream caveat while using the latest stable Next.js.
 - Phase 2 replaced `next lint` with `eslint .`, migrated `eslint.config.mjs` to the native Next.js 16 flat config exports, ignored generated Convex files, converted Tailwind's plugin import to ESM, and named the Convex auth config default export.
+- Phase 3 migrated the deprecated Next.js `middleware.ts` convention to `proxy.ts`, preserving the Convex Auth redirect logic. Next.js also updated `tsconfig.json` for React automatic JSX and `.next/dev/types/**/*.ts`.
