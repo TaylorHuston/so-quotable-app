@@ -38,6 +38,7 @@ Primary:
 - `convex/auth.ts`
 - `convex/auth.config.ts`
 - `convex/http.ts`
+- `convex/tsconfig.json`
 
 Supporting:
 
@@ -77,3 +78,4 @@ Manual:
 - `npm audit` reports a moderate advisory through Next.js' bundled PostCSS. The available audit fix points to an old Next.js 9 release, so this remains a framework-upstream caveat while using the latest stable Next.js.
 - Phase 2 replaced `next lint` with `eslint .`, migrated `eslint.config.mjs` to the native Next.js 16 flat config exports, ignored generated Convex files, converted Tailwind's plugin import to ESM, and named the Convex auth config default export.
 - Phase 3 migrated the deprecated Next.js `middleware.ts` convention to `proxy.ts`, preserving the Convex Auth redirect logic. Next.js also updated `tsconfig.json` for React automatic JSX and `.next/dev/types/**/*.ts`.
+- Phase 4 added Node types to `convex/tsconfig.json` so Convex typechecking recognizes `process.env.CONVEX_SITE_URL` in `convex/auth.config.ts`; `npx convex dev --once` passes with no generated-file churn.
