@@ -1,0 +1,75 @@
+---
+id: SQ-001
+status: in_progress
+created: 2026-06-10
+modified: 2026-06-10
+last_verified:
+---
+
+# Upgrade Next.js And Convex Baseline
+
+## Story
+
+As a developer working on So Quoteable,
+I want the app upgraded to the latest compatible Next.js and Convex stack,
+so that future feature work starts from a current, supported framework baseline.
+
+## Acceptance Criteria
+
+- The application uses the latest stable compatible versions of Next.js and Convex available at implementation time.
+- Related framework packages are reviewed and updated as needed, including React, React DOM, `eslint-config-next`, and `@convex-dev/auth`.
+- The lint command is compatible with the selected Next.js version and does not rely on removed `next lint` behavior.
+- Next.js configuration, middleware, App Router files, Convex provider wiring, and Convex Auth integration still work after the upgrade.
+- Dependency changes are captured in both `package.json` and `package-lock.json`.
+- Any package intentionally held below latest is documented in `Notes` with the compatibility reason.
+
+## Implemented By
+
+Primary:
+
+- `package.json`
+- `package-lock.json`
+- `next.config.ts`
+- `eslint.config.mjs`
+- `components/ConvexClientProvider.tsx`
+- `middleware.ts`
+- `convex/auth.ts`
+- `convex/auth.config.ts`
+- `convex/http.ts`
+
+Supporting:
+
+- `app/layout.tsx`
+- `app/(splash)/layout.tsx`
+- `app/product/layout.tsx`
+- `app/signin/page.tsx`
+- `convex/schema.ts`
+- `convex/users.ts`
+- `convex/messages.ts`
+- `convex/_generated/ai/guidelines.md`
+
+## Verified By
+
+Automated:
+
+- `npm run build`
+- `npm run lint`
+- `npx convex dev --once`
+
+Manual:
+
+- Start the local app with Convex and Next.js running together.
+- Confirm the landing page renders.
+- Confirm sign-in UI renders.
+- Confirm authenticated product routes still load after sign-in.
+
+## Notes
+
+- Current scaffold versions before this story: Next.js `15.5.7`, React `19.2.1`, React DOM `19.2.1`, `eslint-config-next` `15.1.3`, `@convex-dev/auth` `0.0.77`, and `convex` declared as `^1.17.4`.
+- Latest npm versions checked on 2026-06-10: Next.js `16.2.9`, React `19.2.7`, React DOM `19.2.7`, `eslint-config-next` `16.2.9`, `@convex-dev/auth` `0.0.94`, and Convex `1.41.0`.
+- `package-lock.json` currently resolves Convex to `1.41.0` even though `package.json` declares `^1.17.4`; the manifest should be made explicit during the upgrade.
+- Next.js 16 compatibility should include replacing deprecated or removed `next lint` usage with an ESLint CLI command.
+- Phase 1 selected package versions: Next.js `16.2.9`, React `19.2.7`, React DOM `19.2.7`, Convex `1.41.0`, `@convex-dev/auth` `0.0.94`, `@auth/core` `0.41.2`, `eslint-config-next` `16.2.9`, ESLint `9.39.4`, TypeScript `6.0.3`, `@types/react` `19.2.17`, `@types/react-dom` `19.2.3`, and `@types/node` `25.9.2`.
+- ESLint is intentionally held below latest `10.4.1` because dependencies bundled with `eslint-config-next@16.2.9`, including React/import/a11y ESLint plugins, do not all accept ESLint 10 yet.
+- `@auth/core` is set to `0.41.2` to satisfy `@convex-dev/auth@0.0.94`; npm's `latest` dist tag reports `0.34.3` even though `0.41.2` is published and required by the peer range.
+- `npm audit` reports a moderate advisory through Next.js' bundled PostCSS. The available audit fix points to an old Next.js 9 release, so this remains a framework-upstream caveat while using the latest stable Next.js.
