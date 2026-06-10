@@ -11,3 +11,11 @@ Convex agent skills for common tasks can be installed by running
 `npx convex ai-files install`.
 
 <!-- convex-ai-end -->
+
+## Project Workflow
+
+- Do not do feature or bug-fix implementation work directly on `main`.
+- Before changing app code, create or switch to a scoped branch for the story or issue.
+- Use `feature/<story-id>` for story work, for example `feature/SQ-001`.
+- Use `bugfix/<story-id-or-short-slug>` for bug fixes when there is no story branch.
+- Keep `main` as the integration branch for reviewed or completed work.

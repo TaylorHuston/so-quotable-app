@@ -1,10 +1,8 @@
 "use client";
 
-import { SignInMethodDivider } from "@/components/SignInMethodDivider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuthActions } from "@convex-dev/auth/react";
-import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import { useRouter } from "next/navigation";
 import { toast, Toaster } from "sonner";
 import { useState } from "react";
@@ -17,74 +15,23 @@ type FormErrors = {
   email?: string;
   password?: string;
   confirmPassword?: string;
+  form?: string;
 };
 
-export default function SignInPage() {
-  const [step, setStep] = useState<"password" | "magicLink" | "linkSent">(
-    "password",
-  );
+type SubmitStatus = "idle" | "submitting" | "redirecting";
 
+export default function SignInPage() {
   return (
     <div className="container mx-auto flex min-h-screen w-full px-4">
       <div className="mx-auto my-auto flex w-full max-w-[420px] flex-col gap-4 pb-8">
-        {step === "password" ? (
-          <>
-            <h2 className="font-semibold text-2xl tracking-tight">
-              Sign in or create an account
-            </h2>
-            <p className="text-sm leading-6 text-muted-foreground">
-              Create an account with email and password, sign in with GitHub,
-              or use an email link as a fallback.
-            </p>
-            <SignInWithPassword />
-            <SignInMethodDivider />
-            <SignInWithGitHub />
-            <Button
-              className="self-center p-0"
-              variant="link"
-              type="button"
-              onClick={() => setStep("magicLink")}
-            >
-              Send email link instead
-            </Button>
-            <Toaster />
-          </>
-        ) : step === "magicLink" ? (
-          <>
-            <h2 className="font-semibold text-2xl tracking-tight">
-              Send a sign-in link
-            </h2>
-            <p className="text-sm leading-6 text-muted-foreground">
-              Email links are available as a fallback if you do not want to use
-              a password.
-            </p>
-            <SignInWithMagicLink handleLinkSent={() => setStep("linkSent")} />
-            <Button
-              className="p-0 self-start"
-              variant="link"
-              onClick={() => setStep("password")}
-            >
-              Back to password sign-in
-            </Button>
-          </>
-        ) : (
-          <>
-            <h2 className="font-semibold text-2xl tracking-tight">
-              Check your email
-            </h2>
-            <p>
-              A sign-in link has been sent to your email address. Open it to
-              finish signing in to So Quoteable.
-            </p>
-            <Button
-              className="p-0 self-start"
-              variant="link"
-              onClick={() => setStep("password")}
-            >
-              Cancel
-            </Button>
-          </>
-        )}
+        <h2 className="font-semibold text-2xl tracking-tight">
+          Sign in or create an account
+        </h2>
+        <p className="text-sm leading-6 text-muted-foreground">
+          Create an account or sign in with your email address and password.
+        </p>
+        <SignInWithPassword />
+        <Toaster />
       </div>
     </div>
   );
@@ -95,8 +42,9 @@ function SignInWithPassword() {
   const router = useRouter();
   const [mode, setMode] = useState<PasswordMode>("signUp");
   const [errors, setErrors] = useState<FormErrors>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<SubmitStatus>("idle");
   const isSignUp = mode === "signUp";
+  const isBusy = submitStatus !== "idle";
 
   function validate(formData: FormData) {
     const email = formData.get("email")?.toString().trim() ?? "";
@@ -122,7 +70,9 @@ function SignInWithPassword() {
 
   return (
     <form
+      action="/signin"
       className="flex flex-col gap-3"
+      method="post"
       onSubmit={(event) => {
         event.preventDefault();
         const formData = new FormData(event.currentTarget);
@@ -130,27 +80,45 @@ function SignInWithPassword() {
 
         if (Object.keys(validation.errors).length > 0) {
           setErrors(validation.errors);
+          setSubmitStatus("idle");
           return;
         }
 
         setErrors({});
-        setIsSubmitting(true);
+        setSubmitStatus("submitting");
         signIn("password", {
           flow: mode,
           email: validation.email,
           password: validation.password,
-          redirectTo: "/product",
+          redirectTo: "/generator",
         })
-          .then(() => {
-            router.push("/product");
+          .then(async (result) => {
+            if (!result.signingIn) {
+              setSubmitStatus("idle");
+              setErrors({
+                form: "We could not finish signing you in. Try again.",
+              });
+              return;
+            }
+
+            setSubmitStatus("redirecting");
+            const sessionReady = await waitForProtectedRoute();
+
+            if (!sessionReady) {
+              setSubmitStatus("idle");
+              setErrors({
+                form: "Your account was submitted, but the session did not finish. Try signing in with that email and password.",
+              });
+              return;
+            }
+
+            router.replace("/generator");
           })
-          .catch(() => {
-            setIsSubmitting(false);
-            toast.error(
-              isSignUp
-                ? "Could not create that account. Try again."
-                : "Could not sign in with that email and password.",
-            );
+          .catch((error) => {
+            const message = getAuthErrorMessage(error, isSignUp);
+            setSubmitStatus("idle");
+            setErrors({ form: message });
+            toast.error(message);
           });
       }}
       noValidate
@@ -159,6 +127,7 @@ function SignInWithPassword() {
         <Button
           type="button"
           variant={isSignUp ? "default" : "ghost"}
+          disabled={isBusy}
           onClick={() => {
             setMode("signUp");
             setErrors({});
@@ -169,6 +138,7 @@ function SignInWithPassword() {
         <Button
           type="button"
           variant={!isSignUp ? "default" : "ghost"}
+          disabled={isBusy}
           onClick={() => {
             setMode("signIn");
             setErrors({});
@@ -191,9 +161,14 @@ function SignInWithPassword() {
           autoComplete="email"
           aria-describedby={errors.email ? "password-email-error" : undefined}
           aria-invalid={errors.email ? "true" : undefined}
+          disabled={isBusy}
           onChange={() => {
-            if (errors.email) {
-              setErrors((current) => ({ ...current, email: undefined }));
+            if (errors.email || errors.form) {
+              setErrors((current) => ({
+                ...current,
+                email: undefined,
+                form: undefined,
+              }));
             }
           }}
         />
@@ -213,9 +188,14 @@ function SignInWithPassword() {
           autoComplete={isSignUp ? "new-password" : "current-password"}
           aria-describedby={errors.password ? "password-error" : undefined}
           aria-invalid={errors.password ? "true" : undefined}
+          disabled={isBusy}
           onChange={() => {
-            if (errors.password) {
-              setErrors((current) => ({ ...current, password: undefined }));
+            if (errors.password || errors.form) {
+              setErrors((current) => ({
+                ...current,
+                password: undefined,
+                form: undefined,
+              }));
             }
           }}
         />
@@ -242,11 +222,13 @@ function SignInWithPassword() {
               errors.confirmPassword ? "confirm-password-error" : undefined
             }
             aria-invalid={errors.confirmPassword ? "true" : undefined}
+            disabled={isBusy}
             onChange={() => {
-              if (errors.confirmPassword) {
+              if (errors.confirmPassword || errors.form) {
                 setErrors((current) => ({
                   ...current,
                   confirmPassword: undefined,
+                  form: undefined,
                 }));
               }
             }}
@@ -259,8 +241,22 @@ function SignInWithPassword() {
         </div>
       ) : null}
 
-      <Button type="submit" disabled={isSubmitting}>
-        {isSubmitting
+      {errors.form ? (
+        <p role="alert" className="text-sm text-destructive">
+          {errors.form}
+        </p>
+      ) : null}
+
+      {submitStatus === "redirecting" ? (
+        <p role="status" className="text-sm text-muted-foreground">
+          {isSignUp
+            ? "Account created. Preparing So Quoteable..."
+            : "Signed in. Preparing So Quoteable..."}
+        </p>
+      ) : null}
+
+      <Button type="submit" disabled={isBusy}>
+        {submitStatus !== "idle"
           ? isSignUp
             ? "Creating account..."
             : "Signing in..."
@@ -272,77 +268,35 @@ function SignInWithPassword() {
   );
 }
 
-function SignInWithGitHub() {
-  const { signIn } = useAuthActions();
-  return (
-    <Button
-      className="flex-1"
-      variant="outline"
-      type="button"
-      onClick={() => void signIn("github", { redirectTo: "/product" })}
-    >
-      <GitHubLogoIcon className="mr-2 h-4 w-4" /> GitHub
-    </Button>
-  );
+async function waitForProtectedRoute() {
+  for (let attempt = 0; attempt < 24; attempt += 1) {
+    const response = await fetch("/generator", {
+      cache: "no-store",
+      redirect: "manual",
+    });
+
+    if (response.ok) {
+      return true;
+    }
+
+    await new Promise((resolve) => window.setTimeout(resolve, 250));
+  }
+
+  return false;
 }
 
-function SignInWithMagicLink({
-  handleLinkSent,
-}: {
-  handleLinkSent: () => void;
-}) {
-  const { signIn } = useAuthActions();
-  const [emailError, setEmailError] = useState("");
-  return (
-    <form
-      className="flex flex-col"
-      onSubmit={(event) => {
-        event.preventDefault();
-        const formData = new FormData(event.currentTarget);
-        const email = formData.get("email")?.toString().trim() ?? "";
+function getAuthErrorMessage(error: unknown, isSignUp: boolean) {
+  const rawMessage = error instanceof Error ? error.message.toLowerCase() : "";
 
-        if (!emailPattern.test(email)) {
-          setEmailError("Enter a valid email address.");
-          return;
-        }
+  if (isSignUp && rawMessage.includes("already")) {
+    return "An account already exists for that email. Switch to Sign in to continue.";
+  }
 
-        setEmailError("");
-        formData.set("email", email);
-        formData.set("redirectTo", "/product");
-        signIn("resend", formData)
-          .then(handleLinkSent)
-          .catch(() => {
-            toast.error("Could not send sign-in link");
-          });
-      }}
-      noValidate
-    >
-      <label htmlFor="email">Email</label>
-      <Input
-        name="email"
-        id="email"
-        type="email"
-        className="mb-2"
-        autoComplete="email"
-        aria-describedby={emailError ? "email-error" : undefined}
-        aria-invalid={emailError ? "true" : undefined}
-        onChange={() => {
-          if (emailError) {
-            setEmailError("");
-          }
-        }}
-      />
-      {emailError ? (
-        <p id="email-error" className="mb-4 text-sm text-destructive">
-          {emailError}
-        </p>
-      ) : (
-        <p className="mb-4 text-sm text-muted-foreground">
-          We will send you a secure sign-in link.
-        </p>
-      )}
-      <Button type="submit">Send sign-in link</Button>
-      <Toaster />
-    </form>
-  );
+  if (!isSignUp && rawMessage.includes("invalid")) {
+    return "That email and password did not match an account.";
+  }
+
+  return isSignUp
+    ? "Could not create that account. Try again or switch to Sign in."
+    : "Could not sign in with that email and password.";
 }

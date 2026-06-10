@@ -1,15 +1,15 @@
 import { v } from "convex/values";
 import { mutation } from "./_generated/server";
 
-const testEmailPattern = /^sq003-e2e\+[^@]+@example\.test$/;
+const testEmailPattern = /^sq002-e2e\+[^@]+@example\.test$/;
 
-export const cleanupSq003TestAccount = mutation({
+export const cleanupSq002TestAccount = mutation({
   args: {
     email: v.string(),
   },
   handler: async (ctx, args) => {
     if (!testEmailPattern.test(args.email)) {
-      throw new Error("Refusing to clean up non-SQ-003 test account");
+      throw new Error("Refusing to clean up non-SQ-002 test account");
     }
 
     const users = await ctx.db

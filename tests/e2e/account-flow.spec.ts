@@ -15,8 +15,8 @@ function createConvexClient() {
   return new ConvexHttpClient(convexUrl);
 }
 
-async function cleanupSq003Account(email: string) {
-  await createConvexClient().mutation(api.testAuthCleanup.cleanupSq003TestAccount, {
+async function cleanupSq002Account(email: string) {
+  await createConvexClient().mutation(api.testAuthCleanup.cleanupSq002TestAccount, {
     email,
   });
 }
@@ -72,17 +72,13 @@ test.describe("SQ-002 account entry flow", () => {
     await expect(
       page.getByRole("heading", { name: /sign in or create an account/i }),
     ).toBeVisible();
-    await expect(page.getByRole("button", { name: /github/i })).toBeVisible();
     await expect(page.getByLabel(/email/i)).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: /send email link instead/i }),
-    ).toBeVisible();
   });
 
-  test("unauthenticated product route redirects to sign-in", async ({
+  test("unauthenticated generator route redirects to sign-in", async ({
     page,
   }) => {
-    await page.goto("/product");
+    await page.goto("/generator");
 
     await expect(page).toHaveURL(/\/signin$/);
   });
@@ -103,7 +99,7 @@ test.describe("SQ-002 account entry flow", () => {
   });
 });
 
-test.describe("SQ-003 email password auth", () => {
+test.describe("SQ-002 email password auth", () => {
   test.afterEach(async ({ context, page }) => {
     await page.evaluate(() => {
       window.localStorage.clear();
@@ -112,7 +108,7 @@ test.describe("SQ-003 email password auth", () => {
     await context.clearCookies();
   });
 
-  test("sign-in page exposes email/password signup and GitHub OAuth", async ({
+  test("sign-in page exposes email/password signup only", async ({
     page,
   }) => {
     await page.goto("/signin");
@@ -121,7 +117,7 @@ test.describe("SQ-003 email password auth", () => {
       page.getByRole("heading", { name: /^create an account$/i }),
     ).toBeVisible();
     await expect(
-      page.getByText(/create an account with email and password/i),
+      page.getByText(/create an account or sign in with your email address/i),
     ).toBeVisible();
     await expect(page.getByLabel(/email address/i)).toHaveAttribute(
       "type",
@@ -139,10 +135,6 @@ test.describe("SQ-003 email password auth", () => {
       "autocomplete",
       "new-password",
     );
-    await expect(page.getByRole("button", { name: /github/i })).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: /send email link instead/i }),
-    ).toBeVisible();
   });
 
   test("password signup validation is recoverable", async ({ page }) => {
@@ -161,6 +153,56 @@ test.describe("SQ-003 email password auth", () => {
     await page.getByRole("button", { name: /^create account$/i }).click();
 
     await expect(page.getByText(/passwords must match/i)).toBeVisible();
+  });
+
+  test("weak non-empty password validation is recoverable", async ({
+    page,
+  }) => {
+    await page.goto("/signin");
+
+    await page.getByLabel(/email address/i).fill("weak-password@example.test");
+    await page.getByLabel(/^password$/i).fill("short");
+    await page.getByLabel(/confirm password/i).fill("short");
+    await page.getByRole("button", { name: /^create account$/i }).click();
+
+    await expect(
+      page.getByText(/password must be at least 8 characters/i),
+    ).toBeVisible();
+
+    await page.getByLabel(/^password$/i).fill("long-enough");
+
+    await expect(
+      page.getByText(/password must be at least 8 characters/i),
+    ).not.toBeVisible();
+    await expect(page).toHaveURL(/\/signin$/);
+  });
+
+  test("signup validation errors clear after correction and mode change", async ({
+    page,
+  }) => {
+    await page.goto("/signin");
+
+    await page.getByRole("button", { name: /^create account$/i }).click();
+
+    await expect(page.getByText(/enter a valid email address/i)).toBeVisible();
+    await expect(
+      page.getByText(/password must be at least 8 characters/i),
+    ).toBeVisible();
+
+    await page.getByLabel(/email address/i).fill("corrected@example.test");
+
+    await expect(
+      page.getByText(/enter a valid email address/i),
+    ).not.toBeVisible();
+
+    await page.getByRole("button", { name: /^sign in$/i }).click();
+
+    await expect(
+      page.getByText(/password must be at least 8 characters/i),
+    ).not.toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /welcome back/i }),
+    ).toBeVisible();
   });
 
   test("returning email/password login is available", async ({ page }) => {
@@ -184,7 +226,31 @@ test.describe("SQ-003 email password auth", () => {
     ).not.toBeVisible();
   });
 
-  test("password signup and returning login reach product", async ({
+  test("failed password login shows inline feedback", async ({ page }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed auth cleanup",
+    );
+
+    const email = `sq002-e2e+missing-${Date.now()}-${test.info().workerIndex}@example.test`;
+
+    await cleanupSq002Account(email);
+
+    await page.goto("/signin");
+    await page.getByRole("button", { name: /^sign in$/i }).click();
+    await page.getByLabel(/email address/i).fill(email);
+    await page.getByLabel(/^password$/i).fill("not-the-password");
+    await page.getByRole("button", { name: /^sign in$/i }).last().click();
+
+    await expect(
+      page
+        .getByRole("alert")
+        .filter({ hasText: /did not match an account|could not sign in/i }),
+    ).toBeVisible();
+    await expect(page).toHaveURL(/\/signin$/);
+  });
+
+  test("duplicate email signup shows recoverable account-exists feedback", async ({
     context,
     page,
   }) => {
@@ -193,10 +259,10 @@ test.describe("SQ-003 email password auth", () => {
       "NEXT_PUBLIC_CONVEX_URL is required for provider-backed auth cleanup",
     );
 
-    const email = `sq003-e2e+${Date.now()}-${test.info().workerIndex}@example.test`;
+    const email = `sq002-e2e+duplicate-${Date.now()}-${test.info().workerIndex}@example.test`;
     const password = "correct-horse-battery-staple";
 
-    await cleanupSq003Account(email);
+    await cleanupSq002Account(email);
 
     try {
       await page.goto("/signin");
@@ -205,8 +271,66 @@ test.describe("SQ-003 email password auth", () => {
       await page.getByLabel(/confirm password/i).fill(password);
       await page.getByRole("button", { name: /^create account$/i }).click();
 
-      await expect(page).toHaveURL(/\/product$/);
-      await expect(page.getByRole("heading", { name: /^chat$/i })).toBeVisible();
+      await expect(page).toHaveURL(/\/generator$/);
+
+      await page.evaluate(() => {
+        window.localStorage.clear();
+        window.sessionStorage.clear();
+      });
+      await context.clearCookies();
+
+      await page.goto("/signin");
+      await page.getByLabel(/email address/i).fill(email);
+      await page.getByLabel(/^password$/i).fill("different-valid-password");
+      await page
+        .getByLabel(/confirm password/i)
+        .fill("different-valid-password");
+      await page.getByRole("button", { name: /^create account$/i }).click();
+
+      await expect(
+        page
+          .getByRole("alert")
+          .filter({ hasText: /account already exists|switch to sign in/i }),
+      ).toBeVisible();
+      await expect(page).toHaveURL(/\/signin$/);
+
+      await page.getByLabel(/^password$/i).fill("another-valid-password");
+
+      await expect(
+        page
+          .getByRole("alert")
+          .filter({ hasText: /account already exists|switch to sign in/i }),
+      ).not.toBeVisible();
+    } finally {
+      await cleanupSq002Account(email);
+    }
+  });
+
+  test("password signup and returning login reach generator", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed auth cleanup",
+    );
+
+    const email = `sq002-e2e+${Date.now()}-${test.info().workerIndex}@example.test`;
+    const password = "correct-horse-battery-staple";
+
+    await cleanupSq002Account(email);
+
+    try {
+      await page.goto("/signin");
+      await page.getByLabel(/email address/i).fill(email);
+      await page.getByLabel(/^password$/i).fill(password);
+      await page.getByLabel(/confirm password/i).fill(password);
+      await page.getByRole("button", { name: /^create account$/i }).click();
+
+      await expect(page).toHaveURL(/\/generator$/);
+      await expect(
+        page.getByRole("main", { name: /quote generator/i }),
+      ).toBeVisible();
 
       await page.evaluate(() => {
         window.localStorage.clear();
@@ -220,13 +344,15 @@ test.describe("SQ-003 email password auth", () => {
       await page.getByLabel(/^password$/i).fill(password);
       await page.getByRole("button", { name: /^sign in$/i }).last().click();
 
-      await expect(page).toHaveURL(/\/product$/);
-      await expect(page.getByRole("heading", { name: /^chat$/i })).toBeVisible();
+      await expect(page).toHaveURL(/\/generator$/);
+      await expect(
+        page.getByRole("main", { name: /quote generator/i }),
+      ).toBeVisible();
 
       await page.goto("/signin");
-      await expect(page).toHaveURL(/\/product$/);
+      await expect(page).toHaveURL(/\/generator$/);
     } finally {
-      await cleanupSq003Account(email);
+      await cleanupSq002Account(email);
     }
   });
 });
