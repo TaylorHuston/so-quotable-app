@@ -1,17 +1,72 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
-import { query } from "./_generated/server";
+import { v } from "convex/values";
+import { query, type QueryCtx } from "./_generated/server";
+
+const defaultAdminUserLimit = 50;
+const maxAdminUserLimit = 100;
+
+async function getCurrentUser(ctx: QueryCtx) {
+  const userId = await getAuthUserId(ctx);
+  if (userId === null) {
+    throw new Error("Not signed in");
+  }
+
+  const user = await ctx.db.get(userId);
+  if (user === null) {
+    throw new Error("User was deleted");
+  }
+
+  return user;
+}
+
+async function requireAdmin(ctx: QueryCtx) {
+  const user = await getCurrentUser(ctx);
+  if (user.isAdmin !== true) {
+    throw new Error("Not authorized");
+  }
+
+  return user;
+}
+
+function toPublicUser(user: Awaited<ReturnType<typeof getCurrentUser>>) {
+  return {
+    _id: user._id,
+    _creationTime: user._creationTime,
+    email: user.email ?? null,
+    name: user.name ?? null,
+    isAdmin: user.isAdmin === true,
+  };
+}
 
 export const viewer = query({
   args: {},
   handler: async (ctx) => {
-    const userId = await getAuthUserId(ctx);
-    if (userId === null) {
-      throw new Error("Not signed in");
-    }
-    const user = await ctx.db.get(userId);
-    if (user === null) {
-      throw new Error("User was deleted");
-    }
-    return user;
+    return await getCurrentUser(ctx);
+  },
+});
+
+export const viewerAdminStatus = query({
+  args: {},
+  handler: async (ctx) => {
+    const user = await getCurrentUser(ctx);
+
+    return toPublicUser(user);
+  },
+});
+
+export const listForAdmin = query({
+  args: {
+    limit: v.optional(v.number()),
+  },
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx);
+
+    const limit = Math.max(
+      1,
+      Math.min(args.limit ?? defaultAdminUserLimit, maxAdminUserLimit),
+    );
+    const users = await ctx.db.query("users").order("asc").take(limit);
+
+    return users.map(toPublicUser);
   },
 });
