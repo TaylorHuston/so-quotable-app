@@ -53,18 +53,15 @@ Supporting:
 
 ## Verified By
 
-Automated:
-
-- `npm run build`
-- `npm run lint`
-- `npx convex dev --once`
-
-Manual:
-
-- Start the local app with Convex and Next.js running together.
-- Confirm the landing page renders.
-- Confirm sign-in UI renders.
-- Confirm authenticated product routes still load after sign-in.
+| Type | Test / Scenario | Proves | Status |
+|---|---|---|---|
+| Automated | Next.js production build for the upgraded app baseline | Next.js 16, React, App Router layouts, Convex provider wiring, Tailwind config, and TypeScript compile together after the dependency upgrade. | Passing locally on 2026-06-10 |
+| Automated | ESLint flat-config project scan | The lint path is compatible with the selected Next.js version and no longer depends on removed `next lint` behavior. | Passing locally on 2026-06-10 |
+| Automated | Convex dev/codegen startup check | Convex functions, auth config, generated API typing, and Convex TypeScript settings are compatible with the upgraded Convex stack. | Passing locally on 2026-06-10 |
+| Manual | Local app with Convex and Next.js running; open the landing page. | The upgraded frontend renders the public landing surface. | Passing locally on 2026-06-10 |
+| Manual | Local app with Convex and Next.js running; open `/signin`. | The upgraded auth provider wiring still renders the sign-in UI. | Passing locally on 2026-06-10 |
+| Manual | Local app with Convex and Next.js running; open unauthenticated `/product`. | The upgraded route protection redirects unauthenticated product access to `/signin`. | Passing locally on 2026-06-10 |
+| Manual | Local app with Convex and Next.js running; sign in and open an authenticated product route. | Authenticated product routes still load after sign-in. | Gap: still needs a real local signed-in session |
 
 ## Notes
 
