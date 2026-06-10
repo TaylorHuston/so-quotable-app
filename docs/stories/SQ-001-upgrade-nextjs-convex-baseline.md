@@ -1,6 +1,6 @@
 ---
 id: SQ-001
-status: in_progress
+status: implemented
 created: 2026-06-10
 modified: 2026-06-10
 last_verified:
@@ -79,3 +79,5 @@ Manual:
 - Phase 2 replaced `next lint` with `eslint .`, migrated `eslint.config.mjs` to the native Next.js 16 flat config exports, ignored generated Convex files, converted Tailwind's plugin import to ESM, and named the Convex auth config default export.
 - Phase 3 migrated the deprecated Next.js `middleware.ts` convention to `proxy.ts`, preserving the Convex Auth redirect logic. Next.js also updated `tsconfig.json` for React automatic JSX and `.next/dev/types/**/*.ts`.
 - Phase 4 added Node types to `convex/tsconfig.json` so Convex typechecking recognizes `process.env.CONVEX_SITE_URL` in `convex/auth.config.ts`; `npx convex dev --once` passes with no generated-file churn.
+- Phase 5 local smoke verification ran the Next.js frontend and Convex backend together. The landing page and sign-in UI returned `200`, and unauthenticated `/product` returned `307` to `/signin`; authenticated `/signin` redirect still requires a local signed-in session.
+- Phase 6 final automated verification passed: `git diff --check`, `npm run lint`, `npm run build`, and `npx convex dev --once`. Story status is `implemented` rather than `verified` because authenticated product route loading after sign-in still needs a real local signed-in session.
