@@ -1,9 +1,9 @@
 ---
 id: SQ-003
-status: in_progress
+status: verified
 created: 2026-06-10
 modified: 2026-06-10
-last_verified:
+last_verified: 2026-06-10
 ---
 
 # Email Password Signup
@@ -33,6 +33,7 @@ Primary:
 - `convex/auth.ts`
 - `convex/auth.config.ts`
 - `convex/http.ts`
+- `convex/testAuthCleanup.ts`
 
 Supporting:
 
@@ -44,32 +45,31 @@ Supporting:
 - `convex/schema.ts`
 - `package.json`
 - `tests/e2e/account-flow.spec.ts`
+- `convex/_generated/api.d.ts`
 
 ## Verified By
 
 Automated:
 
-- `Planned: email/password signup e2e coverage`
-- `Planned: email/password returning-login e2e coverage`
-- `Planned: validation and recoverable-error coverage for password signup form`
+- `git diff --check`
+- `npm run lint`
+- `npm run build`
+- `npx convex dev --once`
+- `npm run test:e2e`
+- `tests/e2e/account-flow.spec.ts`: email/password signup UI, validation, returning-login UI, provider-backed signup, returning login, authenticated `/signin` redirect, unauthenticated `/product` redirect, GitHub option visibility, and SQ-003 test-account cleanup.
 
 Manual:
 
-- Start the local app with Convex and Next.js running together.
-- Open `/signin` as an unauthenticated user.
-- Create a new account with an email address and password.
-- Confirm successful signup lands on `/product`.
-- Sign out, then sign in again with the same email address and password.
-- Confirm failed signup and login attempts show recoverable feedback.
+- Not required for verification; provider-backed signup and returning login are covered by Playwright against the configured local/dev Convex deployment.
 
 ## Verification Gaps
 
-- Password-provider support and required Convex Auth configuration are not yet confirmed.
-- Automated authenticated-session coverage is not yet implemented for email/password signup or returning login.
-- Test account cleanup strategy is TBD; tests must remove any dummy auth users or records they create.
+- None remaining for local/dev SQ-003 verification.
 
 ## Notes
 
 - Planning signal: Convex Auth + Next.js App Router + Playwright browser automation.
 - This story is motivated by magic-link delivery not being reliable enough as the only email-based account creation path.
-- Keep dummy test data cleanup explicit before adding provider-backed signup tests.
+- Convex Auth Password is configured without email verification so password signup does not depend on email delivery.
+- GitHub OAuth remains available; Resend magic links remain configured and are exposed as a secondary fallback.
+- Provider-backed e2e tests use deterministic `sq003-e2e+...@example.test` accounts and clean them up through a narrowly scoped Convex mutation.
