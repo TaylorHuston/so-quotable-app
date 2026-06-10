@@ -8,6 +8,8 @@ import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import { toast, Toaster } from "sonner";
 import { useState } from "react";
 
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function SignInPage() {
   const [step, setStep] = useState<"signIn" | "linkSent">("signIn");
 
@@ -19,6 +21,10 @@ export default function SignInPage() {
             <h2 className="font-semibold text-2xl tracking-tight">
               Sign in or create an account
             </h2>
+            <p className="text-sm leading-6 text-muted-foreground">
+              Use GitHub or an email sign-in link to create your So Quoteable
+              account and continue to the product.
+            </p>
             <SignInWithGitHub />
             <SignInMethodDivider />
             <SignInWithMagicLink handleLinkSent={() => setStep("linkSent")} />
@@ -28,7 +34,10 @@ export default function SignInPage() {
             <h2 className="font-semibold text-2xl tracking-tight">
               Check your email
             </h2>
-            <p>A sign-in link has been sent to your email address.</p>
+            <p>
+              A sign-in link has been sent to your email address. Open it to
+              finish signing in to So Quoteable.
+            </p>
             <Button
               className="p-0 self-start"
               variant="link"
@@ -63,23 +72,55 @@ function SignInWithMagicLink({
   handleLinkSent: () => void;
 }) {
   const { signIn } = useAuthActions();
+  const [emailError, setEmailError] = useState("");
   return (
     <form
       className="flex flex-col"
       onSubmit={(event) => {
         event.preventDefault();
         const formData = new FormData(event.currentTarget);
+        const email = formData.get("email")?.toString().trim() ?? "";
+
+        if (!emailPattern.test(email)) {
+          setEmailError("Enter a valid email address.");
+          return;
+        }
+
+        setEmailError("");
+        formData.set("email", email);
         formData.set("redirectTo", "/product");
         signIn("resend", formData)
           .then(handleLinkSent)
-          .catch((error) => {
-            console.error(error);
+          .catch(() => {
             toast.error("Could not send sign-in link");
           });
       }}
+      noValidate
     >
       <label htmlFor="email">Email</label>
-      <Input name="email" id="email" className="mb-4" autoComplete="email" />
+      <Input
+        name="email"
+        id="email"
+        type="email"
+        className="mb-2"
+        autoComplete="email"
+        aria-describedby={emailError ? "email-error" : undefined}
+        aria-invalid={emailError ? "true" : undefined}
+        onChange={() => {
+          if (emailError) {
+            setEmailError("");
+          }
+        }}
+      />
+      {emailError ? (
+        <p id="email-error" className="mb-4 text-sm text-destructive">
+          {emailError}
+        </p>
+      ) : (
+        <p className="mb-4 text-sm text-muted-foreground">
+          We will send you a secure sign-in link.
+        </p>
+      )}
       <Button type="submit">Send sign-in link</Button>
       <Toaster />
     </form>
