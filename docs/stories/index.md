@@ -72,6 +72,7 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | Test Entry | Stories |
 |---|---|
 | `admin people validation is recoverable` | `SQ-004` role: verified; status: in_progress |
+| `authenticated admin can add people` | `SQ-004` role: verified; status: in_progress |
 | `authenticated admin can add rename and remove people` | `SQ-004` role: verified; status: in_progress |
 | `authenticated admin sees the admin dashboard and user list` | `SQ-003` role: verified; status: in_progress |
 | `authenticated non-admin cannot see the admin dashboard` | `SQ-003` role: verified; status: in_progress |
