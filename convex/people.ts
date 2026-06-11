@@ -41,13 +41,45 @@ function validateDisplayName(displayName: string) {
   return { displayName: normalized, slug };
 }
 
-function toPublicPerson(person: Doc<"people">) {
+async function getPrimaryImageSummary(
+  ctx: Parameters<typeof requireAdmin>[0],
+  personId: Doc<"people">["_id"],
+) {
+  const primaryImages = await ctx.db
+    .query("personImages")
+    .withIndex("by_personId_and_isPrimary", (q) =>
+      q.eq("personId", personId).eq("isPrimary", true),
+    )
+    .order("desc")
+    .take(1);
+  const primaryImage = primaryImages[0] ?? null;
+
+  if (primaryImage === null) {
+    return null;
+  }
+
+  return {
+    _id: primaryImage._id,
+    originalFileName: primaryImage.originalFileName ?? null,
+    mimeType: primaryImage.mimeType ?? null,
+    width: primaryImage.width ?? null,
+    height: primaryImage.height ?? null,
+    normalizedWidth: primaryImage.normalizedWidth ?? null,
+    normalizedHeight: primaryImage.normalizedHeight ?? null,
+  };
+}
+
+async function toPublicPerson(
+  ctx: Parameters<typeof requireAdmin>[0],
+  person: Doc<"people">,
+) {
   return {
     _id: person._id,
     _creationTime: person._creationTime,
     displayName: person.displayName,
     slug: person.slug,
     status: person.status,
+    primaryImage: await getPrimaryImageSummary(ctx, person._id),
   };
 }
 
@@ -93,7 +125,7 @@ export const listActiveForAdmin = query({
       )
       .take(limit);
 
-    return people.map(toPublicPerson);
+    return await Promise.all(people.map((person) => toPublicPerson(ctx, person)));
   },
 });
 
@@ -123,7 +155,7 @@ export const createForAdmin = mutation({
         throw new Error("Person was not restored.");
       }
 
-      return toPublicPerson(restoredPerson);
+      return await toPublicPerson(ctx, restoredPerson);
     }
 
     const personId = await ctx.db.insert("people", {
@@ -139,7 +171,7 @@ export const createForAdmin = mutation({
       throw new Error("Person was not created.");
     }
 
-    return toPublicPerson(person);
+    return await toPublicPerson(ctx, person);
   },
 });
 
@@ -171,7 +203,7 @@ export const renameForAdmin = mutation({
       throw new Error("Person was not found.");
     }
 
-    return toPublicPerson(updatedPerson);
+    return await toPublicPerson(ctx, updatedPerson);
   },
 });
 

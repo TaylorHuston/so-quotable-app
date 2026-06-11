@@ -30,6 +30,7 @@
         "tailwind.config.ts",
         "tsconfig.json"
       ],
+      "planned_by": [],
       "verification_paths": [],
       "verification_routes": [
         "/product",
@@ -37,7 +38,10 @@
       ],
       "verification_entries": [
         "next lint"
-      ]
+      ],
+      "planned_verification_paths": [],
+      "planned_verification_routes": [],
+      "planned_verification_entries": []
     },
     {
       "id": "SQ-002",
@@ -69,6 +73,7 @@
         "proxy.ts",
         "tests/e2e/account-flow.spec.ts"
       ],
+      "planned_by": [],
       "verification_paths": [
         "tests/e2e/account-flow.spec.ts"
       ],
@@ -92,7 +97,10 @@
         "signup validation errors clear after correction and mode change",
         "unauthenticated generator route redirects to sign-in",
         "weak non-empty password validation is recoverable"
-      ]
+      ],
+      "planned_verification_paths": [],
+      "planned_verification_routes": [],
+      "planned_verification_entries": []
     },
     {
       "id": "SQ-003",
@@ -113,6 +121,7 @@
         "proxy.ts",
         "tests/e2e/admin-dashboard.spec.ts"
       ],
+      "planned_by": [],
       "verification_paths": [
         "tests/e2e/admin-dashboard.spec.ts"
       ],
@@ -124,7 +133,10 @@
         "authenticated admin sees the admin dashboard and user list",
         "authenticated non-admin cannot see the admin dashboard",
         "unauthenticated admin route redirects to sign-in"
-      ]
+      ],
+      "planned_verification_paths": [],
+      "planned_verification_routes": [],
+      "planned_verification_entries": []
     },
     {
       "id": "SQ-004",
@@ -146,6 +158,7 @@
         "convex/users.ts",
         "tests/e2e/admin-people.spec.ts"
       ],
+      "planned_by": [],
       "verification_paths": [
         "tests/e2e/admin-people.spec.ts"
       ],
@@ -159,7 +172,45 @@
         "authenticated admin can add rename and remove people",
         "non-admin cannot manage people",
         "unauthenticated admin people route redirects to sign-in"
-      ]
+      ],
+      "planned_verification_paths": [],
+      "planned_verification_routes": [],
+      "planned_verification_entries": []
+    },
+    {
+      "id": "SQ-005",
+      "title": "Admin Person Images",
+      "status": "in_progress",
+      "path": "docs/stories/SQ-005-admin-person-images.md",
+      "implemented_by": [
+        "app/(signed-in)/admin/AdminDashboard.tsx",
+        "app/(signed-in)/admin/PeopleAdmin.tsx",
+        "convex/_generated/api.d.ts",
+        "convex/people.ts",
+        "convex/personImages.ts",
+        "convex/schema.ts",
+        "convex/testAdmin.ts",
+        "convex/users.ts",
+        "tests/e2e/admin-people.spec.ts"
+      ],
+      "planned_by": [],
+      "verification_paths": [
+        "tests/e2e/admin-people.spec.ts"
+      ],
+      "verification_routes": [
+        "/admin",
+        "/signin"
+      ],
+      "verification_entries": [
+        "admin can replace a person image explicitly",
+        "admin person image validation is recoverable",
+        "authenticated admin can upload a valid person image",
+        "non-admin cannot manage person images",
+        "unauthenticated person image route redirects to sign-in"
+      ],
+      "planned_verification_paths": [],
+      "planned_verification_routes": [],
+      "planned_verification_entries": []
     }
   ],
   "files": {
@@ -185,6 +236,13 @@
         "title": "Admin Manage People",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "implemented"
       }
     ],
@@ -212,6 +270,13 @@
         "title": "Admin Manage People",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "implemented"
       }
     ],
@@ -434,6 +499,13 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
+      },
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "implemented"
       }
     ],
     "convex/auth.config.ts": [
@@ -500,6 +572,22 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
+      },
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "implemented"
+      }
+    ],
+    "convex/personImages.ts": [
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "implemented"
       }
     ],
     "convex/schema.ts": [
@@ -530,6 +618,13 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
+      },
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "implemented"
       }
     ],
     "convex/testAdmin.ts": [
@@ -545,6 +640,13 @@
         "title": "Admin Manage People",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "implemented"
       }
     ],
@@ -593,6 +695,13 @@
         "title": "Admin Manage People",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "implemented"
       }
     ],
@@ -733,6 +842,20 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
+      },
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "verified"
       }
     ],
     "tsconfig.json": [
@@ -759,6 +882,13 @@
         "title": "Admin Manage People",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "verified"
+      },
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "verified"
       }
     ],
@@ -808,16 +938,41 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
+      },
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "verified"
       }
     ]
   },
   "verification_entries": {
+    "admin can replace a person image explicitly": [
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "verified"
+      }
+    ],
     "admin people validation is recoverable": [
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "verified"
+      }
+    ],
+    "admin person image validation is recoverable": [
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "verified"
       }
     ],
@@ -836,6 +991,15 @@
         "title": "Admin Manage People",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "verified"
+      }
+    ],
+    "authenticated admin can upload a valid person image": [
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "verified"
       }
     ],
@@ -929,6 +1093,15 @@
         "role": "verified"
       }
     ],
+    "non-admin cannot manage person images": [
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "verified"
+      }
+    ],
     "password signup and returning login reach generator": [
       {
         "story_id": "SQ-002",
@@ -1016,6 +1189,15 @@
         "title": "Create Account From Homepage",
         "status": "implemented",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "unauthenticated person image route redirects to sign-in": [
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "verified"
       }
     ],

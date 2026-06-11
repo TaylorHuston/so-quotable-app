@@ -12,6 +12,7 @@ import type * as auth from "../auth.js";
 import type * as http from "../http.js";
 import type * as messages from "../messages.js";
 import type * as people from "../people.js";
+import type * as personImages from "../personImages.js";
 import type * as testAdmin from "../testAdmin.js";
 import type * as testAuthCleanup from "../testAuthCleanup.js";
 import type * as users from "../users.js";
@@ -27,6 +28,7 @@ declare const fullApi: ApiFromModules<{
   http: typeof http;
   messages: typeof messages;
   people: typeof people;
+  personImages: typeof personImages;
   testAdmin: typeof testAdmin;
   testAuthCleanup: typeof testAuthCleanup;
   users: typeof users;

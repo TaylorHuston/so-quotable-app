@@ -34,6 +34,31 @@ async function cleanupSq004People(slugs: string[]) {
   });
 }
 
+async function cleanupSq005Account(email: string) {
+  await createConvexClient().mutation(api.testAdmin.cleanupSq005TestAccount, {
+    email,
+  });
+}
+
+async function markSq005Admin(email: string) {
+  await createConvexClient().mutation(api.testAdmin.markSq005TestAdmin, {
+    email,
+  });
+}
+
+async function cleanupSq005People(slugs: string[]) {
+  await createConvexClient().mutation(api.testAdmin.cleanupSq005TestPeople, {
+    slugs,
+  });
+}
+
+async function getSq005PersonImageSummary(slug: string) {
+  return await createConvexClient().query(
+    api.testAdmin.getSq005PersonImageSummary,
+    { slug },
+  );
+}
+
 async function clearBrowserAuth({
   context,
   page,
@@ -59,6 +84,79 @@ async function createPasswordAccount(page: Page, email: string) {
   await expect(
     page.getByRole("main", { name: /quote generator/i }),
   ).toBeVisible();
+}
+
+async function createPngBuffer(page: Page, width: number, height: number) {
+  const base64 = await page.evaluate(
+    ({ imageHeight, imageWidth }) =>
+      new Promise<string>((resolve, reject) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = imageWidth;
+        canvas.height = imageHeight;
+        const context = canvas.getContext("2d");
+
+        if (context === null) {
+          reject(new Error("Canvas was not available"));
+          return;
+        }
+
+        context.fillStyle = "#f8fafc";
+        context.fillRect(0, 0, imageWidth, imageHeight);
+        context.fillStyle = "#334155";
+        context.fillRect(0, 0, Math.floor(imageWidth / 2), imageHeight);
+        context.fillStyle = "#eab308";
+        context.fillRect(
+          Math.floor(imageWidth / 2),
+          0,
+          Math.ceil(imageWidth / 2),
+          imageHeight,
+        );
+        canvas.toBlob((blob) => {
+          if (blob === null) {
+            reject(new Error("Canvas did not create an image"));
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const result = reader.result;
+            if (typeof result !== "string") {
+              reject(new Error("Image data was not readable"));
+              return;
+            }
+
+            resolve(result.split(",")[1] ?? "");
+          };
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(blob);
+        }, "image/png");
+      }),
+    { imageWidth: width, imageHeight: height },
+  );
+
+  return Buffer.from(base64, "base64");
+}
+
+async function createSq005AdminPerson({
+  email,
+  page,
+  personName,
+}: {
+  email: string;
+  page: Page;
+  personName: string;
+}) {
+  await createPasswordAccount(page, email);
+  await markSq005Admin(email);
+
+  await page.goto("/admin");
+  await page.getByLabel(/person name/i).fill(personName);
+  await page.getByRole("button", { name: /^add person$/i }).click();
+
+  const row = page.getByRole("row").filter({ hasText: personName });
+  await expect(row).toBeVisible();
+
+  return row;
 }
 
 test.describe("SQ-004 admin people management", () => {
@@ -94,8 +192,16 @@ test.describe("SQ-004 admin people management", () => {
       await page.getByLabel(/person name/i).fill(personName);
       await page.getByRole("button", { name: /^add person$/i }).click();
 
-      await expect(page.getByText(personName)).toBeVisible();
-      await expect(page.getByText(personSlug)).toBeVisible();
+      const row = page.getByRole("row").filter({
+        hasText: personName,
+      });
+      await expect(row).toBeVisible();
+      await expect(
+        row.getByRole("cell", { name: personName, exact: true }),
+      ).toBeVisible();
+      await expect(
+        row.getByRole("cell", { name: personSlug, exact: true }),
+      ).toBeVisible();
     } finally {
       await cleanupSq004People([personSlug]);
       await cleanupSq004Account(email);
@@ -152,7 +258,7 @@ test.describe("SQ-004 admin people management", () => {
       await expect(renamedRow).toBeVisible();
       await expect(renamedRow).toContainText(renamedPersonSlug);
       await expect(renamedRow).toContainText(personId ?? "");
-      await expect(page.getByText(personName)).not.toBeVisible();
+      await expect(originalRow).not.toBeVisible();
 
       await renamedRow.getByRole("button", { name: /^remove$/i }).click();
 
@@ -163,7 +269,7 @@ test.describe("SQ-004 admin people management", () => {
         .getByRole("button", { name: /^confirm remove$/i })
         .click();
 
-      await expect(page.getByText(renamedPersonName)).not.toBeVisible();
+      await expect(renamedRow).not.toBeVisible();
       await expect(page.getByText(renamedPersonSlug)).not.toBeVisible();
 
       await page.getByLabel(/person name/i).fill(renamedPersonName);
@@ -213,7 +319,10 @@ test.describe("SQ-004 admin people management", () => {
       await page.getByLabel(/person name/i).fill(personName);
       await expect(page.getByText(/enter a person name/i)).not.toBeVisible();
       await page.getByRole("button", { name: /^add person$/i }).click();
-      await expect(page.getByText(personName)).toBeVisible();
+      const createdRow = page.getByRole("row").filter({
+        hasText: personName,
+      });
+      await expect(createdRow).toBeVisible();
 
       await page.getByLabel(/person name/i).fill(personName);
       await page.getByRole("button", { name: /^add person$/i }).click();
@@ -263,6 +372,232 @@ test.describe("SQ-004 admin people management", () => {
   });
 
   test("unauthenticated admin people route redirects to sign-in", async ({
+    page,
+  }) => {
+    await page.goto("/admin");
+
+    await expect(page).toHaveURL(/\/signin$/);
+    await expect(
+      page.getByRole("heading", { name: /sign in or create an account/i }),
+    ).toBeVisible();
+  });
+});
+
+test.describe("SQ-005 admin person images", () => {
+  test.afterEach(async ({ context, page }) => {
+    await clearBrowserAuth({ context, page });
+  });
+
+  test("authenticated admin can upload a valid person image", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed person image tests",
+    );
+
+    const nonce = `${Date.now()}-${test.info().workerIndex}`;
+    const email = `sq005-e2e+upload-${nonce}@example.test`;
+    const personName = `SQ005 E2E Upload ${nonce}`;
+    const personSlug = `sq005-e2e-upload-${nonce}`;
+
+    await cleanupSq005Account(email);
+    await cleanupSq005People([personSlug]);
+
+    try {
+      const row = await createSq005AdminPerson({ email, page, personName });
+      await expect(row).toContainText("No image");
+
+      const imageBuffer = await createPngBuffer(page, 1600, 1600);
+      await row.getByLabel(new RegExp(`image for ${personName}`, "i")).setInputFiles({
+        name: "sq005-valid-source.png",
+        mimeType: "image/png",
+        buffer: imageBuffer,
+      });
+      await row.getByRole("button", { name: /^upload image$/i }).click();
+
+      await expect(row.getByText(/image saved/i)).toBeVisible();
+      await expect(row).toContainText("Image present");
+      await expect(row).toContainText("sq005-valid-source.png");
+
+      const summary = await getSq005PersonImageSummary(personSlug);
+      expect(summary?.primaryImageCount).toBe(1);
+      expect(summary?.primaryImage?.originalFileName).toBe(
+        "sq005-valid-source.png",
+      );
+      expect(summary?.primaryImage?.width).toBe(1600);
+      expect(summary?.primaryImage?.height).toBe(1600);
+      await expect(page).toHaveURL(/\/admin$/);
+    } finally {
+      await cleanupSq005People([personSlug]);
+      await cleanupSq005Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("admin person image validation is recoverable", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed person image tests",
+    );
+
+    const nonce = `${Date.now()}-${test.info().workerIndex}`;
+    const email = `sq005-e2e+validation-${nonce}@example.test`;
+    const personName = `SQ005 E2E Validation ${nonce}`;
+    const personSlug = `sq005-e2e-validation-${nonce}`;
+
+    await cleanupSq005Account(email);
+    await cleanupSq005People([personSlug]);
+
+    try {
+      const row = await createSq005AdminPerson({ email, page, personName });
+
+      await row.getByLabel(new RegExp(`image for ${personName}`, "i")).setInputFiles({
+        name: "not-an-image.txt",
+        mimeType: "text/plain",
+        buffer: Buffer.from("not an image"),
+      });
+      await row.getByRole("button", { name: /^upload image$/i }).click();
+      await expect(row.getByText(/choose a jpeg, png, or webp/i)).toBeVisible();
+      await expect(page).toHaveURL(/\/admin$/);
+
+      await row.getByLabel(new RegExp(`image for ${personName}`, "i")).setInputFiles({
+        name: "too-large.png",
+        mimeType: "image/png",
+        buffer: Buffer.alloc(20 * 1024 * 1024 + 1),
+      });
+      await row.getByRole("button", { name: /^upload image$/i }).click();
+      await expect(row.getByText(/20mb or smaller/i)).toBeVisible();
+
+      const smallImageBuffer = await createPngBuffer(page, 900, 900);
+      await row.getByLabel(new RegExp(`image for ${personName}`, "i")).setInputFiles({
+        name: "too-small.png",
+        mimeType: "image/png",
+        buffer: smallImageBuffer,
+      });
+      await row.getByRole("button", { name: /^upload image$/i }).click();
+      await expect(row.getByText(/at least 1200px/i)).toBeVisible();
+
+      const validImageBuffer = await createPngBuffer(page, 1600, 1600);
+      await row.getByLabel(new RegExp(`image for ${personName}`, "i")).setInputFiles({
+        name: "recovered-valid.png",
+        mimeType: "image/png",
+        buffer: validImageBuffer,
+      });
+      await expect(row.getByText(/at least 1200px/i)).not.toBeVisible();
+      await row.getByRole("button", { name: /^upload image$/i }).click();
+
+      await expect(row.getByText(/image saved/i)).toBeVisible();
+      await expect(row).toContainText("Image present");
+      const summary = await getSq005PersonImageSummary(personSlug);
+      expect(summary?.primaryImageCount).toBe(1);
+      expect(summary?.primaryImage?.originalFileName).toBe(
+        "recovered-valid.png",
+      );
+    } finally {
+      await cleanupSq005People([personSlug]);
+      await cleanupSq005Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("admin can replace a person image explicitly", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed person image tests",
+    );
+
+    const nonce = `${Date.now()}-${test.info().workerIndex}`;
+    const email = `sq005-e2e+replace-${nonce}@example.test`;
+    const personName = `SQ005 E2E Replace ${nonce}`;
+    const personSlug = `sq005-e2e-replace-${nonce}`;
+
+    await cleanupSq005Account(email);
+    await cleanupSq005People([personSlug]);
+
+    try {
+      let row = await createSq005AdminPerson({ email, page, personName });
+      const personId = (await row.locator("td").nth(2).textContent())?.trim();
+      expect(personId).toBeTruthy();
+
+      const firstImageBuffer = await createPngBuffer(page, 1600, 1600);
+      await row.getByLabel(new RegExp(`image for ${personName}`, "i")).setInputFiles({
+        name: "first-source.png",
+        mimeType: "image/png",
+        buffer: firstImageBuffer,
+      });
+      await row.getByRole("button", { name: /^upload image$/i }).click();
+      await expect(row.getByText(/image saved/i)).toBeVisible();
+
+      row = page.getByRole("row").filter({ hasText: personName });
+      await expect(row).toContainText("Image present");
+      const firstSummary = await getSq005PersonImageSummary(personSlug);
+      expect(firstSummary?.personId).toBe(personId);
+
+      const replacementBuffer = await createPngBuffer(page, 1800, 1800);
+      await row.getByLabel(new RegExp(`image for ${personName}`, "i")).setInputFiles({
+        name: "replacement-source.png",
+        mimeType: "image/png",
+        buffer: replacementBuffer,
+      });
+      await row.getByRole("button", { name: /^replace image$/i }).click();
+      await expect(row.getByText(/^confirm replacement\?$/i)).toBeVisible();
+      await row.getByRole("button", { name: /^confirm replace$/i }).click();
+
+      await expect(row.getByText(/image saved/i)).toBeVisible();
+      await expect(row).toContainText("replacement-source.png");
+      const replacementSummary = await getSq005PersonImageSummary(personSlug);
+      expect(replacementSummary?.personId).toBe(personId);
+      expect(replacementSummary?.primaryImageCount).toBe(1);
+      expect(replacementSummary?.primaryImage?.originalFileName).toBe(
+        "replacement-source.png",
+      );
+      expect(replacementSummary?.primaryImage?.imageId).not.toBe(
+        firstSummary?.primaryImage?.imageId,
+      );
+    } finally {
+      await cleanupSq005People([personSlug]);
+      await cleanupSq005Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("non-admin cannot manage person images", async ({ context, page }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed person image tests",
+    );
+
+    const email = `sq005-e2e+non-admin-${Date.now()}-${test.info().workerIndex}@example.test`;
+
+    await cleanupSq005Account(email);
+
+    try {
+      await createPasswordAccount(page, email);
+
+      await page.goto("/admin");
+
+      await expect(
+        page.getByRole("heading", { name: /access denied|not authorized/i }),
+      ).toBeVisible();
+      await expect(page.getByLabel(/image for/i)).not.toBeVisible();
+      await expect(
+        page.getByRole("button", { name: /upload image|replace image/i }),
+      ).not.toBeVisible();
+    } finally {
+      await cleanupSq005Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("unauthenticated person image route redirects to sign-in", async ({
     page,
   }) => {
     await page.goto("/admin");
