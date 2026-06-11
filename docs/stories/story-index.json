@@ -31,8 +31,13 @@
         "tsconfig.json"
       ],
       "verification_paths": [],
-      "verification_routes": [],
-      "verification_entries": []
+      "verification_routes": [
+        "/product",
+        "/signin"
+      ],
+      "verification_entries": [
+        "next lint"
+      ]
     },
     {
       "id": "SQ-002",
@@ -70,7 +75,22 @@
         "/generator",
         "/signin"
       ],
-      "verification_entries": []
+      "verification_entries": [
+        "duplicate email signup shows recoverable account-exists feedback",
+        "failed password login shows inline feedback",
+        "homepage mobile layout exposes account CTA",
+        "homepage presents So Quoteable account creation copy",
+        "homepage primary account CTA leads directly to sign-in",
+        "invalid email submission shows recoverable feedback",
+        "password signup and returning login reach generator",
+        "password signup validation is recoverable",
+        "returning email/password login is available",
+        "sign-in page exposes email/password signup only",
+        "sign-in page shows configured account methods",
+        "signup validation errors clear after correction and mode change",
+        "unauthenticated generator route redirects to sign-in",
+        "weak non-empty password validation is recoverable"
+      ]
     },
     {
       "id": "SQ-003",
@@ -588,7 +608,23 @@
         "role": "verified"
       }
     ],
+    "/product": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "verified"
+      }
+    ],
     "/signin": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "verified"
+      },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
@@ -624,12 +660,147 @@
         "role": "verified"
       }
     ],
+    "duplicate email signup shows recoverable account-exists feedback": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "failed password login shows inline feedback": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "homepage mobile layout exposes account CTA": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "homepage presents So Quoteable account creation copy": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "homepage primary account CTA leads directly to sign-in": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "invalid email submission shows recoverable feedback": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "next lint": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "verified"
+      }
+    ],
+    "password signup and returning login reach generator": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "password signup validation is recoverable": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "returning email/password login is available": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "sign-in page exposes email/password signup only": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "sign-in page shows configured account methods": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "signup validation errors clear after correction and mode change": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
     "unauthenticated admin route redirects to sign-in": [
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "verified"
+      }
+    ],
+    "unauthenticated generator route redirects to sign-in": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "weak non-empty password validation is recoverable": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
       }
     ]
