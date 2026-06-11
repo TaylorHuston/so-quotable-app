@@ -91,6 +91,7 @@ export default defineSchema({
   })
     .index("by_slug", ["slug"])
     .index("by_status", ["status"])
+    .index("by_status_and_displayName", ["status", "displayName"])
     .index("by_displayName", ["displayName"]),
   quotes: defineTable({
     personId: v.id("people"),

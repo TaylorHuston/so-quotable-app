@@ -2,7 +2,7 @@
 id: SQ-002
 status: implemented
 created: 2026-06-10
-modified: 2026-06-10
+modified: 2026-06-11
 last_verified:
 ---
 
@@ -24,6 +24,8 @@ so that I can log into that account and start using the product.
 - After successful email/password account creation, the user is logged in and lands on the authenticated `/generator` page.
 - A returning user can log into the same account with the same email address and password and reach the authenticated `/generator` page.
 - Authenticated users who visit the sign-in page are redirected away from sign-in and into `/generator`.
+- A signed-in user can sign out from the authenticated app shell.
+- After sign-out, the user returns to the authentication UI and protected routes require signing in again.
 - Unauthenticated users who try to open protected generator routes are redirected to the authentication UI.
 - Invalid email addresses, missing passwords, weak passwords, mismatched confirmation values, and provider failures show recoverable user-facing feedback.
 - GitHub OAuth and email magic-link sign-in are intentionally out of scope for this story and should be added by later stories.
@@ -33,6 +35,7 @@ so that I can log into that account and start using the product.
 Primary:
 
 - `app/(splash)/GetStarted/GetStarted.tsx`
+- `app/(signed-in)/_components/SignedInShell.tsx`
 - `app/(splash)/layout.tsx`
 - `app/generator/page.tsx`
 - `app/signin/page.tsx`
@@ -76,6 +79,7 @@ Supporting:
 | Automated | `tests/e2e/account-flow.spec.ts` / `failed password login shows inline feedback` | Failed login shows inline recoverable feedback and keeps the user on `/signin`. | Passing locally on 2026-06-10 |
 | Automated | `tests/e2e/account-flow.spec.ts` / `duplicate email signup shows recoverable account-exists feedback` | Duplicate email signup failure is recoverable, does not leave `/signin`, and clears after password edits. | Passing locally on 2026-06-10 |
 | Automated | `tests/e2e/account-flow.spec.ts` / `password signup and returning login reach generator` | Provider-backed password signup creates a usable account, logs the user into `/generator`, returning login reaches `/generator`, authenticated `/signin` redirects to `/generator`, and test-account cleanup runs. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `signed-in user can sign out completely` | A signed-in user can sign out from the authenticated app shell, returns to `/signin`, and cannot reopen `/generator` without signing in again. | Passing locally on 2026-06-11 |
 | Manual | Provider-backed Playwright run against the configured local/dev Convex deployment. | Manual verification is not required for current SQ-002 proof once the listed Playwright cases pass. | Not required |
 
 ## Verification Gaps
@@ -91,5 +95,7 @@ Supporting:
 - Merge/relabel verification passed on 2026-06-10 with `git diff --check`, `npm run lint`, `npm run build`, `npx convex dev --once`, and `npm run test:e2e`.
 - Additional signup edge-case verification passed on 2026-06-10 with `git diff --check`, `npm run lint`, `npm run build`, and `npm run test:e2e` after adding duplicate-email signup failure, weak non-empty password, and validation-error clearing coverage.
 - Signup now waits for the protected generator route to become reachable after Convex Auth returns so the route guard cannot bounce users back to `/signin` during the session handshake.
+- The authenticated app shell exposes a sign-out control that calls Convex Auth sign-out and returns the user to `/signin`.
+- Sign-out verification passed on 2026-06-11 with `npm run test:e2e -- --grep "signed-in user can sign out completely"`.
 - Authenticated users land on `/generator`, a placeholder route for future quote generation.
 - Development signup requires a hydrated client. `next.config.ts` allows `127.0.0.1` as a dev origin, and the signup form uses `method="post"` so an unhydrated form cannot leak credentials into the URL as query parameters.
