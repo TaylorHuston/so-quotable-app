@@ -7,7 +7,7 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | Story | Status | Source | Implemented Paths | Planned Paths | Verification Artifacts | Planned Verification |
 |---|---|---|---:|---:|---:|---:|
 | [`SQ-001`](SQ-001-upgrade-nextjs-convex-baseline.md) Upgrade Next.js And Convex Baseline | `verified` | `docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md` | 20 | 0 | 0 | 0 |
-| [`SQ-002`](SQ-002-create-account-from-homepage.md) Create Account From Homepage | `implemented` | `docs/stories/SQ-002-create-account-from-homepage.md` | 24 | 0 | 1 | 0 |
+| [`SQ-002`](SQ-002-create-account-from-homepage.md) Create Account From Homepage | `verified` | `docs/stories/SQ-002-create-account-from-homepage.md` | 24 | 0 | 1 | 0 |
 | [`SQ-003`](SQ-003-admin-dashboard-user-list.md) Admin Dashboard User List | `in_progress` | `docs/stories/SQ-003-admin-dashboard-user-list.md` | 13 | 0 | 1 | 0 |
 | [`SQ-004`](SQ-004-admin-manage-people.md) Admin Manage People | `in_progress` | `docs/stories/SQ-004-admin-manage-people.md` | 13 | 0 | 1 | 0 |
 | [`SQ-005`](SQ-005-admin-person-images.md) Admin Person Images | `in_progress` | `docs/stories/SQ-005-admin-person-images.md` | 9 | 0 | 1 | 0 |
@@ -19,46 +19,46 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 
 | Path | Stories |
 |---|---|
-| `app/(signed-in)/_components/SignedInShell.tsx` | `SQ-002` role: implemented; status: implemented<br>`SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress |
+| `app/(signed-in)/_components/SignedInShell.tsx` | `SQ-002` role: implemented; status: verified<br>`SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress |
 | `app/(signed-in)/admin/AdminDashboard.tsx` | `SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress<br>`SQ-005` role: implemented; status: in_progress |
 | `app/(signed-in)/admin/error.tsx` | `SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress |
 | `app/(signed-in)/admin/page.tsx` | `SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress |
 | `app/(signed-in)/admin/people/[personId]/page.tsx` | `SQ-006` role: planned; status: planned<br>`SQ-007` role: planned; status: planned<br>`SQ-008` role: planned; status: planned |
 | `app/(signed-in)/admin/people/[personId]/PersonEditor.tsx` | `SQ-006` role: planned; status: planned<br>`SQ-007` role: planned; status: planned<br>`SQ-008` role: planned; status: planned |
 | `app/(signed-in)/admin/PeopleAdmin.tsx` | `SQ-004` role: implemented; status: in_progress<br>`SQ-005` role: implemented; status: in_progress<br>`SQ-006` role: planned; status: planned<br>`SQ-007` role: planned; status: planned |
-| `app/(signed-in)/generator/page.tsx` | `SQ-002` role: implemented; status: implemented |
-| `app/(signed-in)/layout.tsx` | `SQ-002` role: implemented; status: implemented<br>`SQ-003` role: implemented; status: in_progress |
-| `app/(splash)/GetStarted/GetStarted.tsx` | `SQ-002` role: implemented; status: implemented |
-| `app/(splash)/layout.tsx` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: implemented |
-| `app/(splash)/page.tsx` | `SQ-002` role: implemented; status: implemented |
-| `app/layout.tsx` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: implemented |
+| `app/(signed-in)/generator/page.tsx` | `SQ-002` role: implemented; status: verified |
+| `app/(signed-in)/layout.tsx` | `SQ-002` role: implemented; status: verified<br>`SQ-003` role: implemented; status: in_progress |
+| `app/(splash)/GetStarted/GetStarted.tsx` | `SQ-002` role: implemented; status: verified |
+| `app/(splash)/layout.tsx` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified |
+| `app/(splash)/page.tsx` | `SQ-002` role: implemented; status: verified |
+| `app/layout.tsx` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified |
 | `app/product/layout.tsx` | `SQ-001` role: implemented; status: verified |
-| `app/signin/page.tsx` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: implemented |
-| `components/ConvexClientProvider.tsx` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: implemented<br>`SQ-003` role: implemented; status: in_progress |
-| `components/ui/button.tsx` | `SQ-002` role: implemented; status: implemented<br>`SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress |
-| `components/ui/input.tsx` | `SQ-002` role: implemented; status: implemented<br>`SQ-004` role: implemented; status: in_progress |
-| `convex/_generated/ai/guidelines.md` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: implemented |
-| `convex/_generated/api.d.ts` | `SQ-002` role: implemented; status: implemented<br>`SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress<br>`SQ-005` role: implemented; status: in_progress<br>`SQ-006` role: planned; status: planned<br>`SQ-007` role: planned; status: planned<br>`SQ-008` role: planned; status: planned |
-| `convex/auth.config.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: implemented |
-| `convex/auth.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: implemented |
-| `convex/http.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: implemented |
+| `app/signin/page.tsx` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified |
+| `components/ConvexClientProvider.tsx` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified<br>`SQ-003` role: implemented; status: in_progress |
+| `components/ui/button.tsx` | `SQ-002` role: implemented; status: verified<br>`SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress |
+| `components/ui/input.tsx` | `SQ-002` role: implemented; status: verified<br>`SQ-004` role: implemented; status: in_progress |
+| `convex/_generated/ai/guidelines.md` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified |
+| `convex/_generated/api.d.ts` | `SQ-002` role: implemented; status: verified<br>`SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress<br>`SQ-005` role: implemented; status: in_progress<br>`SQ-006` role: planned; status: planned<br>`SQ-007` role: planned; status: planned<br>`SQ-008` role: planned; status: planned |
+| `convex/auth.config.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified |
+| `convex/auth.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified |
+| `convex/http.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified |
 | `convex/messages.ts` | `SQ-001` role: implemented; status: verified |
 | `convex/people.ts` | `SQ-004` role: implemented; status: in_progress<br>`SQ-005` role: implemented; status: in_progress<br>`SQ-006` role: planned; status: planned<br>`SQ-007` role: planned; status: planned<br>`SQ-008` role: planned; status: planned |
 | `convex/personImages.ts` | `SQ-005` role: implemented; status: in_progress<br>`SQ-007` role: planned; status: planned |
 | `convex/quotes.ts` | `SQ-008` role: planned; status: planned |
-| `convex/schema.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: implemented<br>`SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress<br>`SQ-005` role: implemented; status: in_progress<br>`SQ-007` role: planned; status: planned<br>`SQ-008` role: planned; status: planned |
+| `convex/schema.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified<br>`SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress<br>`SQ-005` role: implemented; status: in_progress<br>`SQ-007` role: planned; status: planned<br>`SQ-008` role: planned; status: planned |
 | `convex/testAdmin.ts` | `SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress<br>`SQ-005` role: implemented; status: in_progress<br>`SQ-006` role: planned; status: planned<br>`SQ-007` role: planned; status: planned<br>`SQ-008` role: planned; status: planned |
-| `convex/testAuthCleanup.ts` | `SQ-002` role: implemented; status: implemented |
+| `convex/testAuthCleanup.ts` | `SQ-002` role: implemented; status: verified |
 | `convex/tsconfig.json` | `SQ-001` role: implemented; status: verified |
-| `convex/users.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: implemented<br>`SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress<br>`SQ-005` role: implemented; status: in_progress |
+| `convex/users.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified<br>`SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress<br>`SQ-005` role: implemented; status: in_progress |
 | `eslint.config.mjs` | `SQ-001` role: implemented; status: verified |
-| `next.config.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: implemented |
+| `next.config.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified |
 | `package-lock.json` | `SQ-001` role: implemented; status: verified |
-| `package.json` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: implemented |
-| `playwright.config.ts` | `SQ-002` role: implemented; status: implemented |
-| `proxy.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: implemented<br>`SQ-003` role: implemented; status: in_progress |
+| `package.json` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified |
+| `playwright.config.ts` | `SQ-002` role: implemented; status: verified |
+| `proxy.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified<br>`SQ-003` role: implemented; status: in_progress |
 | `tailwind.config.ts` | `SQ-001` role: implemented; status: verified |
-| `tests/e2e/account-flow.spec.ts` | `SQ-002` role: implemented; status: implemented<br>`SQ-002` role: verified; status: implemented |
+| `tests/e2e/account-flow.spec.ts` | `SQ-002` role: implemented; status: verified<br>`SQ-002` role: verified; status: verified |
 | `tests/e2e/admin-dashboard.spec.ts` | `SQ-003` role: implemented; status: in_progress<br>`SQ-003` role: verified; status: in_progress |
 | `tests/e2e/admin-people.spec.ts` | `SQ-004` role: implemented; status: in_progress<br>`SQ-004` role: verified; status: in_progress<br>`SQ-005` role: implemented; status: in_progress<br>`SQ-005` role: verified; status: in_progress<br>`SQ-006` role: planned; status: planned<br>`SQ-006` role: planned-verification; status: planned<br>`SQ-007` role: planned; status: planned<br>`SQ-007` role: planned-verification; status: planned<br>`SQ-008` role: planned; status: planned<br>`SQ-008` role: planned-verification; status: planned |
 | `tsconfig.json` | `SQ-001` role: implemented; status: verified |
@@ -68,9 +68,9 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | Route | Stories |
 |---|---|
 | `/admin` | `SQ-003` role: verified; status: in_progress<br>`SQ-004` role: verified; status: in_progress<br>`SQ-005` role: verified; status: in_progress<br>`SQ-006` role: planned-verification; status: planned<br>`SQ-008` role: planned-verification; status: planned |
-| `/generator` | `SQ-001` role: verified; status: verified<br>`SQ-002` role: verified; status: implemented |
+| `/generator` | `SQ-001` role: verified; status: verified<br>`SQ-002` role: verified; status: verified |
 | `/product` | `SQ-001` role: verified; status: verified |
-| `/signin` | `SQ-001` role: verified; status: verified<br>`SQ-002` role: verified; status: implemented<br>`SQ-003` role: verified; status: in_progress<br>`SQ-004` role: verified; status: in_progress<br>`SQ-005` role: verified; status: in_progress<br>`SQ-006` role: planned-verification; status: planned<br>`SQ-007` role: planned-verification; status: planned<br>`SQ-008` role: planned-verification; status: planned |
+| `/signin` | `SQ-001` role: verified; status: verified<br>`SQ-002` role: verified; status: verified<br>`SQ-003` role: verified; status: in_progress<br>`SQ-004` role: verified; status: in_progress<br>`SQ-005` role: verified; status: in_progress<br>`SQ-006` role: planned-verification; status: planned<br>`SQ-007` role: planned-verification; status: planned<br>`SQ-008` role: planned-verification; status: planned |
 
 ## Verification Entries To Stories
 
@@ -93,37 +93,37 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | `current admin appears when the bounded user list is already full` | `SQ-003` role: verified; status: in_progress |
 | `direct person editor access can add a sourced quote` | `SQ-008` role: planned-verification; status: planned |
 | `direct person editor access works for admins` | `SQ-006` role: planned-verification; status: planned |
-| `duplicate email signup shows recoverable account-exists feedback` | `SQ-002` role: verified; status: implemented |
+| `duplicate email signup shows recoverable account-exists feedback` | `SQ-002` role: verified; status: verified |
 | `ESLint flat-config project scan` | `SQ-001` role: verified; status: verified |
-| `failed password login shows inline feedback` | `SQ-002` role: verified; status: implemented |
-| `homepage mobile layout exposes account CTA` | `SQ-002` role: verified; status: implemented |
-| `homepage presents So Quotable account creation copy` | `SQ-002` role: verified; status: implemented |
-| `homepage primary account CTA leads directly to sign-in` | `SQ-002` role: verified; status: implemented |
-| `invalid email submission shows recoverable feedback` | `SQ-002` role: verified; status: implemented |
+| `failed password login shows inline feedback` | `SQ-002` role: verified; status: verified |
+| `homepage mobile layout exposes account CTA` | `SQ-002` role: verified; status: verified |
+| `homepage presents So Quotable account creation copy` | `SQ-002` role: verified; status: verified |
+| `homepage primary account CTA leads directly to sign-in` | `SQ-002` role: verified; status: verified |
+| `invalid email submission shows recoverable feedback` | `SQ-002` role: verified; status: verified |
 | `Next.js production build` | `SQ-001` role: verified; status: verified |
 | `non-admin cannot manage people` | `SQ-004` role: verified; status: in_progress |
 | `non-admin cannot manage person editor images` | `SQ-007` role: planned-verification; status: planned |
 | `non-admin cannot manage person editor quotes` | `SQ-008` role: planned-verification; status: planned |
 | `non-admin cannot manage person images` | `SQ-005` role: verified; status: in_progress |
 | `non-admin cannot open a person editor` | `SQ-006` role: planned-verification; status: planned |
-| `password signup and returning login reach generator` | `SQ-002` role: verified; status: implemented |
-| `password signup validation is recoverable` | `SQ-002` role: verified; status: implemented |
+| `password signup and returning login reach generator` | `SQ-002` role: verified; status: verified |
+| `password signup validation is recoverable` | `SQ-002` role: verified; status: verified |
 | `person editor image deletion preserves person identity` | `SQ-007` role: planned-verification; status: planned |
 | `person editor image validation is recoverable` | `SQ-007` role: planned-verification; status: planned |
 | `person editor quote attribution survives person rename` | `SQ-008` role: planned-verification; status: planned |
 | `person editor quote requires a source URL` | `SQ-008` role: planned-verification; status: planned |
 | `person editor quote validates source URL` | `SQ-008` role: planned-verification; status: planned |
 | `person editor validation is recoverable` | `SQ-006` role: planned-verification; status: planned |
-| `returning email/password login is available` | `SQ-002` role: verified; status: implemented |
-| `sign-in page exposes email/password signup only` | `SQ-002` role: verified; status: implemented |
-| `sign-in page shows configured account methods` | `SQ-002` role: verified; status: implemented |
-| `signed-in user can sign out completely` | `SQ-002` role: verified; status: implemented |
-| `signup validation errors clear after correction and mode change` | `SQ-002` role: verified; status: implemented |
+| `returning email/password login is available` | `SQ-002` role: verified; status: verified |
+| `sign-in page exposes email/password signup only` | `SQ-002` role: verified; status: verified |
+| `sign-in page shows configured account methods` | `SQ-002` role: verified; status: verified |
+| `signed-in user can sign out completely` | `SQ-002` role: verified; status: verified |
+| `signup validation errors clear after correction and mode change` | `SQ-002` role: verified; status: verified |
 | `unauthenticated admin people route redirects to sign-in` | `SQ-004` role: verified; status: in_progress |
 | `unauthenticated admin route redirects to sign-in` | `SQ-003` role: verified; status: in_progress |
-| `unauthenticated generator route redirects to sign-in` | `SQ-002` role: verified; status: implemented |
+| `unauthenticated generator route redirects to sign-in` | `SQ-002` role: verified; status: verified |
 | `unauthenticated person editor image workflow redirects to sign-in` | `SQ-007` role: planned-verification; status: planned |
 | `unauthenticated person editor quote workflow redirects to sign-in` | `SQ-008` role: planned-verification; status: planned |
 | `unauthenticated person editor route redirects to sign-in` | `SQ-006` role: planned-verification; status: planned |
 | `unauthenticated person image route redirects to sign-in` | `SQ-005` role: verified; status: in_progress |
-| `weak non-empty password validation is recoverable` | `SQ-002` role: verified; status: implemented |
+| `weak non-empty password validation is recoverable` | `SQ-002` role: verified; status: verified |

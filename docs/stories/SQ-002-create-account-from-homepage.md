@@ -1,9 +1,9 @@
 ---
 id: SQ-002
-status: implemented
+status: verified
 created: 2026-06-10
 modified: 2026-06-11
-last_verified:
+last_verified: 2026-06-11
 ---
 
 # Create Account From Homepage
@@ -66,26 +66,26 @@ Supporting:
 
 | Type | Test / Scenario | Proves | Status |
 |---|---|---|---|
-| Automated | `tests/e2e/account-flow.spec.ts` / `homepage presents So Quotable account creation copy` | The homepage presents the So Quotable entry point for unauthenticated users. | Passing locally on 2026-06-10 |
-| Automated | `tests/e2e/account-flow.spec.ts` / `homepage primary account CTA leads directly to sign-in` | A new user can follow the homepage account CTA directly to `/signin`. | Passing locally on 2026-06-10 |
-| Automated | `tests/e2e/account-flow.spec.ts` / `homepage mobile layout exposes account CTA` | The account creation path remains visible and linked to `/signin` on mobile. | Passing locally on 2026-06-10 |
-| Automated | `tests/e2e/account-flow.spec.ts` / `sign-in page shows configured account methods` | The authentication UI renders the configured email account method. | Passing locally on 2026-06-10 |
-| Automated | `tests/e2e/account-flow.spec.ts` / `unauthenticated generator route redirects to sign-in` | Unauthenticated users who open `/generator` are redirected to `/signin`. | Passing locally on 2026-06-10 |
-| Automated | `tests/e2e/account-flow.spec.ts` / `invalid email submission shows recoverable feedback` | Invalid email input shows recoverable user-facing feedback. | Passing locally on 2026-06-10 |
-| Automated | `tests/e2e/account-flow.spec.ts` / `sign-in page exposes email/password signup only` | Password signup fields and autocomplete behavior are configured for account creation, with out-of-scope auth methods absent. | Passing locally on 2026-06-10 |
-| Automated | `tests/e2e/account-flow.spec.ts` / `password signup validation is recoverable` | Missing password and mismatched confirmation errors are visible and recoverable. | Passing locally on 2026-06-10 |
-| Automated | `tests/e2e/account-flow.spec.ts` / `weak non-empty password validation is recoverable` | Weak non-empty passwords show recoverable validation and clear after correction. | Passing locally on 2026-06-10 |
-| Automated | `tests/e2e/account-flow.spec.ts` / `signup validation errors clear after correction and mode change` | Validation errors clear after corrected input and after switching to sign-in mode. | Passing locally on 2026-06-10 |
-| Automated | `tests/e2e/account-flow.spec.ts` / `returning email/password login is available` | Returning-user login mode is available with current-password autocomplete and no confirmation field. | Passing locally on 2026-06-10 |
-| Automated | `tests/e2e/account-flow.spec.ts` / `failed password login shows inline feedback` | Failed login shows inline recoverable feedback and keeps the user on `/signin`. | Passing locally on 2026-06-10 |
-| Automated | `tests/e2e/account-flow.spec.ts` / `duplicate email signup shows recoverable account-exists feedback` | Duplicate email signup failure is recoverable, does not leave `/signin`, and clears after password edits. | Passing locally on 2026-06-10 |
-| Automated | `tests/e2e/account-flow.spec.ts` / `password signup and returning login reach generator` | Provider-backed password signup creates a usable account, logs the user into `/generator`, returning login reaches `/generator`, authenticated `/signin` redirects to `/generator`, and test-account cleanup runs. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `homepage presents So Quotable account creation copy` | The homepage presents the So Quotable entry point for unauthenticated users. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `homepage primary account CTA leads directly to sign-in` | A new user can follow the homepage account CTA directly to `/signin`. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `homepage mobile layout exposes account CTA` | The account creation path remains visible and linked to `/signin` on mobile. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `sign-in page shows configured account methods` | The authentication UI renders the configured email account method. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `unauthenticated generator route redirects to sign-in` | Unauthenticated users who open `/generator` are redirected to `/signin`. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `invalid email submission shows recoverable feedback` | Invalid email input shows recoverable user-facing feedback. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `sign-in page exposes email/password signup only` | Password signup fields and autocomplete behavior are configured for account creation, with out-of-scope auth methods absent. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `password signup validation is recoverable` | Missing password and mismatched confirmation errors are visible and recoverable. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `weak non-empty password validation is recoverable` | Weak non-empty passwords show recoverable validation and clear after correction. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `signup validation errors clear after correction and mode change` | Validation errors clear after corrected input and after switching to sign-in mode. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `returning email/password login is available` | Returning-user login mode is available with current-password autocomplete and no confirmation field. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `failed password login shows inline feedback` | Failed login shows inline recoverable feedback and keeps the user on `/signin`. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `duplicate email signup shows recoverable account-exists feedback` | Duplicate email signup failure is recoverable, does not leave `/signin`, and clears after password edits. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `password signup and returning login reach generator` | Provider-backed password signup creates a usable account, logs the user into `/generator`, returning login reaches `/generator`, authenticated `/signin` redirects to `/generator`, and test-account cleanup runs. | Passing locally on 2026-06-11 |
 | Automated | `tests/e2e/account-flow.spec.ts` / `signed-in user can sign out completely` | A signed-in user can sign out from the authenticated app shell, returns to `/signin`, and cannot reopen `/generator` without signing in again. | Passing locally on 2026-06-11 |
 | Manual | Provider-backed Playwright run against the configured local/dev Convex deployment. | Manual verification is not required for current SQ-002 proof once the listed Playwright cases pass. | Not required |
 
 ## Verification Gaps
 
-- None remaining for local/dev SQ-002 verification. Story lifecycle remains `implemented` until the user confirms promotion to `verified`.
+- None remaining.
 
 ## Notes
 
@@ -98,5 +98,6 @@ Supporting:
 - Signup now waits for the protected generator route to become reachable after Convex Auth returns so the route guard cannot bounce users back to `/signin` during the session handshake.
 - The authenticated app shell exposes a sign-out control that calls Convex Auth sign-out and returns the user to `/signin`.
 - Sign-out verification passed on 2026-06-11 with `npm run test:e2e -- --grep "signed-in user can sign out completely"`.
+- Full SQ-002 verification passed on 2026-06-11 as part of `npx playwright test tests/e2e/account-flow.spec.ts tests/e2e/admin-dashboard.spec.ts tests/e2e/admin-people.spec.ts --project=chromium`.
 - Authenticated users land on `/generator`, a placeholder route for future quote generation.
 - Development signup requires a hydrated client. `next.config.ts` allows `127.0.0.1` as a dev origin, and the signup form uses `method="post"` so an unhydrated form cannot leak credentials into the URL as query parameters.
