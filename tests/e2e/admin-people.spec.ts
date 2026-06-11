@@ -165,6 +165,16 @@ test.describe("SQ-004 admin people management", () => {
 
       await expect(page.getByText(renamedPersonName)).not.toBeVisible();
       await expect(page.getByText(renamedPersonSlug)).not.toBeVisible();
+
+      await page.getByLabel(/person name/i).fill(renamedPersonName);
+      await page.getByRole("button", { name: /^add person$/i }).click();
+
+      const restoredRow = page.getByRole("row").filter({
+        hasText: renamedPersonName,
+      });
+      await expect(restoredRow).toBeVisible();
+      await expect(restoredRow).toContainText(renamedPersonSlug);
+      await expect(restoredRow).toContainText(personId ?? "");
     } finally {
       await cleanupSq004People([personSlug, renamedPersonSlug]);
       await cleanupSq004Account(email);

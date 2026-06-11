@@ -9,12 +9,16 @@ import { FormEvent, useState } from "react";
 
 type PendingAction = null | "create" | `rename:${string}` | `remove:${string}`;
 
+const adminPeopleLimit = 100;
+
 function getErrorMessage(error: unknown) {
   return error instanceof Error ? error.message : "The request failed.";
 }
 
 export function PeopleAdmin() {
-  const people = useQuery(api.people.listActiveForAdmin, { limit: 100 });
+  const people = useQuery(api.people.listActiveForAdmin, {
+    limit: adminPeopleLimit,
+  });
   const createPerson = useMutation(api.people.createForAdmin);
   const renamePerson = useMutation(api.people.renameForAdmin);
   const removePerson = useMutation(api.people.removeForAdmin);
@@ -28,10 +32,21 @@ export function PeopleAdmin() {
     useState<Id<"people"> | null>(null);
   const [rowError, setRowError] = useState<string | null>(null);
   const [pendingAction, setPendingAction] = useState<PendingAction>(null);
+  const hasPendingAction = pendingAction !== null;
   const isSubmitting = pendingAction === "create";
+  const peopleCountLabel =
+    people === undefined
+      ? "Loading people"
+      : people.length >= adminPeopleLimit
+        ? `Showing first ${adminPeopleLimit} people`
+        : `Showing ${people.length} people`;
 
   function handleCreate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (hasPendingAction) {
+      return;
+    }
 
     const nextDisplayName = displayName.trim().replace(/\s+/g, " ");
     if (nextDisplayName.length === 0) {
@@ -56,6 +71,10 @@ export function PeopleAdmin() {
     _id: Id<"people">;
     displayName: string;
   }) {
+    if (hasPendingAction) {
+      return;
+    }
+
     setEditingPersonId(person._id);
     setEditingDisplayName(person.displayName);
     setConfirmingRemovalId(null);
@@ -63,6 +82,10 @@ export function PeopleAdmin() {
   }
 
   function saveRename(personId: Id<"people">) {
+    if (hasPendingAction) {
+      return;
+    }
+
     const nextDisplayName = editingDisplayName.trim().replace(/\s+/g, " ");
     if (nextDisplayName.length === 0) {
       setRowError("Enter a Person name.");
@@ -84,6 +107,10 @@ export function PeopleAdmin() {
   }
 
   function remove(personId: Id<"people">) {
+    if (hasPendingAction) {
+      return;
+    }
+
     setPendingAction(`remove:${personId}`);
     setRowError(null);
     removePerson({ personId })
@@ -107,7 +134,7 @@ export function PeopleAdmin() {
           </p>
         </div>
         <span className="text-xs text-muted-foreground">
-          Showing {people?.length ?? 0} people
+          {peopleCountLabel}
         </span>
       </div>
 
@@ -125,7 +152,7 @@ export function PeopleAdmin() {
             id="person-display-name"
             name="displayName"
             value={displayName}
-            disabled={isSubmitting}
+            disabled={hasPendingAction}
             aria-describedby={formError ? "person-form-error" : undefined}
             aria-invalid={formError ? "true" : undefined}
             onChange={(event) => {
@@ -136,7 +163,7 @@ export function PeopleAdmin() {
             }}
           />
         </div>
-        <Button type="submit" disabled={isSubmitting}>
+        <Button type="submit" disabled={hasPendingAction}>
           {isSubmitting ? "Adding..." : "Add Person"}
         </Button>
         {formError ? (
@@ -199,7 +226,7 @@ export function PeopleAdmin() {
                           <Input
                             id={`person-rename-${person._id}`}
                             value={editingDisplayName}
-                            disabled={isRenaming}
+                            disabled={hasPendingAction}
                             aria-describedby={
                               rowError ? "person-row-error" : undefined
                             }
@@ -229,7 +256,7 @@ export function PeopleAdmin() {
                             <Button
                               type="button"
                               size="sm"
-                              disabled={isRenaming}
+                              disabled={hasPendingAction}
                               onClick={() => saveRename(person._id)}
                             >
                               {isRenaming ? "Saving..." : "Save"}
@@ -238,7 +265,7 @@ export function PeopleAdmin() {
                               type="button"
                               size="sm"
                               variant="ghost"
-                              disabled={isRenaming}
+                              disabled={hasPendingAction}
                               onClick={() => {
                                 setEditingPersonId(null);
                                 setEditingDisplayName("");
@@ -253,6 +280,7 @@ export function PeopleAdmin() {
                             type="button"
                             size="sm"
                             variant="outline"
+                            disabled={hasPendingAction}
                             onClick={() => startRename(person)}
                           >
                             Rename
@@ -268,7 +296,7 @@ export function PeopleAdmin() {
                               type="button"
                               size="sm"
                               variant="destructive"
-                              disabled={isRemoving}
+                              disabled={hasPendingAction}
                               onClick={() => remove(person._id)}
                             >
                               {isRemoving ? "Removing..." : "Confirm Remove"}
@@ -277,7 +305,7 @@ export function PeopleAdmin() {
                               type="button"
                               size="sm"
                               variant="ghost"
-                              disabled={isRemoving}
+                              disabled={hasPendingAction}
                               onClick={() => setConfirmingRemovalId(null)}
                             >
                               Cancel
@@ -288,6 +316,7 @@ export function PeopleAdmin() {
                             type="button"
                             size="sm"
                             variant="ghost"
+                            disabled={hasPendingAction}
                             onClick={() => {
                               setConfirmingRemovalId(person._id);
                               setEditingPersonId(null);

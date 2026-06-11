@@ -88,14 +88,12 @@ export const listActiveForAdmin = query({
     );
     const people = await ctx.db
       .query("people")
-      .withIndex("by_status", (q) => q.eq("status", "published"))
+      .withIndex("by_status_and_displayName", (q) =>
+        q.eq("status", "published"),
+      )
       .take(limit);
 
-    return people
-      .map(toPublicPerson)
-      .sort((first, second) =>
-        first.displayName.localeCompare(second.displayName),
-      );
+    return people.map(toPublicPerson);
   },
 });
 
@@ -107,7 +105,26 @@ export const createForAdmin = mutation({
     const admin = await requireAdmin(ctx);
     const { displayName, slug } = validateDisplayName(args.displayName);
 
-    await assertSlugAvailable(ctx, slug);
+    const existingPerson = await getSlugOwner(ctx, slug);
+    if (existingPerson !== null) {
+      if (existingPerson.status !== "archived") {
+        throw new Error("A Person with that name already exists.");
+      }
+
+      await ctx.db.patch(existingPerson._id, {
+        displayName,
+        status: "published",
+        reviewedByUserId: admin._id,
+        reviewedAt: Date.now(),
+      });
+
+      const restoredPerson = await ctx.db.get(existingPerson._id);
+      if (restoredPerson === null) {
+        throw new Error("Person was not restored.");
+      }
+
+      return toPublicPerson(restoredPerson);
+    }
 
     const personId = await ctx.db.insert("people", {
       displayName,
