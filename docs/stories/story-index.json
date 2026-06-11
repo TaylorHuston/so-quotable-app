@@ -45,6 +45,7 @@
       "status": "implemented",
       "path": "docs/stories/SQ-002-create-account-from-homepage.md",
       "implemented_by": [
+        "app/(signed-in)/_components/SignedInShell.tsx",
         "app/(splash)/GetStarted/GetStarted.tsx",
         "app/(splash)/layout.tsx",
         "app/(splash)/page.tsx",
@@ -87,6 +88,7 @@
         "returning email/password login is available",
         "sign-in page exposes email/password signup only",
         "sign-in page shows configured account methods",
+        "signed-in user can sign out completely",
         "signup validation errors clear after correction and mode change",
         "unauthenticated generator route redirects to sign-in",
         "weak non-empty password validation is recoverable"
@@ -123,9 +125,95 @@
         "authenticated non-admin cannot see the admin dashboard",
         "unauthenticated admin route redirects to sign-in"
       ]
+    },
+    {
+      "id": "SQ-004",
+      "title": "Admin Manage People",
+      "status": "in_progress",
+      "path": "docs/stories/SQ-004-admin-manage-people.md",
+      "implemented_by": [
+        "app/(signed-in)/_components/SignedInShell.tsx",
+        "app/(signed-in)/admin/AdminDashboard.tsx",
+        "app/(signed-in)/admin/error.tsx",
+        "app/(signed-in)/admin/page.tsx",
+        "app/(signed-in)/admin/PeopleAdmin.tsx",
+        "components/ui/button.tsx",
+        "components/ui/input.tsx",
+        "convex/_generated/api.d.ts",
+        "convex/people.ts",
+        "convex/schema.ts",
+        "convex/testAdmin.ts",
+        "convex/users.ts",
+        "tests/e2e/admin-people.spec.ts"
+      ],
+      "verification_paths": [
+        "tests/e2e/admin-people.spec.ts"
+      ],
+      "verification_routes": [
+        "/admin",
+        "/signin"
+      ],
+      "verification_entries": [
+        "admin people validation is recoverable",
+        "authenticated admin can add rename and remove people",
+        "non-admin cannot manage people",
+        "unauthenticated admin people route redirects to sign-in"
+      ]
     }
   ],
   "files": {
+    "app/(signed-in)/_components/SignedInShell.tsx": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "implemented"
+      }
+    ],
+    "app/(signed-in)/admin/AdminDashboard.tsx": [
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "implemented"
+      }
+    ],
+    "app/(signed-in)/admin/error.tsx": [
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "implemented"
+      }
+    ],
+    "app/(signed-in)/admin/page.tsx": [
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "implemented"
+      }
+    ],
+    "app/(signed-in)/admin/PeopleAdmin.tsx": [
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "implemented"
+      }
+    ],
     "app/(splash)/GetStarted/GetStarted.tsx": [
       {
         "story_id": "SQ-002",
@@ -274,6 +362,13 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
+      },
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "implemented"
       }
     ],
     "components/ui/card.tsx": [
@@ -291,6 +386,13 @@
         "title": "Create Account From Homepage",
         "status": "implemented",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       }
     ],
@@ -323,6 +425,13 @@
         "title": "Admin Dashboard User List",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       }
     ],
@@ -383,6 +492,15 @@
         "role": "implemented"
       }
     ],
+    "convex/people.ts": [
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "implemented"
+      }
+    ],
     "convex/schema.ts": [
       {
         "story_id": "SQ-001",
@@ -404,6 +522,13 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
+      },
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "implemented"
       }
     ],
     "convex/testAdmin.ts": [
@@ -412,6 +537,13 @@
         "title": "Admin Dashboard User List",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       }
     ],
@@ -453,6 +585,13 @@
         "title": "Admin Dashboard User List",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       }
     ],
@@ -579,6 +718,22 @@
         "role": "verified"
       }
     ],
+    "tests/e2e/admin-people.spec.ts": [
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "verified"
+      }
+    ],
     "tsconfig.json": [
       {
         "story_id": "SQ-001",
@@ -596,6 +751,13 @@
         "title": "Admin Dashboard User List",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "verified"
+      },
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       }
     ],
@@ -638,10 +800,35 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
+      },
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "verified"
       }
     ]
   },
   "verification_entries": {
+    "admin people validation is recoverable": [
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "verified"
+      }
+    ],
+    "authenticated admin can add rename and remove people": [
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "verified"
+      }
+    ],
     "authenticated admin sees the admin dashboard and user list": [
       {
         "story_id": "SQ-003",
@@ -723,6 +910,15 @@
         "role": "verified"
       }
     ],
+    "non-admin cannot manage people": [
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "verified"
+      }
+    ],
     "password signup and returning login reach generator": [
       {
         "story_id": "SQ-002",
@@ -768,12 +964,30 @@
         "role": "verified"
       }
     ],
+    "signed-in user can sign out completely": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "implemented",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
     "signup validation errors clear after correction and mode change": [
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
         "status": "implemented",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "unauthenticated admin people route redirects to sign-in": [
+      {
+        "story_id": "SQ-004",
+        "title": "Admin Manage People",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       }
     ],

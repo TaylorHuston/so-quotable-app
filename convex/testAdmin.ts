@@ -2,10 +2,24 @@ import { v } from "convex/values";
 import { mutation } from "./_generated/server";
 
 const sq003EmailPattern = /^sq003-e2e\+[^@]+@example\.test$/;
+const sq004EmailPattern = /^sq004-e2e\+[^@]+@example\.test$/;
+const sq004PersonSlugPattern = /^sq004-e2e-[a-z0-9-]+$/;
 
 function assertSq003Email(email: string) {
   if (!sq003EmailPattern.test(email)) {
     throw new Error("Refusing to mutate non-SQ-003 test account");
+  }
+}
+
+function assertSq004Email(email: string) {
+  if (!sq004EmailPattern.test(email)) {
+    throw new Error("Refusing to mutate non-SQ-004 test account");
+  }
+}
+
+function assertSq004PersonSlug(slug: string) {
+  if (!sq004PersonSlugPattern.test(slug)) {
+    throw new Error("Refusing to mutate non-SQ-004 test Person");
   }
 }
 
@@ -95,5 +109,119 @@ export const markSq003TestAdmin = mutation({
     }
 
     return { updatedUsers: users.length };
+  },
+});
+
+export const cleanupSq004TestAccount = mutation({
+  args: {
+    email: v.string(),
+  },
+  handler: async (ctx, args) => {
+    assertSq004Email(args.email);
+
+    const users = await ctx.db
+      .query("users")
+      .withIndex("email", (q) => q.eq("email", args.email))
+      .collect();
+
+    for (const user of users) {
+      const accounts = await ctx.db
+        .query("authAccounts")
+        .withIndex("userIdAndProvider", (q) => q.eq("userId", user._id))
+        .collect();
+
+      for (const account of accounts) {
+        const verificationCodes = await ctx.db
+          .query("authVerificationCodes")
+          .withIndex("accountId", (q) => q.eq("accountId", account._id))
+          .collect();
+
+        for (const verificationCode of verificationCodes) {
+          await ctx.db.delete(verificationCode._id);
+        }
+
+        await ctx.db.delete(account._id);
+      }
+
+      const sessions = await ctx.db
+        .query("authSessions")
+        .withIndex("userId", (q) => q.eq("userId", user._id))
+        .collect();
+
+      for (const session of sessions) {
+        const refreshTokens = await ctx.db
+          .query("authRefreshTokens")
+          .withIndex("sessionId", (q) => q.eq("sessionId", session._id))
+          .collect();
+
+        for (const refreshToken of refreshTokens) {
+          await ctx.db.delete(refreshToken._id);
+        }
+
+        const verifiers = await ctx.db
+          .query("authVerifiers")
+          .filter((q) => q.eq(q.field("sessionId"), session._id))
+          .collect();
+
+        for (const verifier of verifiers) {
+          await ctx.db.delete(verifier._id);
+        }
+
+        await ctx.db.delete(session._id);
+      }
+
+      await ctx.db.delete(user._id);
+    }
+
+    return { deletedUsers: users.length };
+  },
+});
+
+export const markSq004TestAdmin = mutation({
+  args: {
+    email: v.string(),
+  },
+  handler: async (ctx, args) => {
+    assertSq004Email(args.email);
+
+    const users = await ctx.db
+      .query("users")
+      .withIndex("email", (q) => q.eq("email", args.email))
+      .collect();
+
+    if (users.length === 0) {
+      throw new Error("SQ-004 test account was not found");
+    }
+
+    for (const user of users) {
+      await ctx.db.patch(user._id, { isAdmin: true });
+    }
+
+    return { updatedUsers: users.length };
+  },
+});
+
+export const cleanupSq004TestPeople = mutation({
+  args: {
+    slugs: v.array(v.string()),
+  },
+  handler: async (ctx, args) => {
+    let archivedPeople = 0;
+
+    for (const slug of args.slugs) {
+      assertSq004PersonSlug(slug);
+
+      const people = await ctx.db
+        .query("people")
+        .withIndex("by_slug", (q) => q.eq("slug", slug))
+        .collect();
+
+      for (const person of people) {
+        await ctx.db.patch(person._id, { status: "archived" });
+        archivedPeople += 1;
+      }
+    }
+
+    return { archivedPeople };
   },
 });
