@@ -77,6 +77,7 @@ Supporting:
 - People slugs are generated from normalized display names; slug collisions are rejected to prevent duplicate or ambiguous public identities.
 - If quote attribution exists by implementation time, removal must not silently orphan or corrupt existing quote records.
 - Local/dev verification passed on 2026-06-11 with `npm run test:e2e -- tests/e2e/admin-people.spec.ts`, `npm run test:e2e -- tests/e2e/admin-dashboard.spec.ts`, `npm run test:e2e -- tests/e2e/account-flow.spec.ts`, `npm run lint`, `npm run build`, and `npx convex dev --once`.
+- Merge review on 2026-06-11 fixed the public test-admin helper blocker by requiring `TEST_ADMIN_HELPERS_ENABLED=true` in the Convex deployment environment; the current dev deployment has that flag set for e2e and manual verification.
 - Implementation plan: `.agents/plans/so-quotable/SQ-004-admin-manage-people-plan.md`.
 - Planning signal: backend-developer for Convex People queries, mutations, slug/name collision handling, and server-side admin checks.
 - Planning signal: frontend-developer for admin People management layout, forms, confirmation controls, and inline states.

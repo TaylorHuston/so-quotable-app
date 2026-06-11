@@ -5,6 +5,12 @@ const sq003EmailPattern = /^sq003-e2e\+[^@]+@example\.test$/;
 const sq004EmailPattern = /^sq004-e2e\+[^@]+@example\.test$/;
 const sq004PersonSlugPattern = /^sq004-e2e-[a-z0-9-]+$/;
 
+function assertTestAdminHelpersEnabled() {
+  if (process.env.TEST_ADMIN_HELPERS_ENABLED !== "true") {
+    throw new Error("Test admin helpers are only available on dev deployments");
+  }
+}
+
 function assertSq003Email(email: string) {
   if (!sq003EmailPattern.test(email)) {
     throw new Error("Refusing to mutate non-SQ-003 test account");
@@ -28,6 +34,7 @@ export const cleanupSq003TestAccount = mutation({
     email: v.string(),
   },
   handler: async (ctx, args) => {
+    assertTestAdminHelpersEnabled();
     assertSq003Email(args.email);
 
     const users = await ctx.db
@@ -93,6 +100,7 @@ export const markSq003TestAdmin = mutation({
     email: v.string(),
   },
   handler: async (ctx, args) => {
+    assertTestAdminHelpersEnabled();
     assertSq003Email(args.email);
 
     const users = await ctx.db
@@ -117,6 +125,7 @@ export const cleanupSq004TestAccount = mutation({
     email: v.string(),
   },
   handler: async (ctx, args) => {
+    assertTestAdminHelpersEnabled();
     assertSq004Email(args.email);
 
     const users = await ctx.db
@@ -182,6 +191,7 @@ export const markSq004TestAdmin = mutation({
     email: v.string(),
   },
   handler: async (ctx, args) => {
+    assertTestAdminHelpersEnabled();
     assertSq004Email(args.email);
 
     const users = await ctx.db
@@ -206,6 +216,7 @@ export const cleanupSq004TestPeople = mutation({
     slugs: v.array(v.string()),
   },
   handler: async (ctx, args) => {
+    assertTestAdminHelpersEnabled();
     let archivedPeople = 0;
 
     for (const slug of args.slugs) {
