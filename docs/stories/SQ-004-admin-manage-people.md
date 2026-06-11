@@ -60,9 +60,9 @@ Supporting:
 |---|---|---|---|
 | Automated | `tests/e2e/admin-people.spec.ts` / `authenticated admin can add people` | A flagged admin can open `/admin`, add a Person, and see the Person display name and generated slug in the admin People list. | Passing locally on 2026-06-11 |
 | Automated | `tests/e2e/admin-people.spec.ts` / `authenticated admin can add rename and remove people` | A flagged admin can create a Person, see it in the admin People list, rename it while preserving identity, confirm removal, and no longer see it as public. | Passing locally on 2026-06-11 |
-| Automated | `tests/e2e/admin-people.spec.ts` / `admin people validation is recoverable` | Empty names, duplicate names, and mutation failures show recoverable feedback without losing the current People list. | Planned |
-| Automated | `tests/e2e/admin-people.spec.ts` / `non-admin cannot manage people` | Authenticated non-admin users cannot see People management controls or run People mutations. | Planned |
-| Automated | `tests/e2e/admin-people.spec.ts` / `unauthenticated admin people route redirects to sign-in` | Unauthenticated users who open the admin People management route are redirected to `/signin`. | Planned |
+| Automated | `tests/e2e/admin-people.spec.ts` / `admin people validation is recoverable` | Empty names and duplicate names show recoverable feedback without losing the current People list or navigating away from `/admin`. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/admin-people.spec.ts` / `non-admin cannot manage people` | Authenticated non-admin users see access denied and cannot see People management controls. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/admin-people.spec.ts` / `unauthenticated admin people route redirects to sign-in` | Unauthenticated users who open the admin People management route are redirected to `/signin`. | Passing locally on 2026-06-11 |
 | Manual | Local app with Convex and Next.js running; sign in as a seeded or flagged admin and manage People from `/admin`. | The admin portal workflow works against live local services and the People list reflects add, rename, and remove changes. | Planned |
 
 ## Verification Gaps

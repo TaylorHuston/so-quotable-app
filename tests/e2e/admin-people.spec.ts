@@ -171,4 +171,95 @@ test.describe("SQ-004 admin people management", () => {
       await clearBrowserAuth({ context, page });
     }
   });
+
+  test("admin people validation is recoverable", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed admin people tests",
+    );
+
+    const nonce = `${Date.now()}-${test.info().workerIndex}`;
+    const email = `sq004-e2e+validation-${nonce}@example.test`;
+    const personName = `SQ004 E2E Validation ${nonce}`;
+    const personSlug = `sq004-e2e-validation-${nonce}`;
+
+    await cleanupSq004Account(email);
+    await cleanupSq004People([personSlug]);
+
+    try {
+      await createPasswordAccount(page, email);
+      await markSq004Admin(email);
+
+      await page.goto("/admin");
+
+      await page.getByRole("button", { name: /^add person$/i }).click();
+
+      await expect(page.getByText(/enter a person name/i)).toBeVisible();
+      await expect(page).toHaveURL(/\/admin$/);
+
+      await page.getByLabel(/person name/i).fill(personName);
+      await expect(page.getByText(/enter a person name/i)).not.toBeVisible();
+      await page.getByRole("button", { name: /^add person$/i }).click();
+      await expect(page.getByText(personName)).toBeVisible();
+
+      await page.getByLabel(/person name/i).fill(personName);
+      await page.getByRole("button", { name: /^add person$/i }).click();
+
+      const adminMain = page.getByRole("main", { name: /admin dashboard/i });
+
+      await expect(adminMain.getByText(/already exists/i)).toBeVisible();
+
+      await page.getByLabel(/person name/i).fill(`${personName} New`);
+      await expect(adminMain.getByText(/already exists/i)).not.toBeVisible();
+    } finally {
+      await cleanupSq004People([personSlug, `${personSlug}-new`]);
+      await cleanupSq004Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("non-admin cannot manage people", async ({ context, page }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed admin people tests",
+    );
+
+    const email = `sq004-e2e+non-admin-${Date.now()}-${test.info().workerIndex}@example.test`;
+
+    await cleanupSq004Account(email);
+
+    try {
+      await createPasswordAccount(page, email);
+
+      await page.goto("/admin");
+
+      await expect(
+        page.getByRole("heading", { name: /access denied|not authorized/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("heading", { name: /^people$/i }),
+      ).not.toBeVisible();
+      await expect(page.getByLabel(/person name/i)).not.toBeVisible();
+      await expect(
+        page.getByRole("button", { name: /^add person$/i }),
+      ).not.toBeVisible();
+    } finally {
+      await cleanupSq004Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("unauthenticated admin people route redirects to sign-in", async ({
+    page,
+  }) => {
+    await page.goto("/admin");
+
+    await expect(page).toHaveURL(/\/signin$/);
+    await expect(
+      page.getByRole("heading", { name: /sign in or create an account/i }),
+    ).toBeVisible();
+  });
 });
