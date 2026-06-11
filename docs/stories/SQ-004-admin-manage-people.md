@@ -63,20 +63,20 @@ Supporting:
 | Automated | `tests/e2e/admin-people.spec.ts` / `admin people validation is recoverable` | Empty names and duplicate names show recoverable feedback without losing the current People list or navigating away from `/admin`. | Passing locally on 2026-06-11 |
 | Automated | `tests/e2e/admin-people.spec.ts` / `non-admin cannot manage people` | Authenticated non-admin users see access denied and cannot see People management controls. | Passing locally on 2026-06-11 |
 | Automated | `tests/e2e/admin-people.spec.ts` / `unauthenticated admin people route redirects to sign-in` | Unauthenticated users who open the admin People management route are redirected to `/signin`. | Passing locally on 2026-06-11 |
-| Manual | Local app with Convex and Next.js running; sign in as a seeded or flagged admin and manage People from `/admin`. | The admin portal workflow works against live local services and the People list reflects add, rename, and remove changes. | Planned |
+| Manual | Local app with Convex and Next.js running; sign in as a seeded or flagged admin and manage People from `/admin`. | The admin portal workflow works against live local services and the People list reflects add, rename, and remove changes. | Not required for local/dev proof once the automated SQ-004 browser tests pass |
 
 ## Verification Gaps
 
-- People management tests and UI do not exist yet.
-- The final route shape for the People management surface is TBD; it may live inside `/admin` or a nested admin route.
-- Production admin seeding or flagging workflow remains TBD from SQ-003.
+- None remaining for local/dev SQ-004 verification. Story lifecycle remains `in_progress` until the user confirms promotion to `implemented` or `verified`.
 
 ## Notes
 
 - The existing `people` table already models People separately from quotes, person images, and quote images.
+- The People management surface lives inside the existing `/admin` dashboard.
 - Phase 1 backend contract uses `status: "published"` for admin-created People and `status: "archived"` to remove People from the public active list while preserving record identity.
 - People slugs are generated from normalized display names; slug collisions are rejected to prevent duplicate or ambiguous public identities.
 - If quote attribution exists by implementation time, removal must not silently orphan or corrupt existing quote records.
+- Local/dev verification passed on 2026-06-11 with `npm run test:e2e -- tests/e2e/admin-people.spec.ts`, `npm run test:e2e -- tests/e2e/admin-dashboard.spec.ts`, `npm run test:e2e -- tests/e2e/account-flow.spec.ts`, `npm run lint`, `npm run build`, and `npx convex dev --once`.
 - Implementation plan: `.agents/plans/so-quotable/SQ-004-admin-manage-people-plan.md`.
 - Planning signal: backend-developer for Convex People queries, mutations, slug/name collision handling, and server-side admin checks.
 - Planning signal: frontend-developer for admin People management layout, forms, confirmation controls, and inline states.
