@@ -4,7 +4,7 @@ import { mutation, query } from "./_generated/server";
 import { requireAdmin } from "./users";
 
 const maxUploadByteSize = 20 * 1024 * 1024;
-const minSquareCardSourceSide = 1200;
+const minSquareCardSourceSide = 1000;
 const maxOriginalFileNameLength = 255;
 const maxPrimaryImagesToDemote = 25;
 

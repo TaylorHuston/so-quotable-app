@@ -20,7 +20,7 @@ type ImageState = {
 
 const adminPeopleLimit = 100;
 const maxUploadByteSize = 20 * 1024 * 1024;
-const minSourceSide = 1200;
+const minSourceSide = 1000;
 const normalizedMaxEdge = 2400;
 const supportedMimeTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
 
@@ -590,7 +590,7 @@ export function PeopleAdmin() {
                             imageState?.status ??
                             (selectedFile
                               ? `${selectedFile.name} selected.`
-                              : "Select a 1200px or larger source image.")}
+                              : "Select a 1000px or larger source image.")}
                         </p>
                       </div>
                     </td>

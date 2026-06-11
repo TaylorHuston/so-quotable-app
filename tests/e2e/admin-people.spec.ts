@@ -480,7 +480,7 @@ test.describe("SQ-005 admin person images", () => {
         buffer: smallImageBuffer,
       });
       await row.getByRole("button", { name: /^upload image$/i }).click();
-      await expect(row.getByText(/at least 1200px/i)).toBeVisible();
+      await expect(row.getByText(/at least 1000px/i)).toBeVisible();
 
       const validImageBuffer = await createPngBuffer(page, 1600, 1600);
       await row.getByLabel(new RegExp(`image for ${personName}`, "i")).setInputFiles({
@@ -488,7 +488,7 @@ test.describe("SQ-005 admin person images", () => {
         mimeType: "image/png",
         buffer: validImageBuffer,
       });
-      await expect(row.getByText(/at least 1200px/i)).not.toBeVisible();
+      await expect(row.getByText(/at least 1000px/i)).not.toBeVisible();
       await row.getByRole("button", { name: /^upload image$/i }).click();
 
       await expect(row.getByText(/image saved/i)).toBeVisible();
