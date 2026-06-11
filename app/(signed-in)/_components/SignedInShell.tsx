@@ -1,10 +1,12 @@
 "use client";
 
 import { api } from "@/convex/_generated/api";
+import { useAuthActions } from "@convex-dev/auth/react";
 import { cn } from "@/lib/utils";
 import { useQuery } from "convex/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import type { ReactNode } from "react";
 
 const navItems: Array<{
@@ -57,9 +59,7 @@ export function SignedInShell({ children }: { children: ReactNode }) {
           })}
         </nav>
 
-        <div className="rounded-full border border-border px-2.5 py-1.5 text-[13px] text-muted-foreground">
-          Signed in
-        </div>
+        <SignOutButton />
       </header>
 
       <main
@@ -69,5 +69,30 @@ export function SignedInShell({ children }: { children: ReactNode }) {
         {children}
       </main>
     </div>
+  );
+}
+
+function SignOutButton() {
+  const { signOut } = useAuthActions();
+  const [isSigningOut, setIsSigningOut] = useState(false);
+
+  return (
+    <button
+      type="button"
+      disabled={isSigningOut}
+      onClick={() => {
+        setIsSigningOut(true);
+        signOut()
+          .then(() => {
+            window.location.replace("/signin");
+          })
+          .catch(() => {
+            setIsSigningOut(false);
+          });
+      }}
+      className="min-h-8 rounded-full border border-border px-2.5 py-1.5 text-[13px] text-muted-foreground transition-colors hover:border-[hsl(var(--sq-accent)/0.5)] hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {isSigningOut ? "Signing out..." : "Sign out"}
+    </button>
   );
 }

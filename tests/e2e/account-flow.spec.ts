@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import { ConvexHttpClient } from "convex/browser";
 import dotenv from "dotenv";
 import { api } from "../../convex/_generated/api";
@@ -19,6 +19,20 @@ async function cleanupSq002Account(email: string) {
   await createConvexClient().mutation(api.testAuthCleanup.cleanupSq002TestAccount, {
     email,
   });
+}
+
+async function clearBrowserAuth({
+  context,
+  page,
+}: {
+  context: BrowserContext;
+  page: Page;
+}) {
+  await page.evaluate(() => {
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+  });
+  await context.clearCookies();
 }
 
 test.describe("SQ-002 account entry flow", () => {
@@ -353,6 +367,48 @@ test.describe("SQ-002 email password auth", () => {
       await expect(page).toHaveURL(/\/generator$/);
     } finally {
       await cleanupSq002Account(email);
+    }
+  });
+
+  test("signed-in user can sign out completely", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed auth cleanup",
+    );
+
+    const email = `sq002-e2e+signout-${Date.now()}-${test.info().workerIndex}@example.test`;
+    const password = "correct-horse-battery-staple";
+
+    await cleanupSq002Account(email);
+
+    try {
+      await page.goto("/signin");
+      await page.getByLabel(/email address/i).fill(email);
+      await page.getByLabel(/^password$/i).fill(password);
+      await page.getByLabel(/confirm password/i).fill(password);
+      await page.getByRole("button", { name: /^create account$/i }).click();
+
+      await expect(page).toHaveURL(/\/generator$/);
+      await expect(
+        page.getByRole("main", { name: /quote generator/i }),
+      ).toBeVisible();
+
+      await page.getByRole("button", { name: /^sign out$/i }).click();
+
+      await expect(page).toHaveURL(/\/signin$/);
+      await expect(
+        page.getByRole("heading", { name: /sign in or create an account/i }),
+      ).toBeVisible();
+
+      await page.goto("/generator");
+
+      await expect(page).toHaveURL(/\/signin$/);
+    } finally {
+      await cleanupSq002Account(email);
+      await clearBrowserAuth({ context, page });
     }
   });
 });
