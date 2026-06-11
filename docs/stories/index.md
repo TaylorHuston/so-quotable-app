@@ -8,7 +8,7 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 |---|---|---|---:|---:|---:|---:|
 | [`SQ-001`](SQ-001-upgrade-nextjs-convex-baseline.md) Upgrade Next.js And Convex Baseline | `implemented` | `docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md` | 20 | 0 | 0 | 0 |
 | [`SQ-002`](SQ-002-create-account-from-homepage.md) Create Account From Homepage | `implemented` | `docs/stories/SQ-002-create-account-from-homepage.md` | 23 | 0 | 1 | 0 |
-| [`SQ-003`](SQ-003-admin-dashboard-user-list.md) Admin Dashboard User List | `in_progress` | `docs/stories/SQ-003-admin-dashboard-user-list.md` | 12 | 0 | 1 | 0 |
+| [`SQ-003`](SQ-003-admin-dashboard-user-list.md) Admin Dashboard User List | `in_progress` | `docs/stories/SQ-003-admin-dashboard-user-list.md` | 13 | 0 | 1 | 0 |
 | [`SQ-004`](SQ-004-admin-manage-people.md) Admin Manage People | `in_progress` | `docs/stories/SQ-004-admin-manage-people.md` | 13 | 0 | 1 | 0 |
 | [`SQ-005`](SQ-005-admin-person-images.md) Admin Person Images | `in_progress` | `docs/stories/SQ-005-admin-person-images.md` | 9 | 0 | 1 | 0 |
 
@@ -16,24 +16,21 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 
 | Path | Stories |
 |---|---|
-| `app/(signed-in)/_components/SignedInShell.tsx` | `SQ-002` role: implemented; status: implemented<br>`SQ-004` role: implemented; status: in_progress |
-| `app/(signed-in)/admin/AdminDashboard.tsx` | `SQ-004` role: implemented; status: in_progress<br>`SQ-005` role: implemented; status: in_progress |
-| `app/(signed-in)/admin/error.tsx` | `SQ-004` role: implemented; status: in_progress |
-| `app/(signed-in)/admin/page.tsx` | `SQ-004` role: implemented; status: in_progress |
+| `app/(signed-in)/_components/SignedInShell.tsx` | `SQ-002` role: implemented; status: implemented<br>`SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress |
+| `app/(signed-in)/admin/AdminDashboard.tsx` | `SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress<br>`SQ-005` role: implemented; status: in_progress |
+| `app/(signed-in)/admin/error.tsx` | `SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress |
+| `app/(signed-in)/admin/page.tsx` | `SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress |
 | `app/(signed-in)/admin/PeopleAdmin.tsx` | `SQ-004` role: implemented; status: in_progress<br>`SQ-005` role: implemented; status: in_progress |
+| `app/(signed-in)/layout.tsx` | `SQ-003` role: implemented; status: in_progress |
 | `app/(splash)/GetStarted/GetStarted.tsx` | `SQ-002` role: implemented; status: implemented |
 | `app/(splash)/layout.tsx` | `SQ-001` role: implemented; status: implemented<br>`SQ-002` role: implemented; status: implemented |
 | `app/(splash)/page.tsx` | `SQ-002` role: implemented; status: implemented |
-| `app/admin/AdminDashboard.tsx` | `SQ-003` role: implemented; status: in_progress |
-| `app/admin/error.tsx` | `SQ-003` role: implemented; status: in_progress |
-| `app/admin/page.tsx` | `SQ-003` role: implemented; status: in_progress |
 | `app/generator/page.tsx` | `SQ-002` role: implemented; status: implemented |
 | `app/layout.tsx` | `SQ-001` role: implemented; status: implemented<br>`SQ-002` role: implemented; status: implemented |
 | `app/product/layout.tsx` | `SQ-001` role: implemented; status: implemented |
 | `app/signin/page.tsx` | `SQ-001` role: implemented; status: implemented<br>`SQ-002` role: implemented; status: implemented |
 | `components/ConvexClientProvider.tsx` | `SQ-001` role: implemented; status: implemented<br>`SQ-002` role: implemented; status: implemented<br>`SQ-003` role: implemented; status: in_progress |
 | `components/ui/button.tsx` | `SQ-002` role: implemented; status: implemented<br>`SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress |
-| `components/ui/card.tsx` | `SQ-003` role: implemented; status: in_progress |
 | `components/ui/input.tsx` | `SQ-002` role: implemented; status: implemented<br>`SQ-004` role: implemented; status: in_progress |
 | `convex/_generated/ai/guidelines.md` | `SQ-001` role: implemented; status: implemented<br>`SQ-002` role: implemented; status: implemented |
 | `convex/_generated/api.d.ts` | `SQ-002` role: implemented; status: implemented<br>`SQ-003` role: implemented; status: in_progress<br>`SQ-004` role: implemented; status: in_progress<br>`SQ-005` role: implemented; status: in_progress |
@@ -81,6 +78,7 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | `authenticated admin can upload a valid person image` | `SQ-005` role: verified; status: in_progress |
 | `authenticated admin sees the admin dashboard and user list` | `SQ-003` role: verified; status: in_progress |
 | `authenticated non-admin cannot see the admin dashboard` | `SQ-003` role: verified; status: in_progress |
+| `current admin appears when the bounded user list is already full` | `SQ-003` role: verified; status: in_progress |
 | `duplicate email signup shows recoverable account-exists feedback` | `SQ-002` role: verified; status: implemented |
 | `failed password login shows inline feedback` | `SQ-002` role: verified; status: implemented |
 | `homepage mobile layout exposes account CTA` | `SQ-002` role: verified; status: implemented |

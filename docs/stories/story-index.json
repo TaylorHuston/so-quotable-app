@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "source": "docs/stories/*.md",
   "generated_by": ".agents/skills/story-plan/scripts/story-index.mjs",
   "stories": [
@@ -108,12 +108,13 @@
       "status": "in_progress",
       "path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
       "implemented_by": [
-        "app/admin/AdminDashboard.tsx",
-        "app/admin/error.tsx",
-        "app/admin/page.tsx",
+        "app/(signed-in)/_components/SignedInShell.tsx",
+        "app/(signed-in)/admin/AdminDashboard.tsx",
+        "app/(signed-in)/admin/error.tsx",
+        "app/(signed-in)/admin/page.tsx",
+        "app/(signed-in)/layout.tsx",
         "components/ConvexClientProvider.tsx",
         "components/ui/button.tsx",
-        "components/ui/card.tsx",
         "convex/_generated/api.d.ts",
         "convex/schema.ts",
         "convex/testAdmin.ts",
@@ -132,6 +133,7 @@
       "verification_entries": [
         "authenticated admin sees the admin dashboard and user list",
         "authenticated non-admin cannot see the admin dashboard",
+        "current admin appears when the bounded user list is already full",
         "unauthenticated admin route redirects to sign-in"
       ],
       "planned_verification_paths": [],
@@ -223,6 +225,13 @@
         "role": "implemented"
       },
       {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      },
+      {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
         "status": "in_progress",
@@ -231,6 +240,13 @@
       }
     ],
     "app/(signed-in)/admin/AdminDashboard.tsx": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      },
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
@@ -248,6 +264,13 @@
     ],
     "app/(signed-in)/admin/error.tsx": [
       {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      },
+      {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
         "status": "in_progress",
@@ -256,6 +279,13 @@
       }
     ],
     "app/(signed-in)/admin/page.tsx": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      },
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
@@ -277,6 +307,15 @@
         "title": "Admin Person Images",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "implemented"
+      }
+    ],
+    "app/(signed-in)/layout.tsx": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       }
     ],
@@ -311,33 +350,6 @@
         "title": "Create Account From Homepage",
         "status": "implemented",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
-        "role": "implemented"
-      }
-    ],
-    "app/admin/AdminDashboard.tsx": [
-      {
-        "story_id": "SQ-003",
-        "title": "Admin Dashboard User List",
-        "status": "in_progress",
-        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
-        "role": "implemented"
-      }
-    ],
-    "app/admin/error.tsx": [
-      {
-        "story_id": "SQ-003",
-        "title": "Admin Dashboard User List",
-        "status": "in_progress",
-        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
-        "role": "implemented"
-      }
-    ],
-    "app/admin/page.tsx": [
-      {
-        "story_id": "SQ-003",
-        "title": "Admin Dashboard User List",
-        "status": "in_progress",
-        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       }
     ],
@@ -434,15 +446,6 @@
         "title": "Admin Manage People",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
-        "role": "implemented"
-      }
-    ],
-    "components/ui/card.tsx": [
-      {
-        "story_id": "SQ-003",
-        "title": "Admin Dashboard User List",
-        "status": "in_progress",
-        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       }
     ],
@@ -1013,6 +1016,15 @@
       }
     ],
     "authenticated non-admin cannot see the admin dashboard": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "verified"
+      }
+    ],
+    "current admin appears when the bounded user list is already full": [
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
