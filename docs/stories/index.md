@@ -56,7 +56,8 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 |---|---|
 | `/admin` | `SQ-003` role: verified; status: in_progress |
 | `/generator` | `SQ-002` role: verified; status: implemented |
-| `/signin` | `SQ-002` role: verified; status: implemented<br>`SQ-003` role: verified; status: in_progress |
+| `/product` | `SQ-001` role: verified; status: implemented |
+| `/signin` | `SQ-001` role: verified; status: implemented<br>`SQ-002` role: verified; status: implemented<br>`SQ-003` role: verified; status: in_progress |
 
 ## Verification Entries To Stories
 
@@ -64,5 +65,20 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 |---|---|
 | `authenticated admin sees the admin dashboard and user list` | `SQ-003` role: verified; status: in_progress |
 | `authenticated non-admin cannot see the admin dashboard` | `SQ-003` role: verified; status: in_progress |
+| `duplicate email signup shows recoverable account-exists feedback` | `SQ-002` role: verified; status: implemented |
+| `failed password login shows inline feedback` | `SQ-002` role: verified; status: implemented |
+| `homepage mobile layout exposes account CTA` | `SQ-002` role: verified; status: implemented |
+| `homepage presents So Quoteable account creation copy` | `SQ-002` role: verified; status: implemented |
+| `homepage primary account CTA leads directly to sign-in` | `SQ-002` role: verified; status: implemented |
+| `invalid email submission shows recoverable feedback` | `SQ-002` role: verified; status: implemented |
+| `next lint` | `SQ-001` role: verified; status: implemented |
+| `password signup and returning login reach generator` | `SQ-002` role: verified; status: implemented |
+| `password signup validation is recoverable` | `SQ-002` role: verified; status: implemented |
+| `returning email/password login is available` | `SQ-002` role: verified; status: implemented |
+| `sign-in page exposes email/password signup only` | `SQ-002` role: verified; status: implemented |
+| `sign-in page shows configured account methods` | `SQ-002` role: verified; status: implemented |
+| `signup validation errors clear after correction and mode change` | `SQ-002` role: verified; status: implemented |
 | `unauthenticated admin route redirects to sign-in` | `SQ-003` role: verified; status: in_progress |
+| `unauthenticated generator route redirects to sign-in` | `SQ-002` role: verified; status: implemented |
+| `weak non-empty password validation is recoverable` | `SQ-002` role: verified; status: implemented |
 

@@ -82,6 +82,12 @@ test.describe("SQ-003 admin dashboard", () => {
     try {
       await createPasswordAccount(page, email);
 
+      await expect(
+        page.getByRole("navigation", { name: /primary/i }).getByRole("link", {
+          name: /^admin$/i,
+        }),
+      ).not.toBeVisible();
+
       await page.goto("/admin");
 
       await expect(
@@ -116,6 +122,11 @@ test.describe("SQ-003 admin dashboard", () => {
 
       await page.goto("/admin");
 
+      await expect(
+        page.getByRole("navigation", { name: /primary/i }).getByRole("link", {
+          name: /^admin$/i,
+        }),
+      ).toBeVisible();
       await expect(
         page.getByRole("heading", { name: /admin dashboard/i }),
       ).toBeVisible();

@@ -60,18 +60,23 @@ Supporting:
 
 ## Verified By
 
-Automated:
-
-- `git diff --check`
-- `npm run lint`
-- `npm run build`
-- `npx convex dev --once`
-- `npm run test:e2e`
-- `tests/e2e/account-flow.spec.ts`: homepage account path, mobile account CTA visibility, email/password signup UI, invalid email, missing password, weak non-empty password, mismatched confirmation, validation-error clearing, duplicate-email signup failure, returning-login UI, failed login feedback, provider-backed signup, returning login, authenticated `/signin` redirect, unauthenticated `/generator` redirect, and test-account cleanup.
-
-Manual:
-
-- Not required for current verification once provider-backed Playwright checks pass against the configured local/dev Convex deployment.
+| Type | Test / Scenario | Proves | Status |
+|---|---|---|---|
+| Automated | `tests/e2e/account-flow.spec.ts` / `homepage presents So Quoteable account creation copy` | The homepage presents the So Quoteable entry point for unauthenticated users. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `homepage primary account CTA leads directly to sign-in` | A new user can follow the homepage account CTA directly to `/signin`. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `homepage mobile layout exposes account CTA` | The account creation path remains visible and linked to `/signin` on mobile. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `sign-in page shows configured account methods` | The authentication UI renders the configured email account method. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `unauthenticated generator route redirects to sign-in` | Unauthenticated users who open `/generator` are redirected to `/signin`. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `invalid email submission shows recoverable feedback` | Invalid email input shows recoverable user-facing feedback. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `sign-in page exposes email/password signup only` | Password signup fields and autocomplete behavior are configured for account creation, with out-of-scope auth methods absent. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `password signup validation is recoverable` | Missing password and mismatched confirmation errors are visible and recoverable. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `weak non-empty password validation is recoverable` | Weak non-empty passwords show recoverable validation and clear after correction. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `signup validation errors clear after correction and mode change` | Validation errors clear after corrected input and after switching to sign-in mode. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `returning email/password login is available` | Returning-user login mode is available with current-password autocomplete and no confirmation field. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `failed password login shows inline feedback` | Failed login shows inline recoverable feedback and keeps the user on `/signin`. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `duplicate email signup shows recoverable account-exists feedback` | Duplicate email signup failure is recoverable, does not leave `/signin`, and clears after password edits. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `password signup and returning login reach generator` | Provider-backed password signup creates a usable account, logs the user into `/generator`, returning login reaches `/generator`, authenticated `/signin` redirects to `/generator`, and test-account cleanup runs. | Passing locally on 2026-06-10 |
+| Manual | Provider-backed Playwright run against the configured local/dev Convex deployment. | Manual verification is not required for current SQ-002 proof once the listed Playwright cases pass. | Not required |
 
 ## Verification Gaps
 
