@@ -1,0 +1,93 @@
+---
+id: SQ-007
+status: planned
+created: 2026-06-11
+modified: 2026-06-11
+last_verified:
+---
+
+# Admin Person Editor Images
+
+## Story
+
+As an admin,
+I want to upload and delete images for a Person from that Person's editor page,
+so that I can manage the Person's source imagery without returning to the dashboard list.
+
+## Acceptance Criteria
+
+- An authenticated admin can open a Person editor page for an existing editable Person.
+- The Person editor page includes an image management section that clearly identifies the selected Person.
+- The image section shows the Person's existing image state before the admin uploads or deletes anything.
+- An admin can choose and upload an image from the Person editor page.
+- Upload from the editor page follows the existing Person image policy for accepted MIME types, upload size, source dimensions, normalization, metadata, and Person identity preservation.
+- Uploaded image metadata remains associated with the selected Person across later Person renames.
+- A successful upload updates the editor page image state without requiring the admin to return to `/admin`.
+- Upload progress, validation errors, upload failures, and metadata-save failures are visible and recoverable without losing the current editor context.
+- An admin can delete an existing Person image from the editor page.
+- Deleting an image requires explicit confirmation before the image is removed from the editor-visible image set.
+- After deletion, the deleted image no longer appears as available for that Person in the editor page.
+- Deleting an image does not delete or archive the Person record.
+- Deleting a primary image updates the Person's visible image state so the editor no longer claims that deleted image is primary.
+- Missing image records, already-deleted images, storage cleanup failures, and mutation failures produce clear recoverable feedback.
+- Non-admin authenticated users cannot upload, delete, or view Person image management controls.
+- Unauthenticated users who open a Person editor image workflow are redirected to the authentication UI.
+- Admin access is enforced by server-trusted user data for image listing, upload metadata linking, and deletion, not by client-only route hiding.
+- Public image galleries, quote-image generation, quote text overlay editing, image licensing workflows, bulk image import, and changing the upload policy are out of scope for this story.
+
+## Planned By
+
+| Path | Role | Recheck Trigger |
+|---|---|---|
+| `app/(signed-in)/admin/people/[personId]/PersonEditor.tsx` | Planned primary | Recheck when Person editor image section, upload controls, delete controls, confirmation, or image states change. |
+| `app/(signed-in)/admin/people/[personId]/page.tsx` | Planned supporting | Recheck when the editor route, route params, or direct access behavior changes. |
+| `app/(signed-in)/admin/PeopleAdmin.tsx` | Planned supporting | Recheck if inline SQ-005 image controls are moved, removed, or need to stay consistent with editor image state. |
+| `convex/personImages.ts` | Planned primary | Recheck when admin image listing, upload metadata linking, deletion, primary image handling, or storage cleanup changes. |
+| `convex/people.ts` | Planned supporting | Recheck when Person editor detail data, primary image summaries, or image state returned with Person records changes. |
+| `convex/schema.ts` | Planned supporting | Recheck if Person image deletion requires new status fields, indexes, or metadata fields. |
+| `convex/testAdmin.ts` | Planned supporting | Recheck when SQ-007 e2e setup, cleanup, image creation, image deletion, or assertions change. |
+| `convex/_generated/api.d.ts` | Planned supporting | Recheck after Convex image functions or schema changes are generated. |
+| `tests/e2e/admin-people.spec.ts` | Planned verification support | Recheck when browser coverage for editor image upload, delete, validation, and access control changes. |
+
+## Implemented By
+
+| Path | Role | Recheck Trigger |
+|---|---|---|
+| `TBD` | TBD | No Person editor image upload/delete behavior is implemented yet. Existing SQ-005 upload/replace support is dashboard-list behavior, not editor-page image management. |
+
+## Planned Verification
+
+| Type | Test / Scenario | Proves | Status |
+|---|---|---|---|
+| Automated | `tests/e2e/admin-people.spec.ts` - `authenticated admin can upload a person image from the editor page` | A flagged admin can open a Person editor, upload a valid image, see success feedback, and see the editor image state update for the selected Person. | Planned |
+| Automated | `tests/e2e/admin-people.spec.ts` - `authenticated admin can delete a person image from the editor page` | A flagged admin can explicitly confirm image deletion and the image no longer appears for that Person while the Person record remains. | Planned |
+| Automated | `tests/e2e/admin-people.spec.ts` - `person editor image validation is recoverable` | Unsupported file types, oversize uploads, undersized images, missing image records, and duplicate delete attempts show recoverable feedback without leaving the editor. | Planned |
+| Automated | `tests/e2e/admin-people.spec.ts` - `person editor image deletion preserves person identity` | Uploading and deleting images does not change or archive the Person id, display name, or slug. | Planned |
+| Automated | `tests/e2e/admin-people.spec.ts` - `non-admin cannot manage person editor images` | Authenticated non-admin users cannot see or use image upload/delete controls on the Person editor. | Planned |
+| Automated | `tests/e2e/admin-people.spec.ts` - `unauthenticated person editor image workflow redirects to sign-in` | Unauthenticated users who open the Person editor image workflow are redirected to `/signin`. | Planned |
+| Manual | Local app with Convex and Next.js running; sign in as a seeded or flagged admin, open a Person editor, upload a valid image, delete it, and verify the image state changes. | The live editor workflow handles upload and delete against real local services. | Planned |
+
+## Verified By
+
+| Type | Test / Scenario | Proves | Status |
+|---|---|---|---|
+| `TBD` | `TBD` | No passing SQ-007 verification exists yet. | Not run |
+
+## Verification Gaps
+
+- The dedicated Person editor page is planned in SQ-006 and is not implemented yet.
+- Person image upload currently exists only in the inline `/admin` People list flow from SQ-005, not in the Person editor page.
+- Person image deletion is not implemented or verified.
+- Editor image listing, upload, delete, confirmation, validation, non-admin, and unauthenticated states are not implemented or verified.
+
+## Notes
+
+- SQ-007 should reuse SQ-005's upload policy unless the user explicitly asks to change image validation or normalization rules.
+- SQ-007 depends on the SQ-006 Person editor route. If SQ-006 is not implemented first, implementation should include or coordinate with the editor route baseline.
+- Deletion should remove the image from the admin-visible Person image set. Whether storage bytes are deleted immediately or image metadata is soft-deleted should be decided during implementation and captured in this story if it affects user-visible behavior or audit history.
+- If the app keeps historical non-primary image records, the editor should make the admin-visible deletion result clear without corrupting audit metadata.
+- Planning signal: Convex for image listing, delete mutation, storage cleanup, primary image state, validators, and server-trusted admin authorization.
+- Planning signal: Next.js for integration with the planned Person editor route.
+- Planning signal: frontend_developer for editor image controls, preview/state presentation, progress, confirmation, and recoverable errors.
+- Planning signal: test_engineer for provider-backed Playwright image upload/delete fixtures and assertions.
+- Planning signal: security_expert for file validation, admin-only image access, deletion authorization, and storage URL exposure.

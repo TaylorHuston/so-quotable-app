@@ -23,8 +23,8 @@ so that each Person has source imagery suitable for future quote text overlays.
 - The upload rejects unsupported file types before storing the file.
 - The upload rejects files larger than the configured upload limit.
 - The upload rejects source images that are too small for quote-card use.
-- A valid source image must be large enough to produce a clean `1080x1080` quote-card background after the intended crop.
-- The initial minimum source-image guideline is `1000px` on the shortest side, with `1600px` or larger preferred for quality.
+- A valid source image must be large enough for quote-card source use, with later rendering allowed to crop or upscale as needed for a `1080x1080` output.
+- The initial minimum source-image rule is `1000px` on the shortest side as a lower acceptance bar, with `1600px` or larger preferred for cleaner `1080x1080` output.
 - Uploaded images are normalized into storage-backed image records that can later support quote text overlays.
 - The stored image metadata includes enough information to audit and reuse the image, including original file name, MIME type, pixel dimensions, storage id or ids, and the associated Person id.
 - The Person image relationship preserves the Person's identity across later renames.
@@ -71,7 +71,7 @@ so that each Person has source imagery suitable for future quote text overlays.
 
 ## Notes
 
-- Initial image policy: accept JPEG, PNG, and WebP; require at least `1000px` on the shortest side; prefer `1600px` or larger; cap uploads at `20MB`; normalize stored source imagery to a max edge suitable for later `1080x1080` quote-card output.
+- Initial image policy: accept JPEG, PNG, and WebP; require at least `1000px` on the shortest side as a lower acceptance bar; prefer `1600px` or larger; cap uploads at `20MB`; normalize stored source imagery to a max edge suitable for later quote-card output, including possible `1080x1080` rendering.
 - The image should be treated as quote-card source material, not just an avatar.
 - Store enough metadata to support later deterministic quote-image generation without adding quote overlay behavior in this story.
 - SQ-005 uses client-side validation and normalization before direct Convex storage upload; server-side mutations enforce admin authorization, allowed MIME type, `20MB` size, minimum declared dimensions, normalized dimensions, storage content type, and storage byte size.

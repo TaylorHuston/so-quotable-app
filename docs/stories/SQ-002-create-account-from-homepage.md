@@ -36,8 +36,9 @@ Primary:
 
 - `app/(splash)/GetStarted/GetStarted.tsx`
 - `app/(signed-in)/_components/SignedInShell.tsx`
+- `app/(signed-in)/layout.tsx`
+- `app/(signed-in)/generator/page.tsx`
 - `app/(splash)/layout.tsx`
-- `app/generator/page.tsx`
 - `app/signin/page.tsx`
 - `components/ConvexClientProvider.tsx`
 - `proxy.ts`
