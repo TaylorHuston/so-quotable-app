@@ -1,11 +1,13 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { v } from "convex/values";
-import { query, type QueryCtx } from "./_generated/server";
+import { query, type MutationCtx, type QueryCtx } from "./_generated/server";
 
 const defaultAdminUserLimit = 50;
 const maxAdminUserLimit = 100;
 
-async function getCurrentUser(ctx: QueryCtx) {
+type AuthCtx = QueryCtx | MutationCtx;
+
+async function getCurrentUser(ctx: AuthCtx) {
   const userId = await getAuthUserId(ctx);
   if (userId === null) {
     throw new Error("Not signed in");
@@ -19,7 +21,7 @@ async function getCurrentUser(ctx: QueryCtx) {
   return user;
 }
 
-async function requireAdmin(ctx: QueryCtx) {
+export async function requireAdmin(ctx: AuthCtx) {
   const user = await getCurrentUser(ctx);
   if (user.isAdmin !== true) {
     throw new Error("Not authorized");

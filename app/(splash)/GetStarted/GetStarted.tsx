@@ -10,7 +10,7 @@ export const GetStarted = () => {
             Verified quotes, ready to share
           </p>
           <h1 className="mb-6 text-5xl font-extrabold leading-none tracking-tight md:text-7xl">
-            So Quoteable
+            So Quotable
           </h1>
           <p className="mx-auto mb-8 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">
             Turn sourced quotes and images into polished quote cards you can

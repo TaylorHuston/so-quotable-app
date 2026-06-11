@@ -12,7 +12,7 @@ export default function SplashPageLayout({
       <header className="sticky top-0 z-10 flex h-20 border-b bg-background/80 px-4 backdrop-blur md:px-6">
         <nav className="container flex w-full items-center justify-between gap-6 text-sm font-medium">
           <Link href="/">
-            <span className="text-base font-semibold">So Quoteable</span>
+            <span className="text-base font-semibold">So Quotable</span>
           </Link>
           <div className="flex items-center gap-4">
             <SplashPageNav />
