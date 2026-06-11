@@ -15,10 +15,10 @@ export function AdminDashboard() {
     return (
       <section className="grid gap-4">
         <h1 className="mb-2 text-[28px] font-semibold leading-[1.15]">
-          Admin dashboard
+          Checking access
         </h1>
         <p role="status" className="text-sm text-muted-foreground">
-          Loading admin access...
+          Checking admin access...
         </p>
       </section>
     );

@@ -6,6 +6,7 @@ const sq004EmailPattern = /^sq004-e2e\+[^@]+@example\.test$/;
 const sq005EmailPattern = /^sq005-e2e\+[^@]+@example\.test$/;
 const sq004PersonSlugPattern = /^sq004-e2e-[a-z0-9-]+$/;
 const sq005PersonSlugPattern = /^sq005-e2e-[a-z0-9-]+$/;
+const maxSq003FillerUsers = 60;
 
 function assertTestAdminHelpersEnabled() {
   if (process.env.TEST_ADMIN_HELPERS_ENABLED !== "true") {
@@ -131,6 +132,40 @@ export const markSq003TestAdmin = mutation({
     }
 
     return { updatedUsers: users.length };
+  },
+});
+
+export const seedSq003FillerUsers = mutation({
+  args: {
+    emails: v.array(v.string()),
+  },
+  handler: async (ctx, args) => {
+    assertTestAdminHelpersEnabled();
+
+    if (args.emails.length > maxSq003FillerUsers) {
+      throw new Error("Too many SQ-003 filler users requested");
+    }
+
+    let insertedUsers = 0;
+
+    for (const email of args.emails) {
+      assertSq003Email(email);
+
+      const existingUsers = await ctx.db
+        .query("users")
+        .withIndex("email", (q) => q.eq("email", email))
+        .take(1);
+
+      if (existingUsers.length === 0) {
+        await ctx.db.insert("users", {
+          email,
+          name: "SQ-003 filler user",
+        });
+        insertedUsers += 1;
+      }
+    }
+
+    return { insertedUsers };
   },
 });
 

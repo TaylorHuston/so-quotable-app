@@ -61,14 +61,26 @@ export const listForAdmin = query({
     limit: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
-    await requireAdmin(ctx);
+    const currentAdmin = await requireAdmin(ctx);
 
     const limit = Math.max(
       1,
       Math.min(args.limit ?? defaultAdminUserLimit, maxAdminUserLimit),
     );
     const users = await ctx.db.query("users").order("asc").take(limit);
+    const currentAdminIsListed = users.some(
+      (user) => user._id === currentAdmin._id,
+    );
 
-    return users.map(toPublicUser);
+    if (currentAdminIsListed) {
+      return users.map(toPublicUser);
+    }
+
+    const usersWithCurrentAdmin =
+      users.length < limit
+        ? [...users, currentAdmin]
+        : [...users.slice(0, Math.max(0, limit - 1)), currentAdmin];
+
+    return usersWithCurrentAdmin.map(toPublicUser);
   },
 });
