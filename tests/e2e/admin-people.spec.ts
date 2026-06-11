@@ -102,4 +102,73 @@ test.describe("SQ-004 admin people management", () => {
       await clearBrowserAuth({ context, page });
     }
   });
+
+  test("authenticated admin can add rename and remove people", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed admin people tests",
+    );
+
+    const nonce = `${Date.now()}-${test.info().workerIndex}`;
+    const email = `sq004-e2e+manage-${nonce}@example.test`;
+    const personName = `SQ004 E2E Manage ${nonce}`;
+    const personSlug = `sq004-e2e-manage-${nonce}`;
+    const renamedPersonName = `SQ004 E2E Renamed ${nonce}`;
+    const renamedPersonSlug = `sq004-e2e-renamed-${nonce}`;
+
+    await cleanupSq004Account(email);
+    await cleanupSq004People([personSlug, renamedPersonSlug]);
+
+    try {
+      await createPasswordAccount(page, email);
+      await markSq004Admin(email);
+
+      await page.goto("/admin");
+
+      await page.getByLabel(/person name/i).fill(personName);
+      await page.getByRole("button", { name: /^add person$/i }).click();
+
+      const originalRow = page.getByRole("row").filter({
+        hasText: personName,
+      });
+      await expect(originalRow).toBeVisible();
+      const personId = (await originalRow.locator("td").nth(2).textContent())
+        ?.trim();
+
+      expect(personId).toBeTruthy();
+
+      await originalRow.getByRole("button", { name: /^rename$/i }).click();
+      await page.getByLabel(new RegExp(`rename ${personName}`, "i")).fill(
+        renamedPersonName,
+      );
+      await originalRow.getByRole("button", { name: /^save$/i }).click();
+
+      const renamedRow = page.getByRole("row").filter({
+        hasText: renamedPersonName,
+      });
+      await expect(renamedRow).toBeVisible();
+      await expect(renamedRow).toContainText(renamedPersonSlug);
+      await expect(renamedRow).toContainText(personId ?? "");
+      await expect(page.getByText(personName)).not.toBeVisible();
+
+      await renamedRow.getByRole("button", { name: /^remove$/i }).click();
+
+      await expect(
+        renamedRow.getByText(/confirm removal/i),
+      ).toBeVisible();
+      await renamedRow
+        .getByRole("button", { name: /^confirm remove$/i })
+        .click();
+
+      await expect(page.getByText(renamedPersonName)).not.toBeVisible();
+      await expect(page.getByText(renamedPersonSlug)).not.toBeVisible();
+    } finally {
+      await cleanupSq004People([personSlug, renamedPersonSlug]);
+      await cleanupSq004Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
 });

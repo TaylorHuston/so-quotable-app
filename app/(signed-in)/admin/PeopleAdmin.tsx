@@ -3,10 +3,11 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api } from "@/convex/_generated/api";
+import type { Id } from "@/convex/_generated/dataModel";
 import { useMutation, useQuery } from "convex/react";
 import { FormEvent, useState } from "react";
 
-type MutationStatus = "idle" | "submitting";
+type PendingAction = null | "create" | `rename:${string}` | `remove:${string}`;
 
 function getErrorMessage(error: unknown) {
   return error instanceof Error ? error.message : "The request failed.";
@@ -15,10 +16,19 @@ function getErrorMessage(error: unknown) {
 export function PeopleAdmin() {
   const people = useQuery(api.people.listActiveForAdmin, { limit: 100 });
   const createPerson = useMutation(api.people.createForAdmin);
+  const renamePerson = useMutation(api.people.renameForAdmin);
+  const removePerson = useMutation(api.people.removeForAdmin);
   const [displayName, setDisplayName] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
-  const [status, setStatus] = useState<MutationStatus>("idle");
-  const isSubmitting = status === "submitting";
+  const [editingPersonId, setEditingPersonId] = useState<Id<"people"> | null>(
+    null,
+  );
+  const [editingDisplayName, setEditingDisplayName] = useState("");
+  const [confirmingRemovalId, setConfirmingRemovalId] =
+    useState<Id<"people"> | null>(null);
+  const [rowError, setRowError] = useState<string | null>(null);
+  const [pendingAction, setPendingAction] = useState<PendingAction>(null);
+  const isSubmitting = pendingAction === "create";
 
   function handleCreate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -29,16 +39,61 @@ export function PeopleAdmin() {
       return;
     }
 
-    setStatus("submitting");
+    setPendingAction("create");
     setFormError(null);
     createPerson({ displayName: nextDisplayName })
       .then(() => {
         setDisplayName("");
-        setStatus("idle");
+        setPendingAction(null);
       })
       .catch((error) => {
         setFormError(getErrorMessage(error));
-        setStatus("idle");
+        setPendingAction(null);
+      });
+  }
+
+  function startRename(person: {
+    _id: Id<"people">;
+    displayName: string;
+  }) {
+    setEditingPersonId(person._id);
+    setEditingDisplayName(person.displayName);
+    setConfirmingRemovalId(null);
+    setRowError(null);
+  }
+
+  function saveRename(personId: Id<"people">) {
+    const nextDisplayName = editingDisplayName.trim().replace(/\s+/g, " ");
+    if (nextDisplayName.length === 0) {
+      setRowError("Enter a Person name.");
+      return;
+    }
+
+    setPendingAction(`rename:${personId}`);
+    setRowError(null);
+    renamePerson({ personId, displayName: nextDisplayName })
+      .then(() => {
+        setEditingPersonId(null);
+        setEditingDisplayName("");
+        setPendingAction(null);
+      })
+      .catch((error) => {
+        setRowError(getErrorMessage(error));
+        setPendingAction(null);
+      });
+  }
+
+  function remove(personId: Id<"people">) {
+    setPendingAction(`remove:${personId}`);
+    setRowError(null);
+    removePerson({ personId })
+      .then(() => {
+        setConfirmingRemovalId(null);
+        setPendingAction(null);
+      })
+      .catch((error) => {
+        setRowError(getErrorMessage(error));
+        setPendingAction(null);
       });
   }
 
@@ -117,22 +172,145 @@ export function PeopleAdmin() {
                 <th className="border-b border-border px-[18px] py-[13px] text-xs font-bold uppercase text-muted-foreground">
                   Person ID
                 </th>
+                <th className="border-b border-border px-[18px] py-[13px] text-xs font-bold uppercase text-muted-foreground">
+                  Actions
+                </th>
               </tr>
             </thead>
             <tbody>
-              {people.map((person) => (
-                <tr key={person._id} className="last:[&_td]:border-b-0">
-                  <td className="whitespace-nowrap border-b border-border px-[18px] py-[13px]">
-                    {person.displayName}
-                  </td>
-                  <td className="whitespace-nowrap border-b border-border px-[18px] py-[13px] font-mono text-xs text-[hsl(var(--sq-mono))]">
-                    {person.slug}
-                  </td>
-                  <td className="whitespace-nowrap border-b border-border px-[18px] py-[13px] font-mono text-xs text-[hsl(var(--sq-mono))]">
-                    {person._id}
-                  </td>
-                </tr>
-              ))}
+              {people.map((person) => {
+                const isEditing = editingPersonId === person._id;
+                const isConfirmingRemoval =
+                  confirmingRemovalId === person._id;
+                const isRenaming = pendingAction === `rename:${person._id}`;
+                const isRemoving = pendingAction === `remove:${person._id}`;
+
+                return (
+                  <tr key={person._id} className="last:[&_td]:border-b-0">
+                    <td className="border-b border-border px-[18px] py-[13px]">
+                      {isEditing ? (
+                        <div className="grid gap-1.5">
+                          <label
+                            htmlFor={`person-rename-${person._id}`}
+                            className="sr-only"
+                          >
+                            Rename {person.displayName}
+                          </label>
+                          <Input
+                            id={`person-rename-${person._id}`}
+                            value={editingDisplayName}
+                            disabled={isRenaming}
+                            aria-describedby={
+                              rowError ? "person-row-error" : undefined
+                            }
+                            aria-invalid={rowError ? "true" : undefined}
+                            onChange={(event) => {
+                              setEditingDisplayName(event.target.value);
+                              if (rowError !== null) {
+                                setRowError(null);
+                              }
+                            }}
+                          />
+                        </div>
+                      ) : (
+                        person.displayName
+                      )}
+                    </td>
+                    <td className="whitespace-nowrap border-b border-border px-[18px] py-[13px] font-mono text-xs text-[hsl(var(--sq-mono))]">
+                      {person.slug}
+                    </td>
+                    <td className="whitespace-nowrap border-b border-border px-[18px] py-[13px] font-mono text-xs text-[hsl(var(--sq-mono))]">
+                      {person._id}
+                    </td>
+                    <td className="whitespace-nowrap border-b border-border px-[18px] py-[13px]">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {isEditing ? (
+                          <>
+                            <Button
+                              type="button"
+                              size="sm"
+                              disabled={isRenaming}
+                              onClick={() => saveRename(person._id)}
+                            >
+                              {isRenaming ? "Saving..." : "Save"}
+                            </Button>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="ghost"
+                              disabled={isRenaming}
+                              onClick={() => {
+                                setEditingPersonId(null);
+                                setEditingDisplayName("");
+                                setRowError(null);
+                              }}
+                            >
+                              Cancel
+                            </Button>
+                          </>
+                        ) : (
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            onClick={() => startRename(person)}
+                          >
+                            Rename
+                          </Button>
+                        )}
+
+                        {isConfirmingRemoval ? (
+                          <>
+                            <span className="text-xs text-muted-foreground">
+                              Confirm removal?
+                            </span>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="destructive"
+                              disabled={isRemoving}
+                              onClick={() => remove(person._id)}
+                            >
+                              {isRemoving ? "Removing..." : "Confirm Remove"}
+                            </Button>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="ghost"
+                              disabled={isRemoving}
+                              onClick={() => setConfirmingRemovalId(null)}
+                            >
+                              Cancel
+                            </Button>
+                          </>
+                        ) : (
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => {
+                              setConfirmingRemovalId(person._id);
+                              setEditingPersonId(null);
+                              setRowError(null);
+                            }}
+                          >
+                            Remove
+                          </Button>
+                        )}
+                      </div>
+                      {rowError && (isEditing || isConfirmingRemoval) ? (
+                        <p
+                          id="person-row-error"
+                          role="alert"
+                          className="mt-2 text-sm text-destructive"
+                        >
+                          {rowError}
+                        </p>
+                      ) : null}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
