@@ -79,7 +79,7 @@
         "duplicate email signup shows recoverable account-exists feedback",
         "failed password login shows inline feedback",
         "homepage mobile layout exposes account CTA",
-        "homepage presents So Quoteable account creation copy",
+        "homepage presents So Quotable account creation copy",
         "homepage primary account CTA leads directly to sign-in",
         "invalid email submission shows recoverable feedback",
         "password signup and returning login reach generator",
@@ -687,7 +687,7 @@
         "role": "verified"
       }
     ],
-    "homepage presents So Quoteable account creation copy": [
+    "homepage presents So Quotable account creation copy": [
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",

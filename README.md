@@ -1,6 +1,6 @@
-# so-quoteable
+# so-quotable
 
-The new iteration of So Quoteable: a Next.js and Convex app for generating shareable quote images from verified quotes and source images.
+The new iteration of So Quotable: a Next.js and Convex app for generating shareable quote images from verified quotes and source images.
 
 This project is also a working testbed for experimenting with LLM-assisted coding workflows.
 

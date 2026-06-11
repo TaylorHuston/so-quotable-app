@@ -68,7 +68,7 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | `duplicate email signup shows recoverable account-exists feedback` | `SQ-002` role: verified; status: implemented |
 | `failed password login shows inline feedback` | `SQ-002` role: verified; status: implemented |
 | `homepage mobile layout exposes account CTA` | `SQ-002` role: verified; status: implemented |
-| `homepage presents So Quoteable account creation copy` | `SQ-002` role: verified; status: implemented |
+| `homepage presents So Quotable account creation copy` | `SQ-002` role: verified; status: implemented |
 | `homepage primary account CTA leads directly to sign-in` | `SQ-002` role: verified; status: implemented |
 | `invalid email submission shows recoverable feedback` | `SQ-002` role: verified; status: implemented |
 | `next lint` | `SQ-001` role: verified; status: implemented |

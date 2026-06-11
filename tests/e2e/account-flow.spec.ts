@@ -30,13 +30,13 @@ test.describe("SQ-002 account entry flow", () => {
     await context.clearCookies();
   });
 
-  test("homepage presents So Quoteable account creation copy", async ({
+  test("homepage presents So Quotable account creation copy", async ({
     page,
   }) => {
     await page.goto("/");
 
     await expect(
-      page.getByRole("heading", { name: /so quoteable/i }),
+      page.getByRole("heading", { name: /so quotable/i }),
     ).toBeVisible();
     await expect(page.getByText(/quote/i).first()).toBeVisible();
   });

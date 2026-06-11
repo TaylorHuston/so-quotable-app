@@ -250,8 +250,8 @@ function SignInWithPassword() {
       {submitStatus === "redirecting" ? (
         <p role="status" className="text-sm text-muted-foreground">
           {isSignUp
-            ? "Account created. Preparing So Quoteable..."
-            : "Signed in. Preparing So Quoteable..."}
+            ? "Account created. Preparing So Quotable..."
+            : "Signed in. Preparing So Quotable..."}
         </p>
       ) : null}
 

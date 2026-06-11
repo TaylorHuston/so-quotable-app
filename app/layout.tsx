@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "So Quoteable",
+  title: "So Quotable",
   description: "Generate shareable quote images from verified quotes.",
 };
 

@@ -11,7 +11,7 @@ last_verified:
 ## Story
 
 As a new user,
-I want to create a password-based account for So Quoteable through a link on the homepage,
+I want to create a password-based account for So Quotable through a link on the homepage,
 so that I can log into that account and start using the product.
 
 ## Acceptance Criteria
@@ -20,7 +20,7 @@ so that I can log into that account and start using the product.
 - A new user can follow the homepage path to the authentication UI without first visiting a protected route.
 - The authentication UI supports creating a new account with an email address and password.
 - A new user can enter an email address, enter a password, confirm the password when required, and submit the form.
-- Password signup creates a usable account through the configured So Quoteable auth system.
+- Password signup creates a usable account through the configured So Quotable auth system.
 - After successful email/password account creation, the user is logged in and lands on the authenticated `/generator` page.
 - A returning user can log into the same account with the same email address and password and reach the authenticated `/generator` page.
 - Authenticated users who visit the sign-in page are redirected away from sign-in and into `/generator`.
@@ -62,7 +62,7 @@ Supporting:
 
 | Type | Test / Scenario | Proves | Status |
 |---|---|---|---|
-| Automated | `tests/e2e/account-flow.spec.ts` / `homepage presents So Quoteable account creation copy` | The homepage presents the So Quoteable entry point for unauthenticated users. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/account-flow.spec.ts` / `homepage presents So Quotable account creation copy` | The homepage presents the So Quotable entry point for unauthenticated users. | Passing locally on 2026-06-10 |
 | Automated | `tests/e2e/account-flow.spec.ts` / `homepage primary account CTA leads directly to sign-in` | A new user can follow the homepage account CTA directly to `/signin`. | Passing locally on 2026-06-10 |
 | Automated | `tests/e2e/account-flow.spec.ts` / `homepage mobile layout exposes account CTA` | The account creation path remains visible and linked to `/signin` on mobile. | Passing locally on 2026-06-10 |
 | Automated | `tests/e2e/account-flow.spec.ts` / `sign-in page shows configured account methods` | The authentication UI renders the configured email account method. | Passing locally on 2026-06-10 |

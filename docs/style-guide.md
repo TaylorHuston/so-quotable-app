@@ -1,4 +1,4 @@
-# So Quoteable Style Guide
+# So Quotable Style Guide
 
 Baseline style direction from `docs/mockups/20260610-1919-baseline-style-2.html`.
 

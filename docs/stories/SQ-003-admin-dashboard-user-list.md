@@ -12,7 +12,7 @@ last_verified:
 
 As an admin,
 I want to navigate to `/admin` and see an admin dashboard with a list of user accounts,
-so that I can inspect who has access to So Quoteable before admin management tools are added.
+so that I can inspect who has access to So Quotable before admin management tools are added.
 
 ## Acceptance Criteria
 

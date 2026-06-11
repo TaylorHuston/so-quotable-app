@@ -10,7 +10,7 @@ last_verified:
 
 ## Story
 
-As a developer working on So Quoteable,
+As a developer working on So Quotable,
 I want the app upgraded to the latest compatible Next.js and Convex stack,
 so that future feature work starts from a current, supported framework baseline.
 

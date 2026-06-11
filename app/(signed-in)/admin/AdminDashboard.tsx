@@ -44,7 +44,7 @@ export function AdminDashboard() {
             Admin dashboard
           </h1>
           <p className="text-sm text-muted-foreground">
-            User accounts with access to So Quoteable.
+            User accounts with access to So Quotable.
           </p>
         </div>
         <div className="rounded-full border border-border px-2.5 py-1.5 text-[13px] text-muted-foreground">
