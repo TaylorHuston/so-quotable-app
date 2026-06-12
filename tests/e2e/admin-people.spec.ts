@@ -2,6 +2,7 @@ import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import { ConvexHttpClient } from "convex/browser";
 import dotenv from "dotenv";
 import { api } from "../../convex/_generated/api";
+import { parseImageDimensions } from "../../convex/imageDimensions";
 
 dotenv.config({ path: ".env.local" });
 
@@ -135,6 +136,77 @@ async function createPngBuffer(page: Page, width: number, height: number) {
   );
 
   return Buffer.from(base64, "base64");
+}
+
+async function createWebpBuffer(page: Page, width: number, height: number) {
+  const base64 = await page.evaluate(
+    ({ imageHeight, imageWidth }) =>
+      new Promise<string>((resolve, reject) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = imageWidth;
+        canvas.height = imageHeight;
+        const context = canvas.getContext("2d");
+
+        if (context === null) {
+          reject(new Error("Canvas was not available"));
+          return;
+        }
+
+        context.fillStyle = "#172554";
+        context.fillRect(0, 0, imageWidth, imageHeight);
+        context.fillStyle = "#f8fafc";
+        context.fillRect(0, 0, Math.floor(imageWidth / 3), imageHeight);
+        context.fillStyle = "#22c55e";
+        context.fillRect(
+          Math.floor(imageWidth / 3),
+          0,
+          Math.ceil(imageWidth / 3),
+          imageHeight,
+        );
+        canvas.toBlob((blob) => {
+          if (blob === null) {
+            reject(new Error("Canvas did not create a WebP image"));
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const result = reader.result;
+            if (typeof result !== "string") {
+              reject(new Error("WebP image data was not readable"));
+              return;
+            }
+
+            resolve(result.split(",")[1] ?? "");
+          };
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(blob);
+        }, "image/webp");
+      }),
+    { imageWidth: width, imageHeight: height },
+  );
+
+  return Buffer.from(base64, "base64");
+}
+
+function createLosslessWebpHeader(width: number, height: number) {
+  const widthMinusOne = width - 1;
+  const heightMinusOne = height - 1;
+  const bytes = new Uint8Array(30);
+
+  bytes.set([0x52, 0x49, 0x46, 0x46], 0);
+  bytes.set([0x16, 0x00, 0x00, 0x00], 4);
+  bytes.set([0x57, 0x45, 0x42, 0x50], 8);
+  bytes.set([0x56, 0x50, 0x38, 0x4c], 12);
+  bytes.set([0x0a, 0x00, 0x00, 0x00], 16);
+  bytes[20] = 0x2f;
+  bytes[21] = widthMinusOne & 0xff;
+  bytes[22] =
+    ((widthMinusOne >> 8) & 0x3f) | ((heightMinusOne & 0x03) << 6);
+  bytes[23] = (heightMinusOne >> 2) & 0xff;
+  bytes[24] = (heightMinusOne >> 10) & 0x0f;
+
+  return bytes.buffer;
 }
 
 async function createSq005AdminPerson({
@@ -388,6 +460,19 @@ test.describe("SQ-005 admin person images", () => {
     await clearBrowserAuth({ context, page });
   });
 
+  test("server image parser decodes lossless WebP dimensions", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    expect(
+      parseImageDimensions(createLosslessWebpHeader(1600, 1600), "image/webp"),
+    ).toEqual({ width: 1600, height: 1600 });
+    expect(
+      parseImageDimensions(createLosslessWebpHeader(4096, 2048), "image/webp"),
+    ).toEqual({ width: 4096, height: 2048 });
+  });
+
   test("authenticated admin can upload a valid person image", async ({
     context,
     page,
@@ -426,6 +511,57 @@ test.describe("SQ-005 admin person images", () => {
       expect(summary?.primaryImage?.originalFileName).toBe(
         "sq005-valid-source.png",
       );
+      expect(summary?.primaryImage?.width).toBe(1600);
+      expect(summary?.primaryImage?.height).toBe(1600);
+      await expect(page).toHaveURL(/\/admin$/);
+    } finally {
+      await cleanupSq005People([personSlug]);
+      await cleanupSq005Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("authenticated admin can upload a valid WebP person image", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed person image tests",
+    );
+
+    const nonce = `${Date.now()}-${test.info().workerIndex}`;
+    const email = `sq005-e2e+webp-${nonce}@example.test`;
+    const personName = `SQ005 E2E WebP ${nonce}`;
+    const personSlug = `sq005-e2e-webp-${nonce}`;
+
+    await cleanupSq005Account(email);
+    await cleanupSq005People([personSlug]);
+
+    try {
+      const row = await createSq005AdminPerson({ email, page, personName });
+      await expect(row).toContainText("No image");
+
+      const imageBuffer = await createWebpBuffer(page, 1600, 1600);
+      await row
+        .getByLabel(new RegExp(`image for ${personName}`, "i"))
+        .setInputFiles({
+          name: "sq005-valid-source.webp",
+          mimeType: "image/webp",
+          buffer: imageBuffer,
+        });
+      await row.getByRole("button", { name: /^upload image$/i }).click();
+
+      await expect(row.getByText(/image saved/i)).toBeVisible();
+      await expect(row).toContainText("Image present");
+      await expect(row).toContainText("sq005-valid-source.webp");
+
+      const summary = await getSq005PersonImageSummary(personSlug);
+      expect(summary?.primaryImageCount).toBe(1);
+      expect(summary?.primaryImage?.originalFileName).toBe(
+        "sq005-valid-source.webp",
+      );
+      expect(summary?.primaryImage?.mimeType).toBe("image/webp");
       expect(summary?.primaryImage?.width).toBe(1600);
       expect(summary?.primaryImage?.height).toBe(1600);
       await expect(page).toHaveURL(/\/admin$/);

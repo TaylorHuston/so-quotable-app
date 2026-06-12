@@ -10,6 +10,7 @@
 
 import type * as auth from "../auth.js";
 import type * as http from "../http.js";
+import type * as imageDimensions from "../imageDimensions.js";
 import type * as messages from "../messages.js";
 import type * as people from "../people.js";
 import type * as personImages from "../personImages.js";
@@ -26,6 +27,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   http: typeof http;
+  imageDimensions: typeof imageDimensions;
   messages: typeof messages;
   people: typeof people;
   personImages: typeof personImages;

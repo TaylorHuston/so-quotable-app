@@ -28,6 +28,12 @@ async function markSq003Admin(email: string) {
   });
 }
 
+async function seedSq003FillerUsers(emails: string[]) {
+  await createConvexClient().mutation(api.testAdmin.seedSq003FillerUsers, {
+    emails,
+  });
+}
+
 async function clearBrowserAuth({
   context,
   page,
@@ -131,6 +137,121 @@ test.describe("SQ-003 admin dashboard", () => {
         page.getByRole("heading", { name: /admin dashboard/i }),
       ).toBeVisible();
       await expect(page.getByText(email)).toBeVisible();
+    } finally {
+      await cleanupSq003Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("allowlisted user can activate configured admin access", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed admin tests",
+    );
+
+    const email = "sq003-e2e+claim-admin@example.test";
+
+    await cleanupSq003Account(email);
+
+    try {
+      await createPasswordAccount(page, email);
+
+      await page.goto("/admin");
+
+      await expect(
+        page.getByRole("heading", { name: /access denied|not authorized/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("heading", { name: /admin dashboard/i }),
+      ).not.toBeVisible();
+
+      await page
+        .getByRole("button", { name: /^activate admin access$/i })
+        .click();
+
+      await expect(
+        page.getByRole("heading", { name: /admin dashboard/i }),
+      ).toBeVisible();
+      await expect(page.getByText(email)).toBeVisible();
+    } finally {
+      await cleanupSq003Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("current admin appears when the bounded user list is already full", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed admin tests",
+    );
+
+    const runId = `${Date.now()}-${test.info().workerIndex}`;
+    const email = `sq003-e2e+admin-overflow-${runId}@example.test`;
+    const fillerEmails = Array.from(
+      { length: 55 },
+      (_, index) => `sq003-e2e+filler-${runId}-${index}@example.test`,
+    );
+
+    await Promise.all([
+      cleanupSq003Account(email),
+      ...fillerEmails.map((fillerEmail) => cleanupSq003Account(fillerEmail)),
+    ]);
+
+    try {
+      await seedSq003FillerUsers(fillerEmails);
+      await createPasswordAccount(page, email);
+      await markSq003Admin(email);
+
+      await page.goto("/admin");
+
+      await expect(
+        page.getByRole("heading", { name: /admin dashboard/i }),
+      ).toBeVisible();
+      await expect(page.getByText(email)).toBeVisible();
+    } finally {
+      await Promise.all([
+        cleanupSq003Account(email),
+        ...fillerEmails.map((fillerEmail) => cleanupSq003Account(fillerEmail)),
+      ]);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("admin user-listing failure shows recoverable error state", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed admin tests",
+    );
+
+    const email = `sq003-e2e+admin-list-failure-${Date.now()}-${test.info().workerIndex}@example.test`;
+
+    await cleanupSq003Account(email);
+
+    try {
+      await createPasswordAccount(page, email);
+      await markSq003Admin(email);
+
+      await page.goto("/admin?sq003ListFailure=1");
+
+      await expect(
+        page.getByRole("heading", { name: /admin dashboard unavailable/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByText(/user accounts could not be loaded/i),
+      ).toBeVisible();
+      await expect(page.getByText(email)).not.toBeVisible();
+      await expect(
+        page.getByRole("button", { name: /^try again$/i }),
+      ).toBeVisible();
     } finally {
       await cleanupSq003Account(email);
       await clearBrowserAuth({ context, page });

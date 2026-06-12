@@ -6,6 +6,7 @@ const sq004EmailPattern = /^sq004-e2e\+[^@]+@example\.test$/;
 const sq005EmailPattern = /^sq005-e2e\+[^@]+@example\.test$/;
 const sq004PersonSlugPattern = /^sq004-e2e-[a-z0-9-]+$/;
 const sq005PersonSlugPattern = /^sq005-e2e-[a-z0-9-]+$/;
+const maxSq003FillerUsers = 60;
 
 function assertTestAdminHelpersEnabled() {
   if (process.env.TEST_ADMIN_HELPERS_ENABLED !== "true") {
@@ -131,6 +132,40 @@ export const markSq003TestAdmin = mutation({
     }
 
     return { updatedUsers: users.length };
+  },
+});
+
+export const seedSq003FillerUsers = mutation({
+  args: {
+    emails: v.array(v.string()),
+  },
+  handler: async (ctx, args) => {
+    assertTestAdminHelpersEnabled();
+
+    if (args.emails.length > maxSq003FillerUsers) {
+      throw new Error("Too many SQ-003 filler users requested");
+    }
+
+    let insertedUsers = 0;
+
+    for (const email of args.emails) {
+      assertSq003Email(email);
+
+      const existingUsers = await ctx.db
+        .query("users")
+        .withIndex("email", (q) => q.eq("email", email))
+        .take(1);
+
+      if (existingUsers.length === 0) {
+        await ctx.db.insert("users", {
+          email,
+          name: "SQ-003 filler user",
+        });
+        insertedUsers += 1;
+      }
+    }
+
+    return { insertedUsers };
   },
 });
 
@@ -350,6 +385,7 @@ export const cleanupSq005TestPeople = mutation({
     assertTestAdminHelpersEnabled();
     let archivedPeople = 0;
     let deletedImageRecords = 0;
+    let deletedStoredImages = 0;
 
     for (const slug of args.slugs) {
       assertSq005PersonSlug(slug);
@@ -366,6 +402,11 @@ export const cleanupSq005TestPeople = mutation({
           .take(50);
 
         for (const personImage of personImages) {
+          if (personImage.storageId !== undefined) {
+            await ctx.storage.delete(personImage.storageId);
+            deletedStoredImages += 1;
+          }
+
           await ctx.db.delete(personImage._id);
           deletedImageRecords += 1;
         }
@@ -375,7 +416,7 @@ export const cleanupSq005TestPeople = mutation({
       }
     }
 
-    return { archivedPeople, deletedImageRecords };
+    return { archivedPeople, deletedImageRecords, deletedStoredImages };
   },
 });
 

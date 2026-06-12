@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
-import { useMutation, useQuery } from "convex/react";
+import { useAction, useMutation, useQuery } from "convex/react";
 import { ChangeEvent, FormEvent, useState } from "react";
 
 type PendingAction =
@@ -130,7 +130,10 @@ export function PeopleAdmin() {
   const generateUploadUrl = useMutation(
     api.personImages.generateUploadUrlForAdmin,
   );
-  const saveUploadedImage = useMutation(api.personImages.saveUploadedForAdmin);
+  const discardUnlinkedUpload = useMutation(
+    api.personImages.discardUnlinkedUploadForAdmin,
+  );
+  const saveUploadedImage = useAction(api.personImages.saveUploadedForAdmin);
   const [displayName, setDisplayName] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
   const [editingPersonId, setEditingPersonId] = useState<Id<"people"> | null>(
@@ -297,6 +300,9 @@ export function PeopleAdmin() {
       status: "Validating image...",
     });
 
+    let uploadedStorageId: Id<"_storage"> | null = null;
+    let metadataSaved = false;
+
     try {
       const normalized = await validateAndNormalizeImage(file);
       setImageState(person._id, {
@@ -332,6 +338,7 @@ export function PeopleAdmin() {
       if (uploadResult.storageId === undefined) {
         throw new Error("Image upload did not return a storage id.");
       }
+      uploadedStorageId = uploadResult.storageId;
 
       setImageState(person._id, {
         error: null,
@@ -352,6 +359,7 @@ export function PeopleAdmin() {
         normalizedHeight: normalized.normalizedHeight,
         replacementIntent: "replacePrimary",
       });
+      metadataSaved = true;
 
       setSelectedFiles((current) => ({
         ...current,
@@ -363,6 +371,12 @@ export function PeopleAdmin() {
         status: "Image saved.",
       });
     } catch (error) {
+      if (uploadedStorageId !== null && !metadataSaved) {
+        await discardUnlinkedUpload({ storageId: uploadedStorageId }).catch(
+          () => null,
+        );
+      }
+
       setImageState(person._id, {
         error: getErrorMessage(error),
         status: null,

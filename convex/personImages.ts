@@ -1,6 +1,8 @@
 import { v } from "convex/values";
+import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
-import { mutation, query } from "./_generated/server";
+import { action, internalMutation, mutation, query } from "./_generated/server";
+import { parseImageDimensions } from "./imageDimensions";
 import { requireAdmin } from "./users";
 
 const maxUploadByteSize = 20 * 1024 * 1024;
@@ -127,6 +129,8 @@ function toAdminPersonImage(
   };
 }
 
+type AdminPersonImage = ReturnType<typeof toAdminPersonImage>;
+
 async function toAdminPersonImageWithUrl(
   ctx: AdminCtx,
   personImage: Doc<"personImages">,
@@ -137,6 +141,20 @@ async function toAdminPersonImageWithUrl(
       : await ctx.storage.getUrl(personImage.storageId);
 
   return toAdminPersonImage(personImage, storageUrl);
+}
+
+function assertServerDecodedDimensions(args: {
+  declaredWidth: number;
+  declaredHeight: number;
+  decodedWidth: number;
+  decodedHeight: number;
+}) {
+  if (
+    args.declaredWidth !== args.decodedWidth ||
+    args.declaredHeight !== args.decodedHeight
+  ) {
+    throw new Error("Uploaded image dimensions do not match metadata.");
+  }
 }
 
 export const generateUploadUrlForAdmin = mutation({
@@ -188,7 +206,7 @@ export const getPrimaryForAdmin = query({
   },
 });
 
-export const saveUploadedForAdmin = mutation({
+export const saveUploadedForAdmin = action({
   args: {
     personId: v.id("people"),
     storageId: v.id("_storage"),
@@ -202,7 +220,62 @@ export const saveUploadedForAdmin = mutation({
     replacementIntent: v.literal("replacePrimary"),
   },
   handler: async (ctx, args) => {
-    const admin = await requireAdmin(ctx);
+    const admin: { _id: Id<"users"> } = await ctx.runQuery(
+      internal.users.currentAdminForInternal,
+      {},
+    );
+    const uploaded = await ctx.storage.get(args.storageId);
+    if (uploaded === null) {
+      throw new Error("Uploaded image was not found in storage.");
+    }
+
+    let shouldDeleteUpload = true;
+
+    try {
+      const decodedDimensions = parseImageDimensions(
+        await uploaded.arrayBuffer(),
+        args.mimeType,
+      );
+      assertServerDecodedDimensions({
+        declaredWidth: args.width,
+        declaredHeight: args.height,
+        decodedWidth: decodedDimensions.width,
+        decodedHeight: decodedDimensions.height,
+      });
+
+      const savedImage: AdminPersonImage = await ctx.runMutation(
+        internal.personImages.saveUploadedMetadataForAdmin,
+        {
+          ...args,
+          adminUserId: admin._id,
+        },
+      );
+      shouldDeleteUpload = false;
+
+      return savedImage;
+    } finally {
+      if (shouldDeleteUpload) {
+        await ctx.storage.delete(args.storageId);
+      }
+    }
+  },
+});
+
+export const saveUploadedMetadataForAdmin = internalMutation({
+  args: {
+    adminUserId: v.id("users"),
+    personId: v.id("people"),
+    storageId: v.id("_storage"),
+    originalFileName: v.string(),
+    mimeType: imageMimeTypeValidator,
+    byteSize: v.number(),
+    width: v.number(),
+    height: v.number(),
+    normalizedWidth: v.number(),
+    normalizedHeight: v.number(),
+    replacementIntent: v.literal("replacePrimary"),
+  },
+  handler: async (ctx, args) => {
     await getActivePerson(ctx, args.personId);
 
     const uploadMetadata = assertUploadMetadata(args);
@@ -251,8 +324,8 @@ export const saveUploadedForAdmin = mutation({
       normalizedHeight: args.normalizedHeight,
       status: "approved",
       isPrimary: true,
-      createdByUserId: admin._id,
-      reviewedByUserId: admin._id,
+      createdByUserId: args.adminUserId,
+      reviewedByUserId: args.adminUserId,
       reviewedAt: now,
     });
 
@@ -262,5 +335,27 @@ export const saveUploadedForAdmin = mutation({
     }
 
     return await toAdminPersonImageWithUrl(ctx, personImage);
+  },
+});
+
+export const discardUnlinkedUploadForAdmin = mutation({
+  args: {
+    storageId: v.id("_storage"),
+  },
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx);
+
+    const linkedImages = await ctx.db
+      .query("personImages")
+      .filter((q) => q.eq(q.field("storageId"), args.storageId))
+      .take(1);
+
+    if (linkedImages.length > 0) {
+      throw new Error("Cannot discard a linked Person image upload.");
+    }
+
+    await ctx.storage.delete(args.storageId);
+
+    return { deleted: true };
   },
 });

@@ -40,3 +40,9 @@ convex/_generated/ai/guidelines.md
 ```
 
 Those generated guidelines are the canonical Convex API and code-quality rules for this project.
+
+## Admin Access
+
+Initial admin access is configured through Convex environment allowlisting and self-activation from `/admin`.
+
+See `docs/admin-operations.md` for the bootstrap workflow and local E2E helper boundaries.

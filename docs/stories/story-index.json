@@ -1,12 +1,12 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "source": "docs/stories/*.md",
   "generated_by": ".agents/skills/story-plan/scripts/story-index.mjs",
   "stories": [
     {
       "id": "SQ-001",
       "title": "Upgrade Next.js And Convex Baseline",
-      "status": "implemented",
+      "status": "verified",
       "path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
       "implemented_by": [
         "app/(splash)/layout.tsx",
@@ -33,11 +33,14 @@
       "planned_by": [],
       "verification_paths": [],
       "verification_routes": [
+        "/generator",
         "/product",
         "/signin"
       ],
       "verification_entries": [
-        "next lint"
+        "Convex dev/codegen startup check",
+        "ESLint flat-config project scan",
+        "Next.js production build"
       ],
       "planned_verification_paths": [],
       "planned_verification_routes": [],
@@ -46,14 +49,15 @@
     {
       "id": "SQ-002",
       "title": "Create Account From Homepage",
-      "status": "implemented",
+      "status": "verified",
       "path": "docs/stories/SQ-002-create-account-from-homepage.md",
       "implemented_by": [
         "app/(signed-in)/_components/SignedInShell.tsx",
+        "app/(signed-in)/generator/page.tsx",
+        "app/(signed-in)/layout.tsx",
         "app/(splash)/GetStarted/GetStarted.tsx",
         "app/(splash)/layout.tsx",
         "app/(splash)/page.tsx",
-        "app/generator/page.tsx",
         "app/layout.tsx",
         "app/signin/page.tsx",
         "components/ConvexClientProvider.tsx",
@@ -105,19 +109,21 @@
     {
       "id": "SQ-003",
       "title": "Admin Dashboard User List",
-      "status": "in_progress",
+      "status": "verified",
       "path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
       "implemented_by": [
-        "app/admin/AdminDashboard.tsx",
-        "app/admin/error.tsx",
-        "app/admin/page.tsx",
+        "app/(signed-in)/_components/SignedInShell.tsx",
+        "app/(signed-in)/admin/AdminDashboard.tsx",
+        "app/(signed-in)/admin/error.tsx",
+        "app/(signed-in)/admin/page.tsx",
+        "app/(signed-in)/layout.tsx",
         "components/ConvexClientProvider.tsx",
         "components/ui/button.tsx",
-        "components/ui/card.tsx",
         "convex/_generated/api.d.ts",
         "convex/schema.ts",
         "convex/testAdmin.ts",
         "convex/users.ts",
+        "docs/admin-operations.md",
         "proxy.ts",
         "tests/e2e/admin-dashboard.spec.ts"
       ],
@@ -130,8 +136,12 @@
         "/signin"
       ],
       "verification_entries": [
+        "admin user-listing failure shows recoverable error state",
+        "ADMIN_EMAIL_ALLOWLIST",
+        "allowlisted user can activate configured admin access",
         "authenticated admin sees the admin dashboard and user list",
         "authenticated non-admin cannot see the admin dashboard",
+        "current admin appears when the bounded user list is already full",
         "unauthenticated admin route redirects to sign-in"
       ],
       "planned_verification_paths": [],
@@ -141,7 +151,7 @@
     {
       "id": "SQ-004",
       "title": "Admin Manage People",
-      "status": "in_progress",
+      "status": "verified",
       "path": "docs/stories/SQ-004-admin-manage-people.md",
       "implemented_by": [
         "app/(signed-in)/_components/SignedInShell.tsx",
@@ -186,6 +196,7 @@
         "app/(signed-in)/admin/AdminDashboard.tsx",
         "app/(signed-in)/admin/PeopleAdmin.tsx",
         "convex/_generated/api.d.ts",
+        "convex/imageDimensions.ts",
         "convex/people.ts",
         "convex/personImages.ts",
         "convex/schema.ts",
@@ -195,22 +206,131 @@
       ],
       "planned_by": [],
       "verification_paths": [
+        "tests/e2e/account-flow.spec.ts",
+        "tests/e2e/admin-dashboard.spec.ts",
         "tests/e2e/admin-people.spec.ts"
       ],
       "verification_routes": [
-        "/admin",
         "/signin"
       ],
       "verification_entries": [
         "admin can replace a person image explicitly",
         "admin person image validation is recoverable",
         "authenticated admin can upload a valid person image",
+        "authenticated admin can upload a valid WebP person image",
         "non-admin cannot manage person images",
-        "unauthenticated person image route redirects to sign-in"
+        "server image parser decodes lossless WebP dimensions",
+        "unauthenticated person image route redirects to sign-in",
+        "VP8L"
       ],
       "planned_verification_paths": [],
       "planned_verification_routes": [],
       "planned_verification_entries": []
+    },
+    {
+      "id": "SQ-006",
+      "title": "Admin Open Person Editor",
+      "status": "planned",
+      "path": "docs/stories/SQ-006-admin-open-person-editor.md",
+      "implemented_by": [],
+      "planned_by": [
+        "app/(signed-in)/admin/people/[personId]/page.tsx",
+        "app/(signed-in)/admin/people/[personId]/PersonEditor.tsx",
+        "app/(signed-in)/admin/PeopleAdmin.tsx",
+        "convex/_generated/api.d.ts",
+        "convex/people.ts",
+        "convex/testAdmin.ts",
+        "tests/e2e/admin-people.spec.ts"
+      ],
+      "verification_paths": [],
+      "verification_routes": [],
+      "verification_entries": [],
+      "planned_verification_paths": [
+        "tests/e2e/admin-people.spec.ts"
+      ],
+      "planned_verification_routes": [
+        "/admin",
+        "/signin"
+      ],
+      "planned_verification_entries": [
+        "authenticated admin can edit a person from the person editor page",
+        "authenticated admin can open a person editor from the admin dashboard",
+        "direct person editor access works for admins",
+        "non-admin cannot open a person editor",
+        "person editor validation is recoverable",
+        "unauthenticated person editor route redirects to sign-in"
+      ]
+    },
+    {
+      "id": "SQ-007",
+      "title": "Admin Person Editor Images",
+      "status": "planned",
+      "path": "docs/stories/SQ-007-admin-person-editor-images.md",
+      "implemented_by": [],
+      "planned_by": [
+        "app/(signed-in)/admin/people/[personId]/page.tsx",
+        "app/(signed-in)/admin/people/[personId]/PersonEditor.tsx",
+        "app/(signed-in)/admin/PeopleAdmin.tsx",
+        "convex/_generated/api.d.ts",
+        "convex/people.ts",
+        "convex/personImages.ts",
+        "convex/schema.ts",
+        "convex/testAdmin.ts",
+        "tests/e2e/admin-people.spec.ts"
+      ],
+      "verification_paths": [],
+      "verification_routes": [],
+      "verification_entries": [],
+      "planned_verification_paths": [
+        "tests/e2e/admin-people.spec.ts"
+      ],
+      "planned_verification_routes": [
+        "/signin"
+      ],
+      "planned_verification_entries": [
+        "authenticated admin can delete a person image from the editor page",
+        "authenticated admin can upload a person image from the editor page",
+        "non-admin cannot manage person editor images",
+        "person editor image deletion preserves person identity",
+        "person editor image validation is recoverable",
+        "unauthenticated person editor image workflow redirects to sign-in"
+      ]
+    },
+    {
+      "id": "SQ-008",
+      "title": "Admin Person Editor Quotes",
+      "status": "planned",
+      "path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+      "implemented_by": [],
+      "planned_by": [
+        "app/(signed-in)/admin/people/[personId]/page.tsx",
+        "app/(signed-in)/admin/people/[personId]/PersonEditor.tsx",
+        "convex/_generated/api.d.ts",
+        "convex/people.ts",
+        "convex/quotes.ts",
+        "convex/schema.ts",
+        "convex/testAdmin.ts",
+        "tests/e2e/admin-people.spec.ts"
+      ],
+      "verification_paths": [],
+      "verification_routes": [],
+      "verification_entries": [],
+      "planned_verification_paths": [
+        "tests/e2e/admin-people.spec.ts"
+      ],
+      "planned_verification_routes": [
+        "/admin",
+        "/signin"
+      ],
+      "planned_verification_entries": [
+        "authenticated admin can add a sourced quote from the person editor page",
+        "direct person editor access can add a sourced quote",
+        "non-admin cannot manage person editor quotes",
+        "person editor quote attribution survives person rename",
+        "person editor quote requires a source URL",
+        "person editor quote validates source URL",
+        "unauthenticated person editor quote workflow redirects to sign-in"
+      ]
     }
   ],
   "files": {
@@ -218,23 +338,37 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       }
     ],
     "app/(signed-in)/admin/AdminDashboard.tsx": [
       {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      },
+      {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
@@ -248,27 +382,87 @@
     ],
     "app/(signed-in)/admin/error.tsx": [
       {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      },
+      {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       }
     ],
     "app/(signed-in)/admin/page.tsx": [
       {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      },
+      {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
+      }
+    ],
+    "app/(signed-in)/admin/people/[personId]/page.tsx": [
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned"
+      },
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned"
+      },
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned"
+      }
+    ],
+    "app/(signed-in)/admin/people/[personId]/PersonEditor.tsx": [
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned"
+      },
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned"
+      },
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned"
       }
     ],
     "app/(signed-in)/admin/PeopleAdmin.tsx": [
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
@@ -278,13 +472,52 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "implemented"
+      },
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned"
+      },
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned"
+      }
+    ],
+    "app/(signed-in)/generator/page.tsx": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "app/(signed-in)/layout.tsx": [
+      {
+        "story_id": "SQ-002",
+        "title": "Create Account From Homepage",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      },
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
       }
     ],
     "app/(splash)/GetStarted/GetStarted.tsx": [
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       }
@@ -293,14 +526,14 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       }
@@ -309,43 +542,7 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
-        "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
-        "role": "implemented"
-      }
-    ],
-    "app/admin/AdminDashboard.tsx": [
-      {
-        "story_id": "SQ-003",
-        "title": "Admin Dashboard User List",
-        "status": "in_progress",
-        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
-        "role": "implemented"
-      }
-    ],
-    "app/admin/error.tsx": [
-      {
-        "story_id": "SQ-003",
-        "title": "Admin Dashboard User List",
-        "status": "in_progress",
-        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
-        "role": "implemented"
-      }
-    ],
-    "app/admin/page.tsx": [
-      {
-        "story_id": "SQ-003",
-        "title": "Admin Dashboard User List",
-        "status": "in_progress",
-        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
-        "role": "implemented"
-      }
-    ],
-    "app/generator/page.tsx": [
-      {
-        "story_id": "SQ-002",
-        "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       }
@@ -354,14 +551,14 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       }
@@ -370,7 +567,7 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       }
@@ -379,14 +576,14 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       }
@@ -395,21 +592,21 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       }
@@ -418,31 +615,22 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
-        "role": "implemented"
-      }
-    ],
-    "components/ui/card.tsx": [
-      {
-        "story_id": "SQ-003",
-        "title": "Admin Dashboard User List",
-        "status": "in_progress",
-        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       }
     ],
@@ -450,14 +638,14 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       }
@@ -466,14 +654,14 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       }
@@ -482,21 +670,21 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
@@ -506,20 +694,41 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "implemented"
+      },
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned"
+      },
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned"
+      },
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned"
       }
     ],
     "convex/auth.config.ts": [
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       }
@@ -528,14 +737,14 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       }
@@ -544,15 +753,24 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "convex/imageDimensions.ts": [
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "implemented"
       }
     ],
@@ -560,7 +778,7 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       }
@@ -569,7 +787,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
@@ -579,6 +797,27 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "implemented"
+      },
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned"
+      },
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned"
+      },
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned"
       }
     ],
     "convex/personImages.ts": [
@@ -588,34 +827,50 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "implemented"
+      },
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned"
+      }
+    ],
+    "convex/quotes.ts": [
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned"
       }
     ],
     "convex/schema.ts": [
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
@@ -625,20 +880,34 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "implemented"
+      },
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned"
+      },
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned"
       }
     ],
     "convex/testAdmin.ts": [
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
@@ -648,13 +917,34 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "implemented"
+      },
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned"
+      },
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned"
+      },
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned"
       }
     ],
     "convex/testAuthCleanup.ts": [
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       }
@@ -663,7 +953,7 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       }
@@ -672,28 +962,28 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
@@ -705,11 +995,20 @@
         "role": "implemented"
       }
     ],
+    "docs/admin-operations.md": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "implemented"
+      }
+    ],
     "eslint.config.mjs": [
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       }
@@ -718,14 +1017,14 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       }
@@ -734,7 +1033,7 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       }
@@ -743,14 +1042,14 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       }
@@ -759,7 +1058,7 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       }
@@ -768,21 +1067,21 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       }
@@ -791,7 +1090,7 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       }
@@ -800,15 +1099,22 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      },
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "verified"
       }
     ],
@@ -816,15 +1122,22 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "verified"
+      },
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "verified"
       }
     ],
@@ -832,14 +1145,14 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       },
@@ -856,13 +1169,55 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "verified"
+      },
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned"
+      },
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned-verification"
+      },
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned"
+      },
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned-verification"
+      },
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned"
+      },
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned-verification"
       }
     ],
     "tsconfig.json": [
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "implemented"
       }
@@ -873,30 +1228,44 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
       },
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       },
       {
-        "story_id": "SQ-005",
-        "title": "Admin Person Images",
-        "status": "in_progress",
-        "story_path": "docs/stories/SQ-005-admin-person-images.md",
-        "role": "verified"
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned-verification"
+      },
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned-verification"
       }
     ],
     "/generator": [
       {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "verified"
+      },
+      {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
       }
@@ -905,7 +1274,7 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "verified"
       }
@@ -914,28 +1283,28 @@
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "verified"
       },
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
       },
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
       },
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       },
@@ -945,6 +1314,27 @@
         "status": "in_progress",
         "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "verified"
+      },
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned-verification"
+      },
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned-verification"
+      },
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned-verification"
       }
     ]
   },
@@ -962,7 +1352,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       }
@@ -976,11 +1366,47 @@
         "role": "verified"
       }
     ],
+    "admin user-listing failure shows recoverable error state": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "verified"
+      }
+    ],
+    "ADMIN_EMAIL_ALLOWLIST": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "verified"
+      }
+    ],
+    "allowlisted user can activate configured admin access": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "verified"
+      }
+    ],
+    "authenticated admin can add a sourced quote from the person editor page": [
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned-verification"
+      }
+    ],
     "authenticated admin can add people": [
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       }
@@ -989,12 +1415,57 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       }
     ],
+    "authenticated admin can delete a person image from the editor page": [
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned-verification"
+      }
+    ],
+    "authenticated admin can edit a person from the person editor page": [
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned-verification"
+      }
+    ],
+    "authenticated admin can open a person editor from the admin dashboard": [
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned-verification"
+      }
+    ],
+    "authenticated admin can upload a person image from the editor page": [
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned-verification"
+      }
+    ],
     "authenticated admin can upload a valid person image": [
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "verified"
+      }
+    ],
+    "authenticated admin can upload a valid WebP person image": [
       {
         "story_id": "SQ-005",
         "title": "Admin Person Images",
@@ -1007,7 +1478,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
       }
@@ -1016,17 +1487,62 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
+      }
+    ],
+    "Convex dev/codegen startup check": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
+        "role": "verified"
+      }
+    ],
+    "current admin appears when the bounded user list is already full": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "verified"
+      }
+    ],
+    "direct person editor access can add a sourced quote": [
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned-verification"
+      }
+    ],
+    "direct person editor access works for admins": [
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned-verification"
       }
     ],
     "duplicate email signup shows recoverable account-exists feedback": [
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "ESLint flat-config project scan": [
+      {
+        "story_id": "SQ-001",
+        "title": "Upgrade Next.js And Convex Baseline",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "verified"
       }
     ],
@@ -1034,7 +1550,7 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
       }
@@ -1043,7 +1559,7 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
       }
@@ -1052,7 +1568,7 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
       }
@@ -1061,7 +1577,7 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
       }
@@ -1070,16 +1586,16 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
       }
     ],
-    "next lint": [
+    "Next.js production build": [
       {
         "story_id": "SQ-001",
         "title": "Upgrade Next.js And Convex Baseline",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-001-upgrade-nextjs-convex-baseline.md",
         "role": "verified"
       }
@@ -1088,9 +1604,27 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
+      }
+    ],
+    "non-admin cannot manage person editor images": [
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned-verification"
+      }
+    ],
+    "non-admin cannot manage person editor quotes": [
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned-verification"
       }
     ],
     "non-admin cannot manage person images": [
@@ -1102,11 +1636,20 @@
         "role": "verified"
       }
     ],
+    "non-admin cannot open a person editor": [
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned-verification"
+      }
+    ],
     "password signup and returning login reach generator": [
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
       }
@@ -1115,17 +1658,80 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
+      }
+    ],
+    "person editor image deletion preserves person identity": [
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned-verification"
+      }
+    ],
+    "person editor image validation is recoverable": [
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned-verification"
+      }
+    ],
+    "person editor quote attribution survives person rename": [
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned-verification"
+      }
+    ],
+    "person editor quote requires a source URL": [
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned-verification"
+      }
+    ],
+    "person editor quote validates source URL": [
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned-verification"
+      }
+    ],
+    "person editor validation is recoverable": [
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned-verification"
       }
     ],
     "returning email/password login is available": [
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "server image parser decodes lossless WebP dimensions": [
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "verified"
       }
     ],
@@ -1133,7 +1739,7 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
       }
@@ -1142,7 +1748,7 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
       }
@@ -1151,7 +1757,7 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
       }
@@ -1160,7 +1766,7 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
       }
@@ -1169,7 +1775,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       }
@@ -1178,7 +1784,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
       }
@@ -1187,12 +1793,48 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
       }
     ],
+    "unauthenticated person editor image workflow redirects to sign-in": [
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "planned-verification"
+      }
+    ],
+    "unauthenticated person editor quote workflow redirects to sign-in": [
+      {
+        "story_id": "SQ-008",
+        "title": "Admin Person Editor Quotes",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-008-admin-person-editor-quotes.md",
+        "role": "planned-verification"
+      }
+    ],
+    "unauthenticated person editor route redirects to sign-in": [
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
+        "role": "planned-verification"
+      }
+    ],
     "unauthenticated person image route redirects to sign-in": [
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "verified"
+      }
+    ],
+    "VP8L": [
       {
         "story_id": "SQ-005",
         "title": "Admin Person Images",
@@ -1205,7 +1847,7 @@
       {
         "story_id": "SQ-002",
         "title": "Create Account From Homepage",
-        "status": "implemented",
+        "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
       }
