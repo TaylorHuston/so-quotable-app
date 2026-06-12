@@ -336,7 +336,7 @@ test.describe("SQ-004 admin people management", () => {
     }
   });
 
-  test("authenticated admin can add rename and remove people", async ({
+  test("authenticated admin can add and remove people", async ({
     context,
     page,
   }) => {
@@ -349,11 +349,9 @@ test.describe("SQ-004 admin people management", () => {
     const email = `sq004-e2e+manage-${nonce}@example.test`;
     const personName = `SQ004 E2E Manage ${nonce}`;
     const personSlug = `sq004-e2e-manage-${nonce}`;
-    const renamedPersonName = `SQ004 E2E Renamed ${nonce}`;
-    const renamedPersonSlug = `sq004-e2e-renamed-${nonce}`;
 
     await cleanupSq004Account(email);
-    await cleanupSq004People([personSlug, renamedPersonSlug]);
+    await cleanupSq004People([personSlug]);
 
     try {
       await createPasswordAccount(page, email);
@@ -372,44 +370,36 @@ test.describe("SQ-004 admin people management", () => {
         ?.trim();
 
       expect(personId).toBeTruthy();
+      await expect(
+        originalRow.getByRole("link", { name: /^edit$/i }),
+      ).toBeVisible();
+      await expect(
+        originalRow.getByRole("button", { name: /^rename$/i }),
+      ).toHaveCount(0);
 
-      await originalRow.getByRole("button", { name: /^rename$/i }).click();
-      await page.getByLabel(new RegExp(`rename ${personName}`, "i")).fill(
-        renamedPersonName,
-      );
-      await originalRow.getByRole("button", { name: /^save$/i }).click();
-
-      const renamedRow = page.getByRole("row").filter({
-        hasText: renamedPersonName,
-      });
-      await expect(renamedRow).toBeVisible();
-      await expect(renamedRow).toContainText(renamedPersonSlug);
-      await expect(renamedRow).toContainText(personId ?? "");
-      await expect(originalRow).not.toBeVisible();
-
-      await renamedRow.getByRole("button", { name: /^remove$/i }).click();
+      await originalRow.getByRole("button", { name: /^remove$/i }).click();
 
       await expect(
-        renamedRow.getByText(/confirm removal/i),
+        originalRow.getByText(/confirm removal/i),
       ).toBeVisible();
-      await renamedRow
+      await originalRow
         .getByRole("button", { name: /^confirm remove$/i })
         .click();
 
-      await expect(renamedRow).not.toBeVisible();
-      await expect(page.getByText(renamedPersonSlug)).not.toBeVisible();
+      await expect(originalRow).not.toBeVisible();
+      await expect(page.getByText(personSlug)).not.toBeVisible();
 
-      await page.getByLabel(/person name/i).fill(renamedPersonName);
+      await page.getByLabel(/person name/i).fill(personName);
       await page.getByRole("button", { name: /^add person$/i }).click();
 
       const restoredRow = page.getByRole("row").filter({
-        hasText: renamedPersonName,
+        hasText: personName,
       });
       await expect(restoredRow).toBeVisible();
-      await expect(restoredRow).toContainText(renamedPersonSlug);
+      await expect(restoredRow).toContainText(personSlug);
       await expect(restoredRow).toContainText(personId ?? "");
     } finally {
-      await cleanupSq004People([personSlug, renamedPersonSlug]);
+      await cleanupSq004People([personSlug]);
       await cleanupSq004Account(email);
       await clearBrowserAuth({ context, page });
     }

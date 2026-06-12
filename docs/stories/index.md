@@ -78,8 +78,8 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | `ADMIN_EMAIL_ALLOWLIST` | `SQ-003` role: verified; status: verified |
 | `allowlisted user can activate configured admin access` | `SQ-003` role: verified; status: verified |
 | `authenticated admin can add a sourced quote from the person editor page` | `SQ-008` role: planned-verification; status: planned |
+| `authenticated admin can add and remove people` | `SQ-004` role: verified; status: verified |
 | `authenticated admin can add people` | `SQ-004` role: verified; status: verified |
-| `authenticated admin can add rename and remove people` | `SQ-004` role: verified; status: verified |
 | `authenticated admin can delete a person image from the editor page` | `SQ-007` role: planned-verification; status: planned |
 | `authenticated admin can edit a person from the person editor page` | `SQ-006` role: verified; status: in_progress |
 | `authenticated admin can open a person editor from the admin dashboard` | `SQ-006` role: verified; status: in_progress |

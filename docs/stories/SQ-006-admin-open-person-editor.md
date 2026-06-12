@@ -67,7 +67,7 @@ so that I can open a dedicated Person editor page for that Person.
 | Automated | `tests/e2e/admin-people.spec.ts` / `malformed person editor URL is recoverable for admins` | A signed-in admin who opens an invalid Person editor URL sees a generic unavailable state and can return to `/admin` without a route crash. | Passing |
 | Automated | `tests/e2e/admin-people.spec.ts` / `non-admin cannot open a person editor` | Authenticated non-admin users see an access-denied state and do not see the selected Person name, slug, id, or editor controls. | Passing |
 | Automated | `tests/e2e/admin-people.spec.ts` / `unauthenticated person editor route redirects to sign-in` | Unauthenticated users who open a Person editor URL are redirected to `/signin`. | Passing |
-| Automated | `tests/e2e/admin-people.spec.ts` / full SQ-004, SQ-005, and SQ-006 admin People suite | SQ-006 did not regress People add, rename, remove, validation, image upload, image replacement, non-admin denial, or unauthenticated admin protections. | Passing |
+| Automated | `tests/e2e/admin-people.spec.ts` / full SQ-004, SQ-005, and SQ-006 admin People suite | SQ-006 did not regress People add, remove, validation, image upload, image replacement, non-admin denial, unauthenticated admin protections, or editor-based display-name changes. | Passing |
 
 ## Verification Gaps
 
@@ -76,6 +76,7 @@ so that I can open a dedicated Person editor page for that Person.
 ## Notes
 
 - This story introduces a dedicated editor page as the durable place for future Person-focused admin work.
+- Dashboard display-name changes now route through this editor; the main admin People list no longer exposes a separate inline Rename action.
 - promotion_pending: verified after explicit user confirmation; required editor verification has passed and no required verification gaps remain.
 - The initial editor reuses the existing Person identity and `renameForAdmin` behavior rather than changing the data model.
 - The editor route uses the Convex `people` document id as the stable route identifier.

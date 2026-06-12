@@ -62,7 +62,7 @@ so that each Person has source imagery suitable for future quote text overlays.
 | Automated | `tests/e2e/admin-people.spec.ts` / `admin can replace a person image explicitly` | Replacing a Person image requires a deliberate action, preserves the Person identity, and updates the visible image state. | Passing |
 | Automated | `tests/e2e/admin-people.spec.ts` / `non-admin cannot manage person images` | Authenticated non-admin users cannot see or use Person image management controls. | Passing |
 | Automated | `tests/e2e/admin-people.spec.ts` / `unauthenticated person image route redirects to sign-in` | Unauthenticated users who open the admin image management route are redirected to `/signin`. | Passing |
-| Automated | `tests/e2e/admin-people.spec.ts` / full SQ-004 and SQ-005 admin People suite | SQ-005 did not regress SQ-004 add, rename, remove, validation, non-admin, or unauthenticated People behavior. | Passing |
+| Automated | `tests/e2e/admin-people.spec.ts` / full SQ-004 and SQ-005 admin People suite | SQ-005 did not regress SQ-004 add, remove, validation, non-admin, or unauthenticated People behavior. | Passing |
 | Automated | `tests/e2e/admin-dashboard.spec.ts` / full SQ-003 admin dashboard suite | Internal admin authorization changes for server-side image validation did not regress dashboard access, admin activation, bounded user listing, or recoverable list failures. | Passing |
 | Automated | `tests/e2e/account-flow.spec.ts` / full SQ-002 account flow suite | Shared auth changes did not regress public account entry, email/password signup, login, sign-out, or unauthenticated route protection. | Passing |
 

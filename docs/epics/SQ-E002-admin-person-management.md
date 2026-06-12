@@ -26,7 +26,7 @@ Admins can manage the canonical People who quotes are attributed to: create and 
 
 | Story | Status | Role |
 |---|---|---|
-| [[SQ-004-admin-manage-people|SQ-004 Admin Manage People]] | verified | Initial admin People list with add, rename, remove, validation, and admin-only protections. |
+| [[SQ-004-admin-manage-people|SQ-004 Admin Manage People]] | verified | Initial admin People list with add, remove, validation, editor navigation, and admin-only protections. |
 | [[SQ-005-admin-person-images|SQ-005 Admin Person Images]] | verified | Storage-backed image upload and replacement from the current admin People surface. |
 | [[SQ-006-admin-open-person-editor|SQ-006 Admin Open Person Editor]] | in_progress | Dedicated Person editor route and dashboard-to-editor navigation implemented, with lifecycle promotion pending explicit confirmation. |
 | [[SQ-007-admin-person-editor-images|SQ-007 Admin Person Editor Images]] | planned | Upload and delete Person images from the dedicated Person editor. |
@@ -45,7 +45,7 @@ Use this section for candidate stories that may be needed but do not yet have ca
 
 ## Current Scope
 
-- Admin-only Person add, rename, and remove from the admin portal.
+- Admin-only Person add and remove from the admin portal, with display-name edits routed through the dedicated Person editor.
 - Stable Person identity across display-name changes and image relationships.
 - Image upload and replacement for People from the current admin People surface.
 - Dedicated Person editor route from the admin dashboard implemented, with lifecycle promotion pending explicit confirmation.
@@ -68,7 +68,7 @@ Use this section for candidate stories that may be needed but do not yet have ca
 - SQ-006 is the sequencing hinge: SQ-007 and SQ-008 depend on the dedicated editor route unless their implementations explicitly include and reconcile the editor baseline.
 - Image workflows should not silently detach or delete records that future quote generation may need for audit or reproducibility.
 - Quote attribution must store the stable Person id, not just display text, so later Person renames do not orphan quotes.
-- Browser verification should keep SQ-004 add/rename/remove behavior covered while editor-specific stories move controls into the dedicated page.
+- Browser verification should keep SQ-004 add/remove behavior covered while editor-specific stories own Person edits in the dedicated page.
 
 ## Open Decisions
 

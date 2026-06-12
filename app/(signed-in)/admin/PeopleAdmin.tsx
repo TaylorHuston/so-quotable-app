@@ -11,7 +11,6 @@ import { ChangeEvent, FormEvent, useState } from "react";
 type PendingAction =
   | null
   | "create"
-  | `rename:${string}`
   | `remove:${string}`
   | `image:${string}`;
 type ImageState = {
@@ -126,7 +125,6 @@ export function PeopleAdmin() {
     limit: adminPeopleLimit,
   });
   const createPerson = useMutation(api.people.createForAdmin);
-  const renamePerson = useMutation(api.people.renameForAdmin);
   const removePerson = useMutation(api.people.removeForAdmin);
   const generateUploadUrl = useMutation(
     api.personImages.generateUploadUrlForAdmin,
@@ -137,10 +135,6 @@ export function PeopleAdmin() {
   const saveUploadedImage = useAction(api.personImages.saveUploadedForAdmin);
   const [displayName, setDisplayName] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
-  const [editingPersonId, setEditingPersonId] = useState<Id<"people"> | null>(
-    null,
-  );
-  const [editingDisplayName, setEditingDisplayName] = useState("");
   const [confirmingRemovalId, setConfirmingRemovalId] =
     useState<Id<"people"> | null>(null);
   const [confirmingReplacementId, setConfirmingReplacementId] =
@@ -189,46 +183,6 @@ export function PeopleAdmin() {
       })
       .catch((error) => {
         setFormError(getErrorMessage(error));
-        setPendingAction(null);
-      });
-  }
-
-  function startRename(person: {
-    _id: Id<"people">;
-    displayName: string;
-  }) {
-    if (hasPendingAction) {
-      return;
-    }
-
-    setEditingPersonId(person._id);
-    setEditingDisplayName(person.displayName);
-    setConfirmingRemovalId(null);
-    setConfirmingReplacementId(null);
-    setRowError(null);
-  }
-
-  function saveRename(personId: Id<"people">) {
-    if (hasPendingAction) {
-      return;
-    }
-
-    const nextDisplayName = editingDisplayName.trim().replace(/\s+/g, " ");
-    if (nextDisplayName.length === 0) {
-      setRowError("Enter a Person name.");
-      return;
-    }
-
-    setPendingAction(`rename:${personId}`);
-    setRowError(null);
-    renamePerson({ personId, displayName: nextDisplayName })
-      .then(() => {
-        setEditingPersonId(null);
-        setEditingDisplayName("");
-        setPendingAction(null);
-      })
-      .catch((error) => {
-        setRowError(getErrorMessage(error));
         setPendingAction(null);
       });
   }
@@ -472,12 +426,10 @@ export function PeopleAdmin() {
             </thead>
             <tbody>
               {people.map((person) => {
-                const isEditing = editingPersonId === person._id;
                 const isConfirmingRemoval =
                   confirmingRemovalId === person._id;
                 const isConfirmingReplacement =
                   confirmingReplacementId === person._id;
-                const isRenaming = pendingAction === `rename:${person._id}`;
                 const isRemoving = pendingAction === `remove:${person._id}`;
                 const isUploading = pendingAction === `image:${person._id}`;
                 const imageState = imageStates[person._id];
@@ -488,33 +440,7 @@ export function PeopleAdmin() {
                 return (
                   <tr key={person._id} className="last:[&_td]:border-b-0">
                     <td className="border-b border-border px-[18px] py-[13px]">
-                      {isEditing ? (
-                        <div className="grid gap-1.5">
-                          <label
-                            htmlFor={`person-rename-${person._id}`}
-                            className="sr-only"
-                          >
-                            Rename {person.displayName}
-                          </label>
-                          <Input
-                            id={`person-rename-${person._id}`}
-                            value={editingDisplayName}
-                            disabled={hasPendingAction}
-                            aria-describedby={
-                              rowError ? "person-row-error" : undefined
-                            }
-                            aria-invalid={rowError ? "true" : undefined}
-                            onChange={(event) => {
-                              setEditingDisplayName(event.target.value);
-                              if (rowError !== null) {
-                                setRowError(null);
-                              }
-                            }}
-                          />
-                        </div>
-                      ) : (
-                        person.displayName
-                      )}
+                      {person.displayName}
                     </td>
                     <td className="whitespace-nowrap border-b border-border px-[18px] py-[13px] font-mono text-xs text-[hsl(var(--sq-mono))]">
                       {person.slug}
@@ -611,48 +537,9 @@ export function PeopleAdmin() {
                     </td>
                     <td className="whitespace-nowrap border-b border-border px-[18px] py-[13px]">
                       <div className="flex flex-wrap items-center gap-2">
-                        {isEditing ? (
-                          <>
-                            <Button
-                              type="button"
-                              size="sm"
-                              disabled={hasPendingAction}
-                              onClick={() => saveRename(person._id)}
-                            >
-                              {isRenaming ? "Saving..." : "Save"}
-                            </Button>
-                            <Button
-                              type="button"
-                              size="sm"
-                              variant="ghost"
-                              disabled={hasPendingAction}
-                              onClick={() => {
-                                setEditingPersonId(null);
-                                setEditingDisplayName("");
-                                setRowError(null);
-                              }}
-                            >
-                              Cancel
-                            </Button>
-                          </>
-                        ) : (
-                          <>
-                            <Button asChild size="sm" variant="outline">
-                              <Link href={`/admin/people/${person._id}`}>
-                                Edit
-                              </Link>
-                            </Button>
-                            <Button
-                              type="button"
-                              size="sm"
-                              variant="outline"
-                              disabled={hasPendingAction}
-                              onClick={() => startRename(person)}
-                            >
-                              Rename
-                            </Button>
-                          </>
-                        )}
+                        <Button asChild size="sm" variant="outline">
+                          <Link href={`/admin/people/${person._id}`}>Edit</Link>
+                        </Button>
 
                         {isConfirmingRemoval ? (
                           <>
@@ -687,7 +574,6 @@ export function PeopleAdmin() {
                             onClick={() => {
                               setConfirmingRemovalId(person._id);
                               setConfirmingReplacementId(null);
-                              setEditingPersonId(null);
                               setRowError(null);
                             }}
                           >
@@ -695,7 +581,7 @@ export function PeopleAdmin() {
                           </Button>
                         )}
                       </div>
-                      {rowError && (isEditing || isConfirmingRemoval) ? (
+                      {rowError && isConfirmingRemoval ? (
                         <p
                           id="person-row-error"
                           role="alert"

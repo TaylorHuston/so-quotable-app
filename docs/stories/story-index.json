@@ -149,8 +149,8 @@
       ],
       "verification_entries": [
         "admin people validation is recoverable",
+        "authenticated admin can add and remove people",
         "authenticated admin can add people",
-        "authenticated admin can add rename and remove people",
         "non-admin cannot manage people",
         "unauthenticated admin people route redirects to sign-in"
       ],
@@ -1200,7 +1200,7 @@
         "role": "planned-verification"
       }
     ],
-    "authenticated admin can add people": [
+    "authenticated admin can add and remove people": [
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
@@ -1209,7 +1209,7 @@
         "role": "verified"
       }
     ],
-    "authenticated admin can add rename and remove people": [
+    "authenticated admin can add people": [
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
