@@ -237,7 +237,7 @@
     {
       "id": "SQ-007",
       "title": "Admin Person Editor Images",
-      "status": "planned",
+      "status": "in_progress",
       "path": "docs/stories/SQ-007-admin-person-editor-images.md",
       "implemented_by": [
         "app/(signed-in)/admin/people/[personId]/PersonEditor.tsx",
@@ -407,7 +407,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "planned"
       },
@@ -430,7 +430,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "implemented"
       },
@@ -467,7 +467,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "implemented"
       }
@@ -476,7 +476,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "implemented"
       }
@@ -647,7 +647,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "planned"
       },
@@ -720,7 +720,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "planned"
       },
@@ -743,7 +743,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "implemented"
       }
@@ -789,7 +789,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "planned"
       },
@@ -833,7 +833,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "implemented"
       },
@@ -1028,14 +1028,14 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "planned"
       },
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "verified"
       },
@@ -1134,7 +1134,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "verified"
       },
@@ -1530,7 +1530,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "verified"
       }
@@ -1539,7 +1539,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "verified"
       }
@@ -1548,7 +1548,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "verified"
       }
@@ -1557,7 +1557,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "verified"
       }
@@ -1566,7 +1566,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "verified"
       }
@@ -1575,7 +1575,7 @@
       {
         "story_id": "SQ-007",
         "title": "Admin Person Editor Images",
-        "status": "planned",
+        "status": "in_progress",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
         "role": "verified"
       }

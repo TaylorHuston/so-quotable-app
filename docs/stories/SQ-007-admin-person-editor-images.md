@@ -1,6 +1,6 @@
 ---
 id: SQ-007
-status: planned
+status: in_progress
 created: 2026-06-11
 modified: 2026-06-12
 last_verified:
@@ -84,6 +84,9 @@ so that I can manage the Person's source imagery without returning to the dashbo
 | Automated | `tests/e2e/admin-people.spec.ts` - `SQ-007 person editor image deletion preserves person identity` | Uploading, renaming the Person, and deleting the image preserves Person id, display name, slug, and published status. | Passed 2026-06-12 |
 | Automated | `tests/e2e/admin-people.spec.ts` - `SQ-007 non-admin cannot manage person editor images` | Authenticated non-admin users cannot see the Person images region or image upload/delete controls. | Passed 2026-06-12 |
 | Automated | `tests/e2e/admin-people.spec.ts` - `SQ-007 unauthenticated person editor image workflow redirects to sign-in` | Unauthenticated users who open a Person editor image workflow are redirected to `/signin` without seeing image controls. | Passed 2026-06-12 |
+| Automated | `npm run test:e2e -- tests/e2e/admin-people.spec.ts` | Rechecks shared SQ-004 People management, SQ-005 dashboard image upload/replace, SQ-006 editor route, and SQ-007 editor image workflows in one provider-backed run. | Passed 2026-06-12 |
+| Automated | `npm run test:e2e -- tests/e2e/admin-dashboard.spec.ts` | Rechecks SQ-003 admin dashboard access, allowlist activation, and recoverable admin listing failures. | Passed 2026-06-12 |
+| Automated | `node /Users/taylor/src/my-life/my-vault/.agents/skills/story-plan/scripts/story-index.mjs . --check` | Generated story indexes are current after SQ-007 traceability updates. | Passed 2026-06-12 |
 
 ## Verification Gaps
 
@@ -103,3 +106,4 @@ so that I can manage the Person's source imagery without returning to the dashbo
 - Planning signal: frontend_developer for editor image controls, preview/state presentation, progress, confirmation, and recoverable errors.
 - Planning signal: test_engineer for provider-backed Playwright image upload/delete fixtures and assertions.
 - Planning signal: security_expert for file validation, admin-only image access, deletion authorization, and storage URL exposure.
+- promotion_pending: implemented - code, story traceability, focused SQ-007 browser coverage, shared admin People regression, admin dashboard regression, lint, build, Convex readiness, story index check, and diff check have passed; lifecycle promotion needs explicit user confirmation.
