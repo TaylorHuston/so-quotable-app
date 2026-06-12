@@ -28,7 +28,7 @@ Admins can manage the canonical People who quotes are attributed to: create and 
 |---|---|---|
 | [[SQ-004-admin-manage-people|SQ-004 Admin Manage People]] | verified | Initial admin People list with add, remove, validation, editor navigation, and admin-only protections. |
 | [[SQ-005-admin-person-images|SQ-005 Admin Person Images]] | verified | Storage-backed image upload and replacement from the current admin People surface. |
-| [[SQ-006-admin-open-person-editor|SQ-006 Admin Open Person Editor]] | in_progress | Dedicated Person editor route and dashboard-to-editor navigation implemented, with lifecycle promotion pending explicit confirmation. |
+| [[SQ-006-admin-open-person-editor|SQ-006 Admin Open Person Editor]] | verified | Dedicated Person editor route, dashboard-to-editor navigation, and editor-based display-name changes. |
 | [[SQ-007-admin-person-editor-images|SQ-007 Admin Person Editor Images]] | planned | Upload and delete Person images from the dedicated Person editor. |
 | [[SQ-008-admin-person-editor-quotes|SQ-008 Admin Person Editor Quotes]] | planned | Add sourced quotes attributed to the selected Person from the editor. |
 
@@ -48,7 +48,7 @@ Use this section for candidate stories that may be needed but do not yet have ca
 - Admin-only Person add and remove from the admin portal, with display-name edits routed through the dedicated Person editor.
 - Stable Person identity across display-name changes and image relationships.
 - Image upload and replacement for People from the current admin People surface.
-- Dedicated Person editor route from the admin dashboard implemented, with lifecycle promotion pending explicit confirmation.
+- Dedicated Person editor route from the admin dashboard with editor-based display-name changes.
 - Planned editor-based image upload/delete.
 - Planned editor-based sourced quote creation for the selected Person.
 
@@ -78,7 +78,8 @@ Use this section for candidate stories that may be needed but do not yet have ca
 
 ## Notes
 
-- `SQ-004` remains the authoritative story for current implemented Person creation, renaming, and removal behavior.
+- `SQ-004` remains the authoritative story for current implemented Person creation, dashboard editor navigation, and removal behavior.
+- Naming convention: app-facing product/package references use So Quotable and `so-quotable`; the current repository path remains `spaces/so-quoteable` as historical filesystem identity.
 - `SQ-005` remains the authoritative story for the current image upload/replace policy and storage-backed validation.
 - This Epic groups the admin Person-management outcome; it does not replace story-level implementation paths, verification evidence, or lifecycle state.
 - Proposed stories should be formalized with `/story-create --with-plan` before implementation starts.

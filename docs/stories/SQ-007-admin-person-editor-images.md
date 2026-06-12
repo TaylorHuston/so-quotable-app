@@ -2,7 +2,7 @@
 id: SQ-007
 status: planned
 created: 2026-06-11
-modified: 2026-06-11
+modified: 2026-06-12
 last_verified:
 ---
 
@@ -75,7 +75,7 @@ so that I can manage the Person's source imagery without returning to the dashbo
 
 ## Verification Gaps
 
-- The dedicated Person editor page is planned in SQ-006 and is not implemented yet.
+- The dedicated Person editor page exists through verified SQ-006 behavior.
 - Person image upload currently exists only in the inline `/admin` People list flow from SQ-005, not in the Person editor page.
 - Person image deletion is not implemented or verified.
 - Editor image listing, upload, delete, confirmation, validation, non-admin, and unauthenticated states are not implemented or verified.
@@ -83,7 +83,7 @@ so that I can manage the Person's source imagery without returning to the dashbo
 ## Notes
 
 - SQ-007 should reuse SQ-005's upload policy unless the user explicitly asks to change image validation or normalization rules.
-- SQ-007 depends on the SQ-006 Person editor route. If SQ-006 is not implemented first, implementation should include or coordinate with the editor route baseline.
+- SQ-007 depends on the verified SQ-006 Person editor route.
 - Deletion should remove the image from the admin-visible Person image set. Whether storage bytes are deleted immediately or image metadata is soft-deleted should be decided during implementation and captured in this story if it affects user-visible behavior or audit history.
 - If the app keeps historical non-primary image records, the editor should make the admin-visible deletion result clear without corrupting audit metadata.
 - Planning signal: Convex for image listing, delete mutation, storage cleanup, primary image state, validators, and server-trusted admin authorization.

@@ -1,9 +1,9 @@
 ---
 id: SQ-006
-status: in_progress
+status: verified
 created: 2026-06-11
 modified: 2026-06-12
-last_verified:
+last_verified: 2026-06-12
 ---
 
 # Admin Open Person Editor
@@ -77,7 +77,7 @@ so that I can open a dedicated Person editor page for that Person.
 
 - This story introduces a dedicated editor page as the durable place for future Person-focused admin work.
 - Dashboard display-name changes now route through this editor; the main admin People list no longer exposes a separate inline Rename action.
-- promotion_pending: verified after explicit user confirmation; required editor verification has passed and no required verification gaps remain.
+- Closed as verified on 2026-06-12 after explicit user confirmation; required editor verification has passed and no required verification gaps remain.
 - The initial editor reuses the existing Person identity and `renameForAdmin` behavior rather than changing the data model.
 - The editor route uses the Convex `people` document id as the stable route identifier.
 - If the editor URL later needs a slug for readability, the id should remain the stable lookup key or the plan should add redirect handling for renamed People.

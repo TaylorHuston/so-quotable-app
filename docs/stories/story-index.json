@@ -201,7 +201,7 @@
     {
       "id": "SQ-006",
       "title": "Admin Open Person Editor",
-      "status": "in_progress",
+      "status": "verified",
       "path": "docs/stories/SQ-006-admin-open-person-editor.md",
       "implemented_by": [
         "app/(signed-in)/admin/people/[personId]/error.tsx",
@@ -389,7 +389,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "implemented"
       }
@@ -398,7 +398,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "implemented"
       },
@@ -421,7 +421,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "implemented"
       },
@@ -458,7 +458,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "implemented"
       },
@@ -702,7 +702,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "implemented"
       },
@@ -815,7 +815,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "implemented"
       },
@@ -1003,14 +1003,14 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "verified"
       },
@@ -1063,7 +1063,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "verified"
       },
@@ -1116,7 +1116,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "verified"
       },
@@ -1231,7 +1231,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "verified"
       }
@@ -1240,7 +1240,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "verified"
       }
@@ -1312,7 +1312,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "verified"
       }
@@ -1375,7 +1375,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "verified"
       }
@@ -1420,7 +1420,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "verified"
       }
@@ -1492,7 +1492,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "verified"
       }
@@ -1501,7 +1501,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "verified"
       }
@@ -1609,7 +1609,7 @@
       {
         "story_id": "SQ-006",
         "title": "Admin Open Person Editor",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "verified"
       }

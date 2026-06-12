@@ -2,7 +2,7 @@
 id: SQ-008
 status: planned
 created: 2026-06-11
-modified: 2026-06-11
+modified: 2026-06-12
 last_verified:
 ---
 
@@ -73,14 +73,14 @@ so that each Person can have sourced quotes ready for later quote image generati
 
 ## Verification Gaps
 
-- The dedicated Person editor page is planned in SQ-006 and is not implemented yet.
+- The dedicated Person editor page exists through verified SQ-006 behavior.
 - Quote/source schema tables exist, but no admin quote creation, source linking, or quote listing functions are implemented yet.
 - Person editor quote creation UI is not implemented or verified.
 - Source URL validation, quote-source relationship creation, non-admin protection, unauthenticated redirect, and direct editor access are not implemented or verified for this path.
 
 ## Notes
 
-- SQ-008 depends on the SQ-006 Person editor route. If SQ-006 is not implemented first, implementation should coordinate with that editor baseline and reconcile both stories.
+- SQ-008 depends on the verified SQ-006 Person editor route.
 - The initial source requirement is intentionally narrow: one source URL is required for every new quote.
 - The initial quote should be stored with `status: "unverified"` unless implementation discovers a stronger existing convention.
 - The initial quote-source relationship should use a conservative verification status such as `inconclusive` unless implementation discovers a stronger existing convention.
