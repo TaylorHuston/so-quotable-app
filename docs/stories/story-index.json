@@ -151,7 +151,7 @@
     {
       "id": "SQ-004",
       "title": "Admin Manage People",
-      "status": "in_progress",
+      "status": "verified",
       "path": "docs/stories/SQ-004-admin-manage-people.md",
       "implemented_by": [
         "app/(signed-in)/_components/SignedInShell.tsx",
@@ -347,7 +347,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       }
@@ -363,7 +363,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
@@ -386,7 +386,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       }
@@ -402,7 +402,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       }
@@ -457,7 +457,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
@@ -624,7 +624,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       }
@@ -640,7 +640,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       }
@@ -679,7 +679,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
@@ -773,7 +773,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
@@ -856,7 +856,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
@@ -893,7 +893,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
@@ -969,7 +969,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
@@ -1117,14 +1117,14 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       },
@@ -1207,7 +1207,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       },
@@ -1283,7 +1283,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       },
@@ -1331,7 +1331,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       }
@@ -1385,7 +1385,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       }
@@ -1394,7 +1394,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       }
@@ -1574,7 +1574,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       }
@@ -1736,7 +1736,7 @@
       {
         "story_id": "SQ-004",
         "title": "Admin Manage People",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
         "role": "verified"
       }
