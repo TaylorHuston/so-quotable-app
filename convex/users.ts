@@ -1,11 +1,29 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { v } from "convex/values";
-import { query, type MutationCtx, type QueryCtx } from "./_generated/server";
+import { mutation, query, type MutationCtx, type QueryCtx } from "./_generated/server";
 
 const defaultAdminUserLimit = 50;
 const maxAdminUserLimit = 100;
 
 type AuthCtx = QueryCtx | MutationCtx;
+
+function getConfiguredAdminEmails() {
+  return new Set(
+    (process.env.ADMIN_EMAIL_ALLOWLIST ?? "")
+      .split(",")
+      .map((email) => email.trim().toLowerCase())
+      .filter((email) => email.length > 0),
+  );
+}
+
+function canClaimConfiguredAdmin(user: Awaited<ReturnType<typeof getCurrentUser>>) {
+  const email = user.email?.trim().toLowerCase();
+  if (email === undefined || email.length === 0) {
+    return false;
+  }
+
+  return getConfiguredAdminEmails().has(email);
+}
 
 async function getCurrentUser(ctx: AuthCtx) {
   const userId = await getAuthUserId(ctx);
@@ -37,6 +55,7 @@ function toPublicUser(user: Awaited<ReturnType<typeof getCurrentUser>>) {
     email: user.email ?? null,
     name: user.name ?? null,
     isAdmin: user.isAdmin === true,
+    canClaimAdmin: user.isAdmin !== true && canClaimConfiguredAdmin(user),
   };
 }
 
@@ -59,9 +78,17 @@ export const viewerAdminStatus = query({
 export const listForAdmin = query({
   args: {
     limit: v.optional(v.number()),
+    forceFailureForTest: v.optional(v.boolean()),
   },
   handler: async (ctx, args) => {
     const currentAdmin = await requireAdmin(ctx);
+
+    if (
+      args.forceFailureForTest === true &&
+      process.env.TEST_ADMIN_HELPERS_ENABLED === "true"
+    ) {
+      throw new Error("Forced SQ-003 admin list failure.");
+    }
 
     const limit = Math.max(
       1,
@@ -82,5 +109,29 @@ export const listForAdmin = query({
         : [...users.slice(0, Math.max(0, limit - 1)), currentAdmin];
 
     return usersWithCurrentAdmin.map(toPublicUser);
+  },
+});
+
+export const claimConfiguredAdmin = mutation({
+  args: {},
+  handler: async (ctx) => {
+    const user = await getCurrentUser(ctx);
+
+    if (user.isAdmin === true) {
+      return toPublicUser(user);
+    }
+
+    if (!canClaimConfiguredAdmin(user)) {
+      throw new Error("This account is not configured for admin access.");
+    }
+
+    await ctx.db.patch(user._id, { isAdmin: true });
+
+    const updatedUser = await ctx.db.get(user._id);
+    if (updatedUser === null) {
+      throw new Error("User was deleted");
+    }
+
+    return toPublicUser(updatedUser);
   },
 });

@@ -109,7 +109,7 @@
     {
       "id": "SQ-003",
       "title": "Admin Dashboard User List",
-      "status": "in_progress",
+      "status": "verified",
       "path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
       "implemented_by": [
         "app/(signed-in)/_components/SignedInShell.tsx",
@@ -123,6 +123,7 @@
         "convex/schema.ts",
         "convex/testAdmin.ts",
         "convex/users.ts",
+        "docs/admin-operations.md",
         "proxy.ts",
         "tests/e2e/admin-dashboard.spec.ts"
       ],
@@ -135,6 +136,9 @@
         "/signin"
       ],
       "verification_entries": [
+        "admin user-listing failure shows recoverable error state",
+        "ADMIN_EMAIL_ALLOWLIST",
+        "allowlisted user can activate configured admin access",
         "authenticated admin sees the admin dashboard and user list",
         "authenticated non-admin cannot see the admin dashboard",
         "current admin appears when the bounded user list is already full",
@@ -336,7 +340,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
@@ -352,7 +356,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
@@ -375,7 +379,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
@@ -391,7 +395,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
@@ -499,7 +503,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       }
@@ -597,7 +601,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       }
@@ -613,7 +617,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
@@ -668,7 +672,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
@@ -845,7 +849,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
@@ -882,7 +886,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
@@ -958,7 +962,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
@@ -974,6 +978,15 @@
         "title": "Admin Person Images",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "implemented"
+      }
+    ],
+    "docs/admin-operations.md": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       }
     ],
@@ -1054,7 +1067,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       }
@@ -1088,14 +1101,14 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "implemented"
       },
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
       }
@@ -1187,7 +1200,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
       },
@@ -1263,7 +1276,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
       },
@@ -1329,6 +1342,33 @@
         "title": "Admin Person Images",
         "status": "in_progress",
         "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "verified"
+      }
+    ],
+    "admin user-listing failure shows recoverable error state": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "verified"
+      }
+    ],
+    "ADMIN_EMAIL_ALLOWLIST": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "verified"
+      }
+    ],
+    "allowlisted user can activate configured admin access": [
+      {
+        "story_id": "SQ-003",
+        "title": "Admin Dashboard User List",
+        "status": "verified",
+        "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
       }
     ],
@@ -1408,7 +1448,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
       }
@@ -1417,7 +1457,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
       }
@@ -1435,7 +1475,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
       }
@@ -1705,7 +1745,7 @@
       {
         "story_id": "SQ-003",
         "title": "Admin Dashboard User List",
-        "status": "in_progress",
+        "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
         "role": "verified"
       }

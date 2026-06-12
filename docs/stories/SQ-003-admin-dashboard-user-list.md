@@ -1,9 +1,9 @@
 ---
 id: SQ-003
-status: in_progress
+status: verified
 created: 2026-06-10
 modified: 2026-06-11
-last_verified:
+last_verified: 2026-06-11
 ---
 
 # Admin Dashboard User List
@@ -39,6 +39,7 @@ Primary:
 - `convex/schema.ts`
 - `convex/users.ts`
 - `proxy.ts`
+- `docs/admin-operations.md`
 
 Supporting:
 
@@ -54,26 +55,27 @@ Supporting:
 
 | Type | Test / Scenario | Proves | Status |
 |---|---|---|---|
-| Automated | `tests/e2e/admin-dashboard.spec.ts` / `unauthenticated admin route redirects to sign-in` | Unauthenticated users who open `/admin` are redirected to `/signin`. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/admin-dashboard.spec.ts` / `unauthenticated admin route redirects to sign-in` | Unauthenticated users who open `/admin` are redirected to `/signin`. | Passing locally on 2026-06-11 |
 | Automated | `tests/e2e/admin-dashboard.spec.ts` / `authenticated non-admin cannot see the admin dashboard` | Authenticated non-admin users resolve to an access-denied state and cannot see the admin dashboard, user list, or their email in the list. | Passing locally on 2026-06-11 |
-| Automated | `tests/e2e/admin-dashboard.spec.ts` / `authenticated admin sees the admin dashboard and user list` | A flagged admin can open `/admin`, see the admin dashboard, and see their account email in the first bounded user-list result. | Passing locally on 2026-06-10 |
+| Automated | `tests/e2e/admin-dashboard.spec.ts` / `authenticated admin sees the admin dashboard and user list` | A flagged admin can open `/admin`, see the admin dashboard, and see their account email in the first bounded user-list result. | Passing locally on 2026-06-11 |
+| Automated | `tests/e2e/admin-dashboard.spec.ts` / `allowlisted user can activate configured admin access` | A signed-in user whose email appears in `ADMIN_EMAIL_ALLOWLIST` can activate admin access for their own account without a client-supplied user id or admin flag. | Passing locally on 2026-06-11 |
 | Automated | `tests/e2e/admin-dashboard.spec.ts` / `current admin appears when the bounded user list is already full` | A flagged admin remains visible in the bounded user list even when older SQ-003 test users fill the normal list window. | Passing locally on 2026-06-11 |
-| Manual | Local app with Convex and Next.js running; sign in as a seeded or flagged admin and open `/admin`. | Dashboard renders against live local services and includes user accounts from the user table. | Recommended smoke check |
-| Manual | Local app with Convex and Next.js running; sign in as a non-admin and open `/admin`. | The dashboard and user list remain hidden from non-admin users in a live browser session. | Recommended smoke check |
-| Manual | Force or observe a user-listing failure on `/admin`. | The recoverable dashboard error state appears without exposing partial sensitive details to unauthorized users. | Gap: no clean fault-injection path yet |
+| Automated | `tests/e2e/admin-dashboard.spec.ts` / `admin user-listing failure shows recoverable error state` | A forced test-only list failure renders the recoverable admin error state and does not expose user-list details. | Passing locally on 2026-06-11 |
 
 ## Verification Gaps
 
-- Production admin seeding or flagging workflow is TBD. Local/dev e2e setup uses a guarded SQ-003-only test helper in `convex/testAdmin.ts`.
-- Listing failure state is implemented with `app/(signed-in)/admin/error.tsx`, but a forced listing-failure browser check remains manual until there is a clean fault-injection path.
+- None remaining.
 
 ## Notes
 
 - Admin authorization uses an optional `isAdmin` boolean on the Convex Auth `users` document for the initial admin-only surface.
+- Production and long-lived environment admin bootstrap uses `ADMIN_EMAIL_ALLOWLIST`: an allowlisted signed-in user can activate admin access for their own account from `/admin`; the mutation derives the current user server-side and does not accept user ids, emails, or admin flags from the client.
 - The initial dashboard lists user id, creation time, email, name, and admin marker only.
 - `convex/users.ts` keeps the admin user list bounded and explicitly includes the current admin; if the initial bounded result is full and omits the current admin, the last row is replaced by the current admin.
 - The `/admin` loading state uses neutral access-checking copy until `viewerAdminStatus` resolves; the `Admin dashboard` heading only appears for confirmed admins.
 - Local/dev SQ-003 browser verification passed on 2026-06-10 with `npm run test:e2e -- tests/e2e/admin-dashboard.spec.ts` and full `npm run test:e2e`.
+- Strict closeout verification passed on 2026-06-11 with `npx convex env set ADMIN_EMAIL_ALLOWLIST "sq003-e2e+claim-admin@example.test"`, `npx convex dev --once`, `npm run lint`, `npm run build`, and `PLAYWRIGHT_BASE_URL=http://localhost:3000 PLAYWRIGHT_WEB_SERVER_COMMAND='npm run dev:frontend' npx playwright test tests/e2e/admin-dashboard.spec.ts --project=chromium`.
+- Shared auth/admin regression verification passed on 2026-06-11 with `PLAYWRIGHT_BASE_URL=http://localhost:3000 PLAYWRIGHT_WEB_SERVER_COMMAND='npm run dev:frontend' npx playwright test tests/e2e/account-flow.spec.ts tests/e2e/admin-people.spec.ts --project=chromium`.
 - Follow-up remediation was completed through `.agents/plans/so-quotable/SQ-003-admin-dashboard-user-list-remediation-plan.md`.
 - If later stories add multiple admin capabilities, support roles, moderation, billing, or team administration, replace the boolean with a role or permission model rather than expanding ad hoc flags.
 - The admin dashboard should be a protected operational surface, not merely a hidden navigation link.

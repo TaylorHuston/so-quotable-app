@@ -1,15 +1,48 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
-import { useQuery } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 import { PeopleAdmin } from "./PeopleAdmin";
 
 export function AdminDashboard() {
+  const searchParams = useSearchParams();
   const viewer = useQuery(api.users.viewerAdminStatus);
+  const claimConfiguredAdmin = useMutation(api.users.claimConfiguredAdmin);
+  const [claimError, setClaimError] = useState<string | null>(null);
+  const [isClaimingAdmin, setIsClaimingAdmin] = useState(false);
+  const forceFailureForTest =
+    searchParams.get("sq003ListFailure") === "1" ? true : undefined;
   const users = useQuery(
     api.users.listForAdmin,
-    viewer?.isAdmin ? { limit: 50 } : "skip",
+    viewer?.isAdmin
+      ? forceFailureForTest === true
+        ? { limit: 50, forceFailureForTest }
+        : { limit: 50 }
+      : "skip",
   );
+
+  function claimAdminAccess() {
+    if (isClaimingAdmin) {
+      return;
+    }
+
+    setIsClaimingAdmin(true);
+    setClaimError(null);
+    claimConfiguredAdmin({})
+      .catch((error) => {
+        setClaimError(
+          error instanceof Error
+            ? error.message
+            : "Admin access could not be activated.",
+        );
+      })
+      .finally(() => {
+        setIsClaimingAdmin(false);
+      });
+  }
 
   if (viewer === undefined) {
     return (
@@ -33,6 +66,24 @@ export function AdminDashboard() {
         <p className="max-w-prose text-sm leading-6 text-muted-foreground">
           Your account is not authorized to view the admin dashboard.
         </p>
+        {viewer.canClaimAdmin ? (
+          <div className="grid gap-2">
+            <div>
+              <Button
+                type="button"
+                disabled={isClaimingAdmin}
+                onClick={claimAdminAccess}
+              >
+                {isClaimingAdmin ? "Activating..." : "Activate admin access"}
+              </Button>
+            </div>
+            {claimError ? (
+              <p role="alert" className="text-sm text-destructive">
+                {claimError}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
       </section>
     );
   }
