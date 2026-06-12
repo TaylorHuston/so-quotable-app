@@ -598,6 +598,32 @@ export const cleanupSq006TestPeople = mutation({
   },
 });
 
+export const deleteSq006TestPeople = mutation({
+  args: {
+    slugs: v.array(v.string()),
+  },
+  handler: async (ctx, args) => {
+    assertTestAdminHelpersEnabled();
+    let deletedPeople = 0;
+
+    for (const slug of args.slugs) {
+      assertSq006PersonSlug(slug);
+
+      const people = await ctx.db
+        .query("people")
+        .withIndex("by_slug", (q) => q.eq("slug", slug))
+        .collect();
+
+      for (const person of people) {
+        await ctx.db.delete(person._id);
+        deletedPeople += 1;
+      }
+    }
+
+    return { deletedPeople };
+  },
+});
+
 export const getSq006PersonSummary = query({
   args: {
     slug: v.string(),

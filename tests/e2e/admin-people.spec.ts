@@ -71,6 +71,12 @@ async function cleanupSq006People(slugs: string[]) {
   });
 }
 
+async function deleteSq006People(slugs: string[]) {
+  await createConvexClient().mutation(api.testAdmin.deleteSq006TestPeople, {
+    slugs,
+  });
+}
+
 async function getSq005PersonImageSummary(slug: string) {
   return await createConvexClient().query(
     api.testAdmin.getSq005PersonImageSummary,
@@ -700,6 +706,63 @@ test.describe("SQ-006 admin person editor", () => {
       await expect(page.getByLabel(/display name/i)).toHaveValue(personName);
     } finally {
       await cleanupSq006People([personSlug]);
+      await cleanupSq006Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("person editor unavailable states do not expose person details", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed person editor tests",
+    );
+
+    const nonce = `${Date.now()}-${test.info().workerIndex}`;
+    const email = `sq006-e2e+unavailable-${nonce}@example.test`;
+    const archivedName = `SQ006 E2E Archived ${nonce}`;
+    const archivedSlug = `sq006-e2e-archived-${nonce}`;
+    const deletedName = `SQ006 E2E Deleted ${nonce}`;
+    const deletedSlug = `sq006-e2e-deleted-${nonce}`;
+
+    await cleanupSq006Account(email);
+    await cleanupSq006People([archivedSlug, deletedSlug]);
+
+    try {
+      const archivedPerson = await createSq006AdminPerson({
+        email,
+        page,
+        personName: archivedName,
+      });
+      await page.goto("/admin");
+      await page.getByLabel(/person name/i).fill(deletedName);
+      await page.getByRole("button", { name: /^add person$/i }).click();
+      const deletedRow = page.getByRole("row").filter({ hasText: deletedName });
+      await expect(deletedRow).toBeVisible();
+      const deletedPersonId = (await deletedRow.locator("td").nth(2).textContent())
+        ?.trim();
+      expect(deletedPersonId).toBeTruthy();
+
+      await cleanupSq006People([archivedSlug]);
+      await deleteSq006People([deletedSlug]);
+
+      await page.goto(`/admin/people/${archivedPerson.personId}`);
+      await expect(
+        page.getByRole("heading", { name: /person unavailable/i }),
+      ).toBeVisible();
+      await expect(page.getByText(archivedName)).not.toBeVisible();
+      await expect(page.getByText(archivedSlug)).not.toBeVisible();
+
+      await page.goto(`/admin/people/${deletedPersonId}`);
+      await expect(
+        page.getByRole("heading", { name: /person unavailable/i }),
+      ).toBeVisible();
+      await expect(page.getByText(deletedName)).not.toBeVisible();
+      await expect(page.getByText(deletedSlug)).not.toBeVisible();
+    } finally {
+      await cleanupSq006People([archivedSlug, deletedSlug]);
       await cleanupSq006Account(email);
       await clearBrowserAuth({ context, page });
     }
