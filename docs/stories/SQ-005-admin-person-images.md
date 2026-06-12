@@ -43,6 +43,7 @@ so that each Person has source imagery suitable for future quote text overlays.
 | `app/(signed-in)/admin/PeopleAdmin.tsx` | Primary | Recheck when admin People rows, Person detail controls, image status indicators, or image upload entry points change. |
 | `app/(signed-in)/admin/AdminDashboard.tsx` | Supporting | Recheck when admin portal navigation or the People management surface changes. |
 | `convex/people.ts` | Primary | Recheck when Person queries, admin Person mutations, or Person image relationship reads change. |
+| `convex/imageDimensions.ts` | Primary | Recheck when server-side JPEG, PNG, or WebP dimension parsing changes. |
 | `convex/personImages.ts` | Primary | Recheck when upload URL generation, Person image metadata linking, replacement, or primary image reads change. |
 | `convex/schema.ts` | Primary | Recheck when Person image metadata, Convex storage references, or Person indexes change. |
 | `convex/users.ts` | Supporting | Recheck when server-trusted admin authorization checks change. |
@@ -55,6 +56,8 @@ so that each Person has source imagery suitable for future quote text overlays.
 | Type | Test / Scenario | Proves | Status |
 |---|---|---|---|
 | Automated | `tests/e2e/admin-people.spec.ts` / `authenticated admin can upload a valid person image` | A flagged admin can upload a supported, sufficiently large image for an existing Person and see that the Person now has image metadata. | Passing |
+| Automated | `tests/e2e/admin-people.spec.ts` / `server image parser decodes lossless WebP dimensions` | The server-side parser decodes lossless WebP dimensions using the correct `VP8L` bit layout before metadata linking relies on decoded dimensions. | Passing |
+| Automated | `tests/e2e/admin-people.spec.ts` / `authenticated admin can upload a valid WebP person image` | A flagged admin can upload a supported WebP source image and see storage-backed metadata linked to the selected Person. | Passing |
 | Automated | `tests/e2e/admin-people.spec.ts` / `admin person image validation is recoverable` | Unsupported file types, oversize uploads, and undersized images show recoverable validation feedback without navigating away from the admin People context. | Passing |
 | Automated | `tests/e2e/admin-people.spec.ts` / `admin can replace a person image explicitly` | Replacing a Person image requires a deliberate action, preserves the Person identity, and updates the visible image state. | Passing |
 | Automated | `tests/e2e/admin-people.spec.ts` / `non-admin cannot manage person images` | Authenticated non-admin users cannot see or use Person image management controls. | Passing |

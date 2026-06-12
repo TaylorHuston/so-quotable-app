@@ -196,6 +196,7 @@
         "app/(signed-in)/admin/AdminDashboard.tsx",
         "app/(signed-in)/admin/PeopleAdmin.tsx",
         "convex/_generated/api.d.ts",
+        "convex/imageDimensions.ts",
         "convex/people.ts",
         "convex/personImages.ts",
         "convex/schema.ts",
@@ -216,8 +217,11 @@
         "admin can replace a person image explicitly",
         "admin person image validation is recoverable",
         "authenticated admin can upload a valid person image",
+        "authenticated admin can upload a valid WebP person image",
         "non-admin cannot manage person images",
-        "unauthenticated person image route redirects to sign-in"
+        "server image parser decodes lossless WebP dimensions",
+        "unauthenticated person image route redirects to sign-in",
+        "VP8L"
       ],
       "planned_verification_paths": [],
       "planned_verification_routes": [],
@@ -758,6 +762,15 @@
         "title": "Create Account From Homepage",
         "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "implemented"
+      }
+    ],
+    "convex/imageDimensions.ts": [
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "implemented"
       }
     ],
@@ -1452,6 +1465,15 @@
         "role": "verified"
       }
     ],
+    "authenticated admin can upload a valid WebP person image": [
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "verified"
+      }
+    ],
     "authenticated admin sees the admin dashboard and user list": [
       {
         "story_id": "SQ-003",
@@ -1704,6 +1726,15 @@
         "role": "verified"
       }
     ],
+    "server image parser decodes lossless WebP dimensions": [
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "verified"
+      }
+    ],
     "sign-in page exposes email/password signup only": [
       {
         "story_id": "SQ-002",
@@ -1795,6 +1826,15 @@
       }
     ],
     "unauthenticated person image route redirects to sign-in": [
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "verified"
+      }
+    ],
+    "VP8L": [
       {
         "story_id": "SQ-005",
         "title": "Admin Person Images",

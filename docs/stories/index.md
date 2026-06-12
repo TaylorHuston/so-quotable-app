@@ -10,7 +10,7 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | [`SQ-002`](SQ-002-create-account-from-homepage.md) Create Account From Homepage | `verified` | `docs/stories/SQ-002-create-account-from-homepage.md` | 24 | 0 | 1 | 0 |
 | [`SQ-003`](SQ-003-admin-dashboard-user-list.md) Admin Dashboard User List | `verified` | `docs/stories/SQ-003-admin-dashboard-user-list.md` | 14 | 0 | 1 | 0 |
 | [`SQ-004`](SQ-004-admin-manage-people.md) Admin Manage People | `verified` | `docs/stories/SQ-004-admin-manage-people.md` | 13 | 0 | 1 | 0 |
-| [`SQ-005`](SQ-005-admin-person-images.md) Admin Person Images | `in_progress` | `docs/stories/SQ-005-admin-person-images.md` | 9 | 0 | 3 | 0 |
+| [`SQ-005`](SQ-005-admin-person-images.md) Admin Person Images | `in_progress` | `docs/stories/SQ-005-admin-person-images.md` | 10 | 0 | 3 | 0 |
 | [`SQ-006`](SQ-006-admin-open-person-editor.md) Admin Open Person Editor | `planned` | `docs/stories/SQ-006-admin-open-person-editor.md` | 0 | 7 | 0 | 1 |
 | [`SQ-007`](SQ-007-admin-person-editor-images.md) Admin Person Editor Images | `planned` | `docs/stories/SQ-007-admin-person-editor-images.md` | 0 | 9 | 0 | 1 |
 | [`SQ-008`](SQ-008-admin-person-editor-quotes.md) Admin Person Editor Quotes | `planned` | `docs/stories/SQ-008-admin-person-editor-quotes.md` | 0 | 8 | 0 | 1 |
@@ -42,6 +42,7 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | `convex/auth.config.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified |
 | `convex/auth.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified |
 | `convex/http.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified |
+| `convex/imageDimensions.ts` | `SQ-005` role: implemented; status: in_progress |
 | `convex/messages.ts` | `SQ-001` role: implemented; status: verified |
 | `convex/people.ts` | `SQ-004` role: implemented; status: verified<br>`SQ-005` role: implemented; status: in_progress<br>`SQ-006` role: planned; status: planned<br>`SQ-007` role: planned; status: planned<br>`SQ-008` role: planned; status: planned |
 | `convex/personImages.ts` | `SQ-005` role: implemented; status: in_progress<br>`SQ-007` role: planned; status: planned |
@@ -91,6 +92,7 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | `authenticated admin can open a person editor from the admin dashboard` | `SQ-006` role: planned-verification; status: planned |
 | `authenticated admin can upload a person image from the editor page` | `SQ-007` role: planned-verification; status: planned |
 | `authenticated admin can upload a valid person image` | `SQ-005` role: verified; status: in_progress |
+| `authenticated admin can upload a valid WebP person image` | `SQ-005` role: verified; status: in_progress |
 | `authenticated admin sees the admin dashboard and user list` | `SQ-003` role: verified; status: verified |
 | `authenticated non-admin cannot see the admin dashboard` | `SQ-003` role: verified; status: verified |
 | `Convex dev/codegen startup check` | `SQ-001` role: verified; status: verified |
@@ -119,6 +121,7 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | `person editor quote validates source URL` | `SQ-008` role: planned-verification; status: planned |
 | `person editor validation is recoverable` | `SQ-006` role: planned-verification; status: planned |
 | `returning email/password login is available` | `SQ-002` role: verified; status: verified |
+| `server image parser decodes lossless WebP dimensions` | `SQ-005` role: verified; status: in_progress |
 | `sign-in page exposes email/password signup only` | `SQ-002` role: verified; status: verified |
 | `sign-in page shows configured account methods` | `SQ-002` role: verified; status: verified |
 | `signed-in user can sign out completely` | `SQ-002` role: verified; status: verified |
@@ -130,4 +133,5 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | `unauthenticated person editor quote workflow redirects to sign-in` | `SQ-008` role: planned-verification; status: planned |
 | `unauthenticated person editor route redirects to sign-in` | `SQ-006` role: planned-verification; status: planned |
 | `unauthenticated person image route redirects to sign-in` | `SQ-005` role: verified; status: in_progress |
+| `VP8L` | `SQ-005` role: verified; status: in_progress |
 | `weak non-empty password validation is recoverable` | `SQ-002` role: verified; status: verified |
