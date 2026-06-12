@@ -129,6 +129,35 @@ export const listActiveForAdmin = query({
   },
 });
 
+export const getForAdmin = query({
+  args: {
+    personId: v.id("people"),
+  },
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx);
+
+    const person = await ctx.db.get(args.personId);
+    if (person === null) {
+      return {
+        state: "notFound" as const,
+        person: null,
+      };
+    }
+
+    if (person.status === "archived") {
+      return {
+        state: "archived" as const,
+        person: null,
+      };
+    }
+
+    return {
+      state: "editable" as const,
+      person: await toPublicPerson(ctx, person),
+    };
+  },
+});
+
 export const createForAdmin = mutation({
   args: {
     displayName: v.string(),
