@@ -1,9 +1,9 @@
 ---
 id: SQ-005
-status: in_progress
+status: verified
 created: 2026-06-11
 modified: 2026-06-11
-last_verified:
+last_verified: 2026-06-11
 ---
 
 # Admin Person Images

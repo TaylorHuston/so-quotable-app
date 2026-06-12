@@ -41,8 +41,20 @@ async function cleanupSq005Account(email: string) {
   });
 }
 
+async function cleanupSq006Account(email: string) {
+  await createConvexClient().mutation(api.testAdmin.cleanupSq006TestAccount, {
+    email,
+  });
+}
+
 async function markSq005Admin(email: string) {
   await createConvexClient().mutation(api.testAdmin.markSq005TestAdmin, {
+    email,
+  });
+}
+
+async function markSq006Admin(email: string) {
+  await createConvexClient().mutation(api.testAdmin.markSq006TestAdmin, {
     email,
   });
 }
@@ -53,11 +65,29 @@ async function cleanupSq005People(slugs: string[]) {
   });
 }
 
+async function cleanupSq006People(slugs: string[]) {
+  await createConvexClient().mutation(api.testAdmin.cleanupSq006TestPeople, {
+    slugs,
+  });
+}
+
+async function deleteSq006People(slugs: string[]) {
+  await createConvexClient().mutation(api.testAdmin.deleteSq006TestPeople, {
+    slugs,
+  });
+}
+
 async function getSq005PersonImageSummary(slug: string) {
   return await createConvexClient().query(
     api.testAdmin.getSq005PersonImageSummary,
     { slug },
   );
+}
+
+async function getSq006PersonSummary(slug: string) {
+  return await createConvexClient().query(api.testAdmin.getSq006PersonSummary, {
+    slug,
+  });
 }
 
 async function clearBrowserAuth({
@@ -229,6 +259,31 @@ async function createSq005AdminPerson({
   await expect(row).toBeVisible();
 
   return row;
+}
+
+async function createSq006AdminPerson({
+  email,
+  page,
+  personName,
+}: {
+  email: string;
+  page: Page;
+  personName: string;
+}) {
+  await createPasswordAccount(page, email);
+  await markSq006Admin(email);
+
+  await page.goto("/admin");
+  await page.getByLabel(/person name/i).fill(personName);
+  await page.getByRole("button", { name: /^add person$/i }).click();
+
+  const row = page.getByRole("row").filter({ hasText: personName });
+  await expect(row).toBeVisible();
+
+  const personId = (await row.locator("td").nth(2).textContent())?.trim();
+  expect(personId).toBeTruthy();
+
+  return { personId: personId ?? "", row };
 }
 
 test.describe("SQ-004 admin people management", () => {
@@ -447,6 +502,350 @@ test.describe("SQ-004 admin people management", () => {
     page,
   }) => {
     await page.goto("/admin");
+
+    await expect(page).toHaveURL(/\/signin$/);
+    await expect(
+      page.getByRole("heading", { name: /sign in or create an account/i }),
+    ).toBeVisible();
+  });
+});
+
+test.describe("SQ-006 admin person editor", () => {
+  test.afterEach(async ({ context, page }) => {
+    await clearBrowserAuth({ context, page });
+  });
+
+  test("authenticated admin can open a person editor from the admin dashboard", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed person editor tests",
+    );
+
+    const nonce = `${Date.now()}-${test.info().workerIndex}`;
+    const email = `sq006-e2e+open-${nonce}@example.test`;
+    const personName = `SQ006 E2E Open ${nonce}`;
+    const personSlug = `sq006-e2e-open-${nonce}`;
+
+    await cleanupSq006Account(email);
+    await cleanupSq006People([personSlug]);
+
+    try {
+      const { personId, row } = await createSq006AdminPerson({
+        email,
+        page,
+        personName,
+      });
+
+      await row.getByRole("link", { name: /^edit$/i }).click();
+
+      await expect(page).toHaveURL(new RegExp(`/admin/people/${personId}$`));
+      await expect(
+        page.getByRole("heading", { name: personName }),
+      ).toBeVisible();
+      await expect(page.getByText(personId)).toBeVisible();
+      await expect(page.getByText(personSlug)).toBeVisible();
+      await expect(page.getByLabel(/display name/i)).toHaveValue(personName);
+    } finally {
+      await cleanupSq006People([personSlug]);
+      await cleanupSq006Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("authenticated admin can edit a person from the person editor page", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed person editor tests",
+    );
+
+    const nonce = `${Date.now()}-${test.info().workerIndex}`;
+    const email = `sq006-e2e+edit-${nonce}@example.test`;
+    const personName = `SQ006 E2E Edit ${nonce}`;
+    const personSlug = `sq006-e2e-edit-${nonce}`;
+    const renamedPersonName = `SQ006 E2E Updated ${nonce}`;
+    const renamedPersonSlug = `sq006-e2e-updated-${nonce}`;
+
+    await cleanupSq006Account(email);
+    await cleanupSq006People([personSlug, renamedPersonSlug]);
+
+    try {
+      const { personId, row } = await createSq006AdminPerson({
+        email,
+        page,
+        personName,
+      });
+
+      await row.getByRole("link", { name: /^edit$/i }).click();
+      await page.getByLabel(/display name/i).fill(renamedPersonName);
+      await page.getByRole("button", { name: /^save person$/i }).click();
+
+      await expect(page.getByText(/person saved/i)).toBeVisible();
+      await expect(
+        page.getByRole("heading", { name: renamedPersonName }),
+      ).toBeVisible();
+      await expect(page.getByText(renamedPersonSlug)).toBeVisible();
+      await expect(page.getByText(personId)).toBeVisible();
+      await expect(page).toHaveURL(new RegExp(`/admin/people/${personId}$`));
+
+      await page.getByRole("link", { name: /^back to admin$/i }).click();
+      await expect(page).toHaveURL(/\/admin$/);
+      const renamedRow = page.getByRole("row").filter({
+        hasText: renamedPersonName,
+      });
+      await expect(renamedRow).toBeVisible();
+      await expect(renamedRow).toContainText(renamedPersonSlug);
+      await expect(renamedRow).toContainText(personId);
+
+      const summary = await getSq006PersonSummary(renamedPersonSlug);
+      expect(summary?.personId).toBe(personId);
+      expect(summary?.displayName).toBe(renamedPersonName);
+    } finally {
+      await cleanupSq006People([personSlug, renamedPersonSlug]);
+      await cleanupSq006Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("person editor validation is recoverable", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed person editor tests",
+    );
+
+    const nonce = `${Date.now()}-${test.info().workerIndex}`;
+    const email = `sq006-e2e+validation-${nonce}@example.test`;
+    const personName = `SQ006 E2E Validation ${nonce}`;
+    const personSlug = `sq006-e2e-validation-${nonce}`;
+    const duplicateName = `SQ006 E2E Duplicate ${nonce}`;
+    const duplicateSlug = `sq006-e2e-duplicate-${nonce}`;
+    const recoveredName = `SQ006 E2E Recovered ${nonce}`;
+    const recoveredSlug = `sq006-e2e-recovered-${nonce}`;
+
+    await cleanupSq006Account(email);
+    await cleanupSq006People([personSlug, duplicateSlug, recoveredSlug]);
+
+    try {
+      const { row } = await createSq006AdminPerson({
+        email,
+        page,
+        personName,
+      });
+
+      await page.getByLabel(/person name/i).fill(duplicateName);
+      await page.getByRole("button", { name: /^add person$/i }).click();
+      await expect(
+        page.getByRole("row").filter({ hasText: duplicateName }),
+      ).toBeVisible();
+
+      await row.getByRole("link", { name: /^edit$/i }).click();
+      await page.getByLabel(/display name/i).fill("   ");
+      await page.getByRole("button", { name: /^save person$/i }).click();
+      await expect(page.getByText(/enter a person name/i)).toBeVisible();
+      await expect(page).toHaveURL(/\/admin\/people\//);
+
+      await page.getByLabel(/display name/i).fill(duplicateName);
+      await expect(page.getByText(/enter a person name/i)).not.toBeVisible();
+      await page.getByRole("button", { name: /^save person$/i }).click();
+      await expect(page.locator("#person-editor-error")).toContainText(
+        /already exists/i,
+      );
+
+      await page.getByLabel(/display name/i).fill(recoveredName);
+      await expect(page.locator("#person-editor-error")).not.toBeVisible();
+      await page.getByRole("button", { name: /^save person$/i }).click();
+      await expect(page.getByText(/person saved/i)).toBeVisible();
+      await expect(
+        page.getByRole("heading", { name: recoveredName }),
+      ).toBeVisible();
+    } finally {
+      await cleanupSq006People([personSlug, duplicateSlug, recoveredSlug]);
+      await cleanupSq006Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("direct person editor access works for admins", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed person editor tests",
+    );
+
+    const nonce = `${Date.now()}-${test.info().workerIndex}`;
+    const email = `sq006-e2e+direct-${nonce}@example.test`;
+    const personName = `SQ006 E2E Direct ${nonce}`;
+    const personSlug = `sq006-e2e-direct-${nonce}`;
+
+    await cleanupSq006Account(email);
+    await cleanupSq006People([personSlug]);
+
+    try {
+      const { personId } = await createSq006AdminPerson({
+        email,
+        page,
+        personName,
+      });
+
+      await page.goto(`/admin/people/${personId}`);
+
+      await expect(page).toHaveURL(new RegExp(`/admin/people/${personId}$`));
+      await expect(
+        page.getByRole("heading", { name: personName }),
+      ).toBeVisible();
+      await expect(page.getByLabel(/display name/i)).toHaveValue(personName);
+    } finally {
+      await cleanupSq006People([personSlug]);
+      await cleanupSq006Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("person editor unavailable states do not expose person details", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed person editor tests",
+    );
+
+    const nonce = `${Date.now()}-${test.info().workerIndex}`;
+    const email = `sq006-e2e+unavailable-${nonce}@example.test`;
+    const archivedName = `SQ006 E2E Archived ${nonce}`;
+    const archivedSlug = `sq006-e2e-archived-${nonce}`;
+    const deletedName = `SQ006 E2E Deleted ${nonce}`;
+    const deletedSlug = `sq006-e2e-deleted-${nonce}`;
+
+    await cleanupSq006Account(email);
+    await cleanupSq006People([archivedSlug, deletedSlug]);
+
+    try {
+      const archivedPerson = await createSq006AdminPerson({
+        email,
+        page,
+        personName: archivedName,
+      });
+      await page.goto("/admin");
+      await page.getByLabel(/person name/i).fill(deletedName);
+      await page.getByRole("button", { name: /^add person$/i }).click();
+      const deletedRow = page.getByRole("row").filter({ hasText: deletedName });
+      await expect(deletedRow).toBeVisible();
+      const deletedPersonId = (await deletedRow.locator("td").nth(2).textContent())
+        ?.trim();
+      expect(deletedPersonId).toBeTruthy();
+
+      await cleanupSq006People([archivedSlug]);
+      await deleteSq006People([deletedSlug]);
+
+      await page.goto(`/admin/people/${archivedPerson.personId}`);
+      await expect(
+        page.getByRole("heading", { name: /person unavailable/i }),
+      ).toBeVisible();
+      await expect(page.getByText(archivedName)).not.toBeVisible();
+      await expect(page.getByText(archivedSlug)).not.toBeVisible();
+
+      await page.goto(`/admin/people/${deletedPersonId}`);
+      await expect(
+        page.getByRole("heading", { name: /person unavailable/i }),
+      ).toBeVisible();
+      await expect(page.getByText(deletedName)).not.toBeVisible();
+      await expect(page.getByText(deletedSlug)).not.toBeVisible();
+    } finally {
+      await cleanupSq006People([archivedSlug, deletedSlug]);
+      await cleanupSq006Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("malformed person editor URL is recoverable for admins", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed person editor tests",
+    );
+
+    const nonce = `${Date.now()}-${test.info().workerIndex}`;
+    const email = `sq006-e2e+malformed-${nonce}@example.test`;
+
+    await cleanupSq006Account(email);
+
+    try {
+      await createPasswordAccount(page, email);
+      await markSq006Admin(email);
+
+      await page.goto("/admin/people/not-a-person-id");
+
+      await expect(
+        page.getByRole("heading", { name: /person unavailable/i }),
+      ).toBeVisible();
+      await expect(page.getByLabel(/display name/i)).not.toBeVisible();
+      await page.getByRole("link", { name: /^back to admin$/i }).click();
+      await expect(page).toHaveURL(/\/admin$/);
+    } finally {
+      await cleanupSq006Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("non-admin cannot open a person editor", async ({ context, page }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed person editor tests",
+    );
+
+    const nonce = `${Date.now()}-${test.info().workerIndex}`;
+    const adminEmail = `sq006-e2e+admin-owner-${nonce}@example.test`;
+    const nonAdminEmail = `sq006-e2e+non-admin-${nonce}@example.test`;
+    const personName = `SQ006 E2E Hidden ${nonce}`;
+    const personSlug = `sq006-e2e-hidden-${nonce}`;
+
+    await cleanupSq006Account(adminEmail);
+    await cleanupSq006Account(nonAdminEmail);
+    await cleanupSq006People([personSlug]);
+
+    try {
+      const { personId } = await createSq006AdminPerson({
+        email: adminEmail,
+        page,
+        personName,
+      });
+      await clearBrowserAuth({ context, page });
+
+      await createPasswordAccount(page, nonAdminEmail);
+      await page.goto(`/admin/people/${personId}`);
+
+      await expect(
+        page.getByRole("heading", { name: /access denied|not authorized/i }),
+      ).toBeVisible();
+      await expect(page.getByText(personName)).not.toBeVisible();
+      await expect(page.getByText(personSlug)).not.toBeVisible();
+      await expect(page.getByText(personId)).not.toBeVisible();
+      await expect(page.getByLabel(/display name/i)).not.toBeVisible();
+    } finally {
+      await cleanupSq006People([personSlug]);
+      await cleanupSq006Account(adminEmail);
+      await cleanupSq006Account(nonAdminEmail);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
+  test("unauthenticated person editor route redirects to sign-in", async ({
+    page,
+  }) => {
+    await page.goto("/admin/people/j000000000000000000000000x");
 
     await expect(page).toHaveURL(/\/signin$/);
     await expect(

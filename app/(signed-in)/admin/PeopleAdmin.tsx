@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { useAction, useMutation, useQuery } from "convex/react";
+import Link from "next/link";
 import { ChangeEvent, FormEvent, useState } from "react";
 
 type PendingAction =
@@ -635,15 +636,22 @@ export function PeopleAdmin() {
                             </Button>
                           </>
                         ) : (
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="outline"
-                            disabled={hasPendingAction}
-                            onClick={() => startRename(person)}
-                          >
-                            Rename
-                          </Button>
+                          <>
+                            <Button asChild size="sm" variant="outline">
+                              <Link href={`/admin/people/${person._id}`}>
+                                Edit
+                              </Link>
+                            </Button>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              disabled={hasPendingAction}
+                              onClick={() => startRename(person)}
+                            >
+                              Rename
+                            </Button>
+                          </>
                         )}
 
                         {isConfirmingRemoval ? (

@@ -1,8 +1,8 @@
 ---
 id: SQ-006
-status: planned
+status: in_progress
 created: 2026-06-11
-modified: 2026-06-11
+modified: 2026-06-12
 last_verified:
 ---
 
@@ -35,52 +35,53 @@ so that I can open a dedicated Person editor page for that Person.
 
 | Path | Role | Recheck Trigger |
 |---|---|---|
-| `app/(signed-in)/admin/people/[personId]/page.tsx` | Planned primary | Recheck when the admin Person editor route, dynamic route params, or direct editor navigation changes. |
-| `app/(signed-in)/admin/people/[personId]/PersonEditor.tsx` | Planned primary | Recheck when Person editor loading, form state, save behavior, validation, or not-found/access states change. |
-| `app/(signed-in)/admin/PeopleAdmin.tsx` | Planned primary | Recheck when admin People rows, clickable Person affordances, row actions, or dashboard-to-editor navigation changes. |
-| `convex/people.ts` | Planned primary | Recheck when admin Person detail queries, editable Person mutation contracts, missing/archived handling, or server-side admin checks change. |
-| `convex/testAdmin.ts` | Planned supporting | Recheck when e2e setup, cleanup, admin marking, or Person detail assertions change. |
-| `convex/_generated/api.d.ts` | Planned supporting | Recheck after Convex functions or schema used by the Person editor are generated. |
-| `tests/e2e/admin-people.spec.ts` | Planned verification support | Recheck when browser coverage for dashboard-to-editor navigation, direct editor access, save validation, or admin access control changes. |
+| `TBD` | TBD | No planned implementation paths remain for the current SQ-006 editor baseline. Future editor image and quote sections are tracked by SQ-007 and SQ-008. |
 
 ## Implemented By
 
 | Path | Role | Recheck Trigger |
 |---|---|---|
-| `TBD` | TBD | No dedicated Person editor route or dashboard-to-editor behavior is implemented yet. |
+| `app/(signed-in)/admin/people/[personId]/page.tsx` | Primary | Recheck when the admin Person editor route, dynamic route params, or direct editor navigation changes. |
+| `app/(signed-in)/admin/people/[personId]/PersonEditor.tsx` | Primary | Recheck when Person editor loading, form state, save behavior, validation, not-found/access states, or save feedback changes. |
+| `app/(signed-in)/admin/people/[personId]/error.tsx` | Supporting | Recheck when malformed Person editor URLs, route-level editor failures, or generic unavailable states change. |
+| `app/(signed-in)/admin/PeopleAdmin.tsx` | Primary | Recheck when admin People rows, clickable Person affordances, row actions, or dashboard-to-editor navigation changes. |
+| `convex/people.ts` | Primary | Recheck when admin Person detail queries, editable Person mutation contracts, missing/archived handling, or server-side admin checks change. |
+| `convex/testAdmin.ts` | Supporting | Recheck when SQ-006 e2e setup, cleanup, admin marking, or Person detail assertions change. |
+| `tests/e2e/admin-people.spec.ts` | Primary | Recheck when browser coverage for dashboard-to-editor navigation, direct editor access, save validation, or admin access control changes. |
 
 ## Planned Verification
 
 | Type | Test / Scenario | Proves | Status |
 |---|---|---|---|
-| Automated | `tests/e2e/admin-people.spec.ts` - `authenticated admin can open a person editor from the admin dashboard` | A flagged admin can create or find a Person on `/admin`, click the Person affordance, land on the stable editor URL, and see the selected Person identity. | Planned |
-| Automated | `tests/e2e/admin-people.spec.ts` - `authenticated admin can edit a person from the person editor page` | The editor page can save supported Person edits, preserve the Person id, show updated fields, and keep the dashboard list consistent after navigating back. | Planned |
-| Automated | `tests/e2e/admin-people.spec.ts` - `person editor validation is recoverable` | Empty or duplicate display-name edits show recoverable feedback without leaving the editor page or corrupting the Person record. | Planned |
-| Automated | `tests/e2e/admin-people.spec.ts` - `direct person editor access works for admins` | A flagged admin can open a valid editor URL directly and see the same Person editor state without first visiting `/admin`. | Planned |
-| Automated | `tests/e2e/admin-people.spec.ts` - `non-admin cannot open a person editor` | Authenticated non-admin users cannot see Person editor controls or selected Person data. | Planned |
-| Automated | `tests/e2e/admin-people.spec.ts` - `unauthenticated person editor route redirects to sign-in` | Unauthenticated users who open a Person editor URL are redirected to `/signin`. | Planned |
-| Manual | Local app with Convex and Next.js running; sign in as a seeded or flagged admin, open `/admin`, click a Person, edit the display name, and return to the dashboard. | The live admin workflow navigates to the editor, persists the edit, and keeps the Person identity stable across the dashboard and editor. | Planned |
+| Manual | Local app with Convex and Next.js running; sign in as a seeded or flagged admin, open `/admin`, click a Person, edit the display name, and return to the dashboard. | The live admin workflow navigates to the editor, persists the edit, and keeps the Person identity stable across the dashboard and editor. | Optional manual smoke |
 
 ## Verified By
 
 | Type | Test / Scenario | Proves | Status |
 |---|---|---|---|
-| `TBD` | `TBD` | No passing SQ-006 verification exists yet. | Not run |
+| Automated | `tests/e2e/admin-people.spec.ts` / `authenticated admin can open a person editor from the admin dashboard` | A flagged admin can create a Person on `/admin`, click the editor affordance, land on the stable editor URL, and see the selected Person name, slug, and id. | Passing |
+| Automated | `tests/e2e/admin-people.spec.ts` / `authenticated admin can edit a person from the person editor page` | The editor page can save a display-name edit, preserve the Person id, show save feedback and updated slug/name, and keep the dashboard list consistent after navigating back. | Passing |
+| Automated | `tests/e2e/admin-people.spec.ts` / `person editor validation is recoverable` | Empty and duplicate display-name edits show recoverable inline feedback without leaving the editor page, then a valid edit succeeds. | Passing |
+| Automated | `tests/e2e/admin-people.spec.ts` / `direct person editor access works for admins` | A flagged admin can open a valid editor URL directly and see the selected Person editor state without first visiting `/admin`. | Passing |
+| Automated | `tests/e2e/admin-people.spec.ts` / `person editor unavailable states do not expose person details` | Archived and deleted SQ-006 test People show a generic unavailable state without exposing the Person name or slug. | Passing |
+| Automated | `tests/e2e/admin-people.spec.ts` / `malformed person editor URL is recoverable for admins` | A signed-in admin who opens an invalid Person editor URL sees a generic unavailable state and can return to `/admin` without a route crash. | Passing |
+| Automated | `tests/e2e/admin-people.spec.ts` / `non-admin cannot open a person editor` | Authenticated non-admin users see an access-denied state and do not see the selected Person name, slug, id, or editor controls. | Passing |
+| Automated | `tests/e2e/admin-people.spec.ts` / `unauthenticated person editor route redirects to sign-in` | Unauthenticated users who open a Person editor URL are redirected to `/signin`. | Passing |
+| Automated | `tests/e2e/admin-people.spec.ts` / full SQ-004, SQ-005, and SQ-006 admin People suite | SQ-006 did not regress People add, rename, remove, validation, image upload, image replacement, non-admin denial, or unauthenticated admin protections. | Passing |
 
 ## Verification Gaps
 
-- The current admin People surface supports inline People management on `/admin`, but there is no dedicated Person editor route yet.
-- Dashboard-to-editor click navigation is not implemented or verified.
-- Direct admin access to a Person editor URL is not implemented or verified.
-- Person editor save, validation, missing-record, archived-record, non-admin, and unauthenticated states are not implemented or verified.
+- No required SQ-006 verification gaps remain for the current editor baseline.
 
 ## Notes
 
 - This story introduces a dedicated editor page as the durable place for future Person-focused admin work.
-- The initial editor should reuse the existing Person identity and rename behavior rather than changing the data model without evidence.
-- The editor route should use the Convex `people` document id as the stable route identifier unless implementation discovers a stronger local convention.
+- promotion_pending: verified after explicit user confirmation; required editor verification has passed and no required verification gaps remain.
+- The initial editor reuses the existing Person identity and `renameForAdmin` behavior rather than changing the data model.
+- The editor route uses the Convex `people` document id as the stable route identifier.
 - If the editor URL later needs a slug for readability, the id should remain the stable lookup key or the plan should add redirect handling for renamed People.
-- Person image controls from SQ-005 may remain on the existing People list during the first implementation slice; moving or duplicating those controls into the editor should be explicit and should not broaden this story unless needed for a coherent editor page.
+- Person image controls from SQ-005 remain on the existing People list during this implementation slice; moving or duplicating those controls into the editor is left to SQ-007.
+- The SQ-006 security review found no editor route/data-leak blocker. It did flag the existing public `convex/testAdmin.ts` helper pattern as a deployment hardening risk if `TEST_ADMIN_HELPERS_ENABLED=true` is ever enabled outside a test/dev deployment.
 - Planning signal: Next.js for App Router dynamic route conventions and async route params.
 - Planning signal: Convex for admin Person detail query, mutation validators, generated API types, and server-trusted authorization.
 - Planning signal: frontend_developer for dashboard row affordances, editor page layout, form states, and navigation.

@@ -1,20 +1,20 @@
 ---
 id: SQ-001
-status: verified
+status: archived
 created: 2026-06-10
 modified: 2026-06-11
-last_verified: 2026-06-11
+archived: 2026-06-11
 ---
 
-# Upgrade Next.js And Convex Baseline
+# Archived Task History: Upgrade Next.js And Convex Baseline
 
-## Story
+## Archived Classification
 
-As a developer working on So Quotable,
-I want the app upgraded to the latest compatible Next.js and Convex stack,
-so that future feature work starts from a current, supported framework baseline.
+SQ-001 is preserved as historical implementation and verification record for a dependency/framework upgrade. Under the current Story-Driven Development doctrine, it should be treated as task, ADR, and repository history rather than an active user-path Story or durable behavior contract.
 
-## Acceptance Criteria
+Do not use this file as current acceptance criteria for user behavior. Future dependency upgrades, scaffold changes, CI/CD work, or infrastructure maintenance should be tracked with normal plans, tasks, ADRs, commits, or release notes unless they codify a meaningful user path.
+
+## Historical Completion Criteria
 
 - The application uses the latest stable compatible versions of Next.js and Convex available at implementation time.
 - Related framework packages are reviewed and updated as needed, including React, React DOM, `eslint-config-next`, and `@convex-dev/auth`.
@@ -23,7 +23,7 @@ so that future feature work starts from a current, supported framework baseline.
 - Dependency changes are captured in both `package.json` and `package-lock.json`.
 - Any package intentionally held below latest is documented in `Notes` with the compatibility reason.
 
-## Implemented By
+## Historical Files Touched
 
 Primary:
 
@@ -51,7 +51,7 @@ Supporting:
 - `convex/messages.ts`
 - `convex/_generated/ai/guidelines.md`
 
-## Verified By
+## Historical Verification
 
 | Type | Test / Scenario | Proves | Status |
 |---|---|---|---|
@@ -63,12 +63,13 @@ Supporting:
 | Manual | Local app with Convex and Next.js running; open unauthenticated `/product`. | The upgraded route protection redirects unauthenticated product access to `/signin`. | Passing locally on 2026-06-10 |
 | Browser smoke | Local app with Convex and Next.js running; create a password account, reach `/generator`, then open `/product`. | Authenticated product routes still load after sign-in. | Passing locally on 2026-06-11 |
 
-## Verification Gaps
+## Historical Verification Gaps
 
 - None remaining.
 
 ## Notes
 
+- Archived on 2026-06-11 because this file records dependency/framework upgrade history, not an active user path. Keep it for traceability, but do not include it in active Story-Driven Development behavior contracts.
 - Current scaffold versions before this story: Next.js `15.5.7`, React `19.2.1`, React DOM `19.2.1`, `eslint-config-next` `15.1.3`, `@convex-dev/auth` `0.0.77`, and `convex` declared as `^1.17.4`.
 - Latest npm versions checked on 2026-06-10: Next.js `16.2.9`, React `19.2.7`, React DOM `19.2.7`, `eslint-config-next` `16.2.9`, `@convex-dev/auth` `0.0.94`, and Convex `1.41.0`.
 - During planning, `package-lock.json` resolved Convex to `1.41.0` while `package.json` declared `^1.17.4`; the implementation made the manifest explicit.
