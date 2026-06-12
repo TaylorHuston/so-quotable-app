@@ -53,6 +53,9 @@ so that I can manage the Person's source imagery without returning to the dashbo
 
 | Path | Role | Recheck Trigger |
 |---|---|---|
+| `app/(signed-in)/admin/people/[personId]/PersonEditor.tsx` | Editor image UI | Recheck when Person editor image section, upload controls, delete controls, confirmation, or image states change. |
+| `app/(signed-in)/admin/personImageUpload.ts` | Shared browser upload policy | Recheck when client-side image validation, source dimension checks, or normalization behavior changes. |
+| `app/(signed-in)/admin/PeopleAdmin.tsx` | Existing inline image UI consumer | Recheck when shared upload helper behavior changes or inline SQ-005 image controls need to stay consistent with editor image state. |
 | `convex/personImages.ts` | Backend image contract | Recheck when admin image listing, upload metadata linking, deletion, primary image handling, storage cleanup, or server-trusted admin authorization changes. |
 | `convex/testAdmin.ts` | E2E helper support | Recheck when SQ-007 account cleanup, admin flagging, test Person cleanup, or image summary assertions change. |
 
@@ -74,13 +77,15 @@ so that I can manage the Person's source imagery without returning to the dashbo
 |---|---|---|---|
 | Automated | `npx convex dev --once` | Convex accepts the SQ-007 image list/delete functions and test helper exports. | Passed 2026-06-12 |
 | Automated | `npm run lint` | The SQ-007 backend and helper changes satisfy the project ESLint rules. | Passed 2026-06-12 |
+| Automated | `npm run build` | Next.js compiles the editor image upload UI, shared upload helper, and route tree. | Passed 2026-06-12 |
 
 ## Verification Gaps
 
 - The dedicated Person editor page exists through verified SQ-006 behavior.
-- Person image upload currently exists only in the inline `/admin` People list flow from SQ-005, not in the Person editor page.
+- Person image upload exists in the inline `/admin` People list flow from SQ-005 and in the Person editor page through a shared browser upload policy helper.
 - Person image listing and deletion backend functions exist, but they are not wired into the Person editor UI yet.
-- Editor image upload, delete controls, confirmation, validation, non-admin, and unauthenticated browser states are not implemented or verified.
+- Editor image delete controls, confirmation, validation, non-admin, and unauthenticated browser states are not implemented or verified.
+- Editor image upload has lint/build coverage but not browser-level upload proof yet.
 
 ## Notes
 

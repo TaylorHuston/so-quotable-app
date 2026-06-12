@@ -240,13 +240,14 @@
       "status": "planned",
       "path": "docs/stories/SQ-007-admin-person-editor-images.md",
       "implemented_by": [
+        "app/(signed-in)/admin/people/[personId]/PersonEditor.tsx",
+        "app/(signed-in)/admin/PeopleAdmin.tsx",
+        "app/(signed-in)/admin/personImageUpload.ts",
         "convex/personImages.ts",
         "convex/testAdmin.ts"
       ],
       "planned_by": [
         "app/(signed-in)/admin/people/[personId]/page.tsx",
-        "app/(signed-in)/admin/people/[personId]/PersonEditor.tsx",
-        "app/(signed-in)/admin/PeopleAdmin.tsx",
         "convex/_generated/api.d.ts",
         "convex/people.ts",
         "convex/schema.ts",
@@ -431,7 +432,7 @@
         "title": "Admin Person Editor Images",
         "status": "planned",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
-        "role": "planned"
+        "role": "implemented"
       },
       {
         "story_id": "SQ-008",
@@ -468,7 +469,16 @@
         "title": "Admin Person Editor Images",
         "status": "planned",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
-        "role": "planned"
+        "role": "implemented"
+      }
+    ],
+    "app/(signed-in)/admin/personImageUpload.ts": [
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "implemented"
       }
     ],
     "app/(signed-in)/generator/page.tsx": [
