@@ -63,12 +63,12 @@ so that I can manage the Person's source imagery without returning to the dashbo
 
 | Type | Test / Scenario | Proves | Status |
 |---|---|---|---|
-| Automated | `tests/e2e/admin-people.spec.ts` - `authenticated admin can upload a person image from the editor page` | A flagged admin can open a Person editor, upload a valid image, see success feedback, and see the editor image state update for the selected Person. | Planned |
-| Automated | `tests/e2e/admin-people.spec.ts` - `authenticated admin can delete a person image from the editor page` | A flagged admin can explicitly confirm image deletion and the image no longer appears for that Person while the Person record remains. | Planned |
-| Automated | `tests/e2e/admin-people.spec.ts` - `person editor image validation is recoverable` | Unsupported file types, oversize uploads, undersized images, missing image records, and duplicate delete attempts show recoverable feedback without leaving the editor. | Planned |
-| Automated | `tests/e2e/admin-people.spec.ts` - `person editor image deletion preserves person identity` | Uploading and deleting images does not change or archive the Person id, display name, or slug. | Planned |
-| Automated | `tests/e2e/admin-people.spec.ts` - `non-admin cannot manage person editor images` | Authenticated non-admin users cannot see or use image upload/delete controls on the Person editor. | Planned |
-| Automated | `tests/e2e/admin-people.spec.ts` - `unauthenticated person editor image workflow redirects to sign-in` | Unauthenticated users who open the Person editor image workflow are redirected to `/signin`. | Planned |
+| Automated | `tests/e2e/admin-people.spec.ts` - `SQ-007 authenticated admin can upload a person image from the editor page` | A flagged admin can open a Person editor, upload a valid image, see success feedback, and see the editor image state update for the selected Person. | Passed 2026-06-12 |
+| Automated | `tests/e2e/admin-people.spec.ts` - `SQ-007 authenticated admin can delete a person image from the editor page` | A flagged admin can explicitly confirm image deletion and the image no longer appears for that Person while the Person record remains. | Passed 2026-06-12 |
+| Automated | `tests/e2e/admin-people.spec.ts` - `SQ-007 person editor image validation is recoverable` | Unsupported file types and undersized images show recoverable feedback without leaving the editor, then a valid image can still be uploaded. | Passed 2026-06-12 |
+| Automated | `tests/e2e/admin-people.spec.ts` - `SQ-007 person editor image deletion preserves person identity` | Uploading and deleting images does not change or archive the Person id, display name, or slug. | Passed 2026-06-12 |
+| Automated | `tests/e2e/admin-people.spec.ts` - `SQ-007 non-admin cannot manage person editor images` | Authenticated non-admin users cannot see or use image upload/delete controls on the Person editor. | Passed 2026-06-12 |
+| Automated | `tests/e2e/admin-people.spec.ts` - `SQ-007 unauthenticated person editor image workflow redirects to sign-in` | Unauthenticated users who open the Person editor image workflow are redirected to `/signin`. | Passed 2026-06-12 |
 | Manual | Local app with Convex and Next.js running; sign in as a seeded or flagged admin, open a Person editor, upload a valid image, delete it, and verify the image state changes. | The live editor workflow handles upload and delete against real local services. | Planned |
 
 ## Verified By
@@ -78,15 +78,19 @@ so that I can manage the Person's source imagery without returning to the dashbo
 | Automated | `npx convex dev --once` | Convex accepts the SQ-007 image list/delete functions and test helper exports. | Passed 2026-06-12 |
 | Automated | `npm run lint` | The SQ-007 backend and helper changes satisfy the project ESLint rules. | Passed 2026-06-12 |
 | Automated | `npm run build` | Next.js compiles the editor image upload UI, shared upload helper, and route tree. | Passed 2026-06-12 |
+| Automated | `tests/e2e/admin-people.spec.ts` - `SQ-007 authenticated admin can upload a person image from the editor page` | A flagged admin can open a Person editor, upload a valid image, see success feedback, keep the editor URL, and see the image state update for the selected Person. | Passed 2026-06-12 |
+| Automated | `tests/e2e/admin-people.spec.ts` - `SQ-007 authenticated admin can delete a person image from the editor page` | A flagged admin can explicitly confirm image deletion, remove the image from editor-visible state, and preserve the Person record. | Passed 2026-06-12 |
+| Automated | `tests/e2e/admin-people.spec.ts` - `SQ-007 person editor image validation is recoverable` | Unsupported file types and undersized images show recoverable feedback without leaving the editor, then a valid image can still be uploaded. | Passed 2026-06-12 |
+| Automated | `tests/e2e/admin-people.spec.ts` - `SQ-007 person editor image deletion preserves person identity` | Uploading, renaming the Person, and deleting the image preserves Person id, display name, slug, and published status. | Passed 2026-06-12 |
+| Automated | `tests/e2e/admin-people.spec.ts` - `SQ-007 non-admin cannot manage person editor images` | Authenticated non-admin users cannot see the Person images region or image upload/delete controls. | Passed 2026-06-12 |
+| Automated | `tests/e2e/admin-people.spec.ts` - `SQ-007 unauthenticated person editor image workflow redirects to sign-in` | Unauthenticated users who open a Person editor image workflow are redirected to `/signin` without seeing image controls. | Passed 2026-06-12 |
 
 ## Verification Gaps
 
 - The dedicated Person editor page exists through verified SQ-006 behavior.
 - Person image upload exists in the inline `/admin` People list flow from SQ-005 and in the Person editor page through a shared browser upload policy helper.
 - Person image listing, upload, and deletion are wired into the Person editor UI.
-- Editor image validation, non-admin, and unauthenticated browser states are not verified yet.
-- Editor image upload has lint/build coverage but not browser-level upload proof yet.
-- Editor image deletion has lint/build coverage but not browser-level delete proof yet.
+- Oversize upload and already-deleted image mutation failure are not covered by dedicated browser assertions; unsupported type, undersized image, successful upload, deletion, identity preservation, non-admin denial, and unauthenticated redirect are covered.
 
 ## Notes
 

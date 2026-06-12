@@ -253,23 +253,23 @@
         "convex/schema.ts",
         "tests/e2e/admin-people.spec.ts"
       ],
-      "verification_paths": [],
-      "verification_routes": [],
-      "verification_entries": [],
-      "planned_verification_paths": [
+      "verification_paths": [
         "tests/e2e/admin-people.spec.ts"
       ],
-      "planned_verification_routes": [
+      "verification_routes": [
         "/signin"
       ],
-      "planned_verification_entries": [
-        "authenticated admin can delete a person image from the editor page",
-        "authenticated admin can upload a person image from the editor page",
-        "non-admin cannot manage person editor images",
-        "person editor image deletion preserves person identity",
-        "person editor image validation is recoverable",
-        "unauthenticated person editor image workflow redirects to sign-in"
-      ]
+      "verification_entries": [
+        "SQ-007 authenticated admin can delete a person image from the editor page",
+        "SQ-007 authenticated admin can upload a person image from the editor page",
+        "SQ-007 non-admin cannot manage person editor images",
+        "SQ-007 person editor image deletion preserves person identity",
+        "SQ-007 person editor image validation is recoverable",
+        "SQ-007 unauthenticated person editor image workflow redirects to sign-in"
+      ],
+      "planned_verification_paths": [],
+      "planned_verification_routes": [],
+      "planned_verification_entries": []
     },
     {
       "id": "SQ-008",
@@ -1037,7 +1037,7 @@
         "title": "Admin Person Editor Images",
         "status": "planned",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
-        "role": "planned-verification"
+        "role": "verified"
       },
       {
         "story_id": "SQ-008",
@@ -1136,7 +1136,7 @@
         "title": "Admin Person Editor Images",
         "status": "planned",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
-        "role": "planned-verification"
+        "role": "verified"
       },
       {
         "story_id": "SQ-008",
@@ -1229,15 +1229,6 @@
         "role": "verified"
       }
     ],
-    "authenticated admin can delete a person image from the editor page": [
-      {
-        "story_id": "SQ-007",
-        "title": "Admin Person Editor Images",
-        "status": "planned",
-        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
-        "role": "planned-verification"
-      }
-    ],
     "authenticated admin can edit a person from the person editor page": [
       {
         "story_id": "SQ-006",
@@ -1254,15 +1245,6 @@
         "status": "verified",
         "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "verified"
-      }
-    ],
-    "authenticated admin can upload a person image from the editor page": [
-      {
-        "story_id": "SQ-007",
-        "title": "Admin Person Editor Images",
-        "status": "planned",
-        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
-        "role": "planned-verification"
       }
     ],
     "authenticated admin can upload a valid person image": [
@@ -1400,15 +1382,6 @@
         "role": "verified"
       }
     ],
-    "non-admin cannot manage person editor images": [
-      {
-        "story_id": "SQ-007",
-        "title": "Admin Person Editor Images",
-        "status": "planned",
-        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
-        "role": "planned-verification"
-      }
-    ],
     "non-admin cannot manage person editor quotes": [
       {
         "story_id": "SQ-008",
@@ -1452,24 +1425,6 @@
         "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
-      }
-    ],
-    "person editor image deletion preserves person identity": [
-      {
-        "story_id": "SQ-007",
-        "title": "Admin Person Editor Images",
-        "status": "planned",
-        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
-        "role": "planned-verification"
-      }
-    ],
-    "person editor image validation is recoverable": [
-      {
-        "story_id": "SQ-007",
-        "title": "Admin Person Editor Images",
-        "status": "planned",
-        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
-        "role": "planned-verification"
       }
     ],
     "person editor quote attribution survives person rename": [
@@ -1571,6 +1526,60 @@
         "role": "verified"
       }
     ],
+    "SQ-007 authenticated admin can delete a person image from the editor page": [
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "verified"
+      }
+    ],
+    "SQ-007 authenticated admin can upload a person image from the editor page": [
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "verified"
+      }
+    ],
+    "SQ-007 non-admin cannot manage person editor images": [
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "verified"
+      }
+    ],
+    "SQ-007 person editor image deletion preserves person identity": [
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "verified"
+      }
+    ],
+    "SQ-007 person editor image validation is recoverable": [
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "verified"
+      }
+    ],
+    "SQ-007 unauthenticated person editor image workflow redirects to sign-in": [
+      {
+        "story_id": "SQ-007",
+        "title": "Admin Person Editor Images",
+        "status": "planned",
+        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
+        "role": "verified"
+      }
+    ],
     "unauthenticated admin people route redirects to sign-in": [
       {
         "story_id": "SQ-004",
@@ -1596,15 +1605,6 @@
         "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
-      }
-    ],
-    "unauthenticated person editor image workflow redirects to sign-in": [
-      {
-        "story_id": "SQ-007",
-        "title": "Admin Person Editor Images",
-        "status": "planned",
-        "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
-        "role": "planned-verification"
       }
     ],
     "unauthenticated person editor quote workflow redirects to sign-in": [
