@@ -204,6 +204,7 @@
       "status": "in_progress",
       "path": "docs/stories/SQ-006-admin-open-person-editor.md",
       "implemented_by": [
+        "app/(signed-in)/admin/people/[personId]/error.tsx",
         "app/(signed-in)/admin/people/[personId]/page.tsx",
         "app/(signed-in)/admin/people/[personId]/PersonEditor.tsx",
         "app/(signed-in)/admin/PeopleAdmin.tsx",
@@ -223,6 +224,7 @@
         "authenticated admin can edit a person from the person editor page",
         "authenticated admin can open a person editor from the admin dashboard",
         "direct person editor access works for admins",
+        "malformed person editor URL is recoverable for admins",
         "non-admin cannot open a person editor",
         "person editor unavailable states do not expose person details",
         "person editor validation is recoverable",
@@ -380,6 +382,15 @@
         "title": "Admin Manage People",
         "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
+        "role": "implemented"
+      }
+    ],
+    "app/(signed-in)/admin/people/[personId]/error.tsx": [
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "implemented"
       }
     ],
@@ -1357,6 +1368,15 @@
         "title": "Create Account From Homepage",
         "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
+        "role": "verified"
+      }
+    ],
+    "malformed person editor URL is recoverable for admins": [
+      {
+        "story_id": "SQ-006",
+        "title": "Admin Open Person Editor",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-006-admin-open-person-editor.md",
         "role": "verified"
       }
     ],

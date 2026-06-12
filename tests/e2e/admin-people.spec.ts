@@ -768,6 +768,38 @@ test.describe("SQ-006 admin person editor", () => {
     }
   });
 
+  test("malformed person editor URL is recoverable for admins", async ({
+    context,
+    page,
+  }) => {
+    test.skip(
+      !convexUrl,
+      "NEXT_PUBLIC_CONVEX_URL is required for provider-backed person editor tests",
+    );
+
+    const nonce = `${Date.now()}-${test.info().workerIndex}`;
+    const email = `sq006-e2e+malformed-${nonce}@example.test`;
+
+    await cleanupSq006Account(email);
+
+    try {
+      await createPasswordAccount(page, email);
+      await markSq006Admin(email);
+
+      await page.goto("/admin/people/not-a-person-id");
+
+      await expect(
+        page.getByRole("heading", { name: /person unavailable/i }),
+      ).toBeVisible();
+      await expect(page.getByLabel(/display name/i)).not.toBeVisible();
+      await page.getByRole("link", { name: /^back to admin$/i }).click();
+      await expect(page).toHaveURL(/\/admin$/);
+    } finally {
+      await cleanupSq006Account(email);
+      await clearBrowserAuth({ context, page });
+    }
+  });
+
   test("non-admin cannot open a person editor", async ({ context, page }) => {
     test.skip(
       !convexUrl,

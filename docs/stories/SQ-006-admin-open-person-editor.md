@@ -43,6 +43,7 @@ so that I can open a dedicated Person editor page for that Person.
 |---|---|---|
 | `app/(signed-in)/admin/people/[personId]/page.tsx` | Primary | Recheck when the admin Person editor route, dynamic route params, or direct editor navigation changes. |
 | `app/(signed-in)/admin/people/[personId]/PersonEditor.tsx` | Primary | Recheck when Person editor loading, form state, save behavior, validation, not-found/access states, or save feedback changes. |
+| `app/(signed-in)/admin/people/[personId]/error.tsx` | Supporting | Recheck when malformed Person editor URLs, route-level editor failures, or generic unavailable states change. |
 | `app/(signed-in)/admin/PeopleAdmin.tsx` | Primary | Recheck when admin People rows, clickable Person affordances, row actions, or dashboard-to-editor navigation changes. |
 | `convex/people.ts` | Primary | Recheck when admin Person detail queries, editable Person mutation contracts, missing/archived handling, or server-side admin checks change. |
 | `convex/testAdmin.ts` | Supporting | Recheck when SQ-006 e2e setup, cleanup, admin marking, or Person detail assertions change. |
@@ -63,6 +64,7 @@ so that I can open a dedicated Person editor page for that Person.
 | Automated | `tests/e2e/admin-people.spec.ts` / `person editor validation is recoverable` | Empty and duplicate display-name edits show recoverable inline feedback without leaving the editor page, then a valid edit succeeds. | Passing |
 | Automated | `tests/e2e/admin-people.spec.ts` / `direct person editor access works for admins` | A flagged admin can open a valid editor URL directly and see the selected Person editor state without first visiting `/admin`. | Passing |
 | Automated | `tests/e2e/admin-people.spec.ts` / `person editor unavailable states do not expose person details` | Archived and deleted SQ-006 test People show a generic unavailable state without exposing the Person name or slug. | Passing |
+| Automated | `tests/e2e/admin-people.spec.ts` / `malformed person editor URL is recoverable for admins` | A signed-in admin who opens an invalid Person editor URL sees a generic unavailable state and can return to `/admin` without a route crash. | Passing |
 | Automated | `tests/e2e/admin-people.spec.ts` / `non-admin cannot open a person editor` | Authenticated non-admin users see an access-denied state and do not see the selected Person name, slug, id, or editor controls. | Passing |
 | Automated | `tests/e2e/admin-people.spec.ts` / `unauthenticated person editor route redirects to sign-in` | Unauthenticated users who open a Person editor URL are redirected to `/signin`. | Passing |
 | Automated | `tests/e2e/admin-people.spec.ts` / full SQ-004, SQ-005, and SQ-006 admin People suite | SQ-006 did not regress People add, rename, remove, validation, image upload, image replacement, non-admin denial, or unauthenticated admin protections. | Passing |
