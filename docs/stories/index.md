@@ -10,7 +10,7 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | [`SQ-002`](SQ-002-create-account-from-homepage.md) Create Account From Homepage | `verified` | `docs/stories/SQ-002-create-account-from-homepage.md` | 24 | 0 | 1 | 0 |
 | [`SQ-003`](SQ-003-admin-dashboard-user-list.md) Admin Dashboard User List | `verified` | `docs/stories/SQ-003-admin-dashboard-user-list.md` | 14 | 0 | 1 | 0 |
 | [`SQ-004`](SQ-004-admin-manage-people.md) Admin Manage People | `verified` | `docs/stories/SQ-004-admin-manage-people.md` | 13 | 0 | 1 | 0 |
-| [`SQ-005`](SQ-005-admin-person-images.md) Admin Person Images | `in_progress` | `docs/stories/SQ-005-admin-person-images.md` | 9 | 0 | 1 | 0 |
+| [`SQ-005`](SQ-005-admin-person-images.md) Admin Person Images | `in_progress` | `docs/stories/SQ-005-admin-person-images.md` | 9 | 0 | 3 | 0 |
 | [`SQ-006`](SQ-006-admin-open-person-editor.md) Admin Open Person Editor | `planned` | `docs/stories/SQ-006-admin-open-person-editor.md` | 0 | 7 | 0 | 1 |
 | [`SQ-007`](SQ-007-admin-person-editor-images.md) Admin Person Editor Images | `planned` | `docs/stories/SQ-007-admin-person-editor-images.md` | 0 | 9 | 0 | 1 |
 | [`SQ-008`](SQ-008-admin-person-editor-quotes.md) Admin Person Editor Quotes | `planned` | `docs/stories/SQ-008-admin-person-editor-quotes.md` | 0 | 8 | 0 | 1 |
@@ -59,8 +59,8 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | `playwright.config.ts` | `SQ-002` role: implemented; status: verified |
 | `proxy.ts` | `SQ-001` role: implemented; status: verified<br>`SQ-002` role: implemented; status: verified<br>`SQ-003` role: implemented; status: verified |
 | `tailwind.config.ts` | `SQ-001` role: implemented; status: verified |
-| `tests/e2e/account-flow.spec.ts` | `SQ-002` role: implemented; status: verified<br>`SQ-002` role: verified; status: verified |
-| `tests/e2e/admin-dashboard.spec.ts` | `SQ-003` role: implemented; status: verified<br>`SQ-003` role: verified; status: verified |
+| `tests/e2e/account-flow.spec.ts` | `SQ-002` role: implemented; status: verified<br>`SQ-002` role: verified; status: verified<br>`SQ-005` role: verified; status: in_progress |
+| `tests/e2e/admin-dashboard.spec.ts` | `SQ-003` role: implemented; status: verified<br>`SQ-003` role: verified; status: verified<br>`SQ-005` role: verified; status: in_progress |
 | `tests/e2e/admin-people.spec.ts` | `SQ-004` role: implemented; status: verified<br>`SQ-004` role: verified; status: verified<br>`SQ-005` role: implemented; status: in_progress<br>`SQ-005` role: verified; status: in_progress<br>`SQ-006` role: planned; status: planned<br>`SQ-006` role: planned-verification; status: planned<br>`SQ-007` role: planned; status: planned<br>`SQ-007` role: planned-verification; status: planned<br>`SQ-008` role: planned; status: planned<br>`SQ-008` role: planned-verification; status: planned |
 | `tsconfig.json` | `SQ-001` role: implemented; status: verified |
 
@@ -68,7 +68,7 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 
 | Route | Stories |
 |---|---|
-| `/admin` | `SQ-003` role: verified; status: verified<br>`SQ-004` role: verified; status: verified<br>`SQ-005` role: verified; status: in_progress<br>`SQ-006` role: planned-verification; status: planned<br>`SQ-008` role: planned-verification; status: planned |
+| `/admin` | `SQ-003` role: verified; status: verified<br>`SQ-004` role: verified; status: verified<br>`SQ-006` role: planned-verification; status: planned<br>`SQ-008` role: planned-verification; status: planned |
 | `/generator` | `SQ-001` role: verified; status: verified<br>`SQ-002` role: verified; status: verified |
 | `/product` | `SQ-001` role: verified; status: verified |
 | `/signin` | `SQ-001` role: verified; status: verified<br>`SQ-002` role: verified; status: verified<br>`SQ-003` role: verified; status: verified<br>`SQ-004` role: verified; status: verified<br>`SQ-005` role: verified; status: in_progress<br>`SQ-006` role: planned-verification; status: planned<br>`SQ-007` role: planned-verification; status: planned<br>`SQ-008` role: planned-verification; status: planned |

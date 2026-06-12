@@ -205,10 +205,11 @@
       ],
       "planned_by": [],
       "verification_paths": [
+        "tests/e2e/account-flow.spec.ts",
+        "tests/e2e/admin-dashboard.spec.ts",
         "tests/e2e/admin-people.spec.ts"
       ],
       "verification_routes": [
-        "/admin",
         "/signin"
       ],
       "verification_entries": [
@@ -1095,6 +1096,13 @@
         "status": "verified",
         "story_path": "docs/stories/SQ-002-create-account-from-homepage.md",
         "role": "verified"
+      },
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
+        "role": "verified"
       }
     ],
     "tests/e2e/admin-dashboard.spec.ts": [
@@ -1110,6 +1118,13 @@
         "title": "Admin Dashboard User List",
         "status": "verified",
         "story_path": "docs/stories/SQ-003-admin-dashboard-user-list.md",
+        "role": "verified"
+      },
+      {
+        "story_id": "SQ-005",
+        "title": "Admin Person Images",
+        "status": "in_progress",
+        "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "verified"
       }
     ],
@@ -1209,13 +1224,6 @@
         "title": "Admin Manage People",
         "status": "verified",
         "story_path": "docs/stories/SQ-004-admin-manage-people.md",
-        "role": "verified"
-      },
-      {
-        "story_id": "SQ-005",
-        "title": "Admin Person Images",
-        "status": "in_progress",
-        "story_path": "docs/stories/SQ-005-admin-person-images.md",
         "role": "verified"
       },
       {

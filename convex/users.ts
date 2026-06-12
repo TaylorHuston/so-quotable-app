@@ -1,6 +1,12 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { v } from "convex/values";
-import { mutation, query, type MutationCtx, type QueryCtx } from "./_generated/server";
+import {
+  internalQuery,
+  mutation,
+  query,
+  type MutationCtx,
+  type QueryCtx,
+} from "./_generated/server";
 
 const defaultAdminUserLimit = 50;
 const maxAdminUserLimit = 100;
@@ -133,5 +139,16 @@ export const claimConfiguredAdmin = mutation({
     }
 
     return toPublicUser(updatedUser);
+  },
+});
+
+export const currentAdminForInternal = internalQuery({
+  args: {},
+  handler: async (ctx) => {
+    const user = await requireAdmin(ctx);
+
+    return {
+      _id: user._id,
+    };
   },
 });

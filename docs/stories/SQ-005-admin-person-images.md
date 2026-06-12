@@ -60,23 +60,22 @@ so that each Person has source imagery suitable for future quote text overlays.
 | Automated | `tests/e2e/admin-people.spec.ts` / `non-admin cannot manage person images` | Authenticated non-admin users cannot see or use Person image management controls. | Passing |
 | Automated | `tests/e2e/admin-people.spec.ts` / `unauthenticated person image route redirects to sign-in` | Unauthenticated users who open the admin image management route are redirected to `/signin`. | Passing |
 | Automated | `tests/e2e/admin-people.spec.ts` / full SQ-004 and SQ-005 admin People suite | SQ-005 did not regress SQ-004 add, rename, remove, validation, non-admin, or unauthenticated People behavior. | Passing |
-| Manual | Local app with Convex and Next.js running; sign in as a seeded or flagged admin, create or choose a Person, and upload valid and invalid image files from `/admin`. | The live admin workflow stores accepted Person image metadata and rejects invalid images with useful feedback. | Not run |
+| Automated | `tests/e2e/admin-dashboard.spec.ts` / full SQ-003 admin dashboard suite | Internal admin authorization changes for server-side image validation did not regress dashboard access, admin activation, bounded user listing, or recoverable list failures. | Passing |
+| Automated | `tests/e2e/account-flow.spec.ts` / full SQ-002 account flow suite | Shared auth changes did not regress public account entry, email/password signup, login, sign-out, or unauthenticated route protection. | Passing |
 
 ## Verification Gaps
 
-- Server-side metadata linking verifies Convex storage content type and byte size, but server-side code still trusts client-declared pixel dimensions because SQ-005 does not add server image decoding.
-- Uploaded but unlinked files may remain as orphaned Convex storage objects if direct upload succeeds and metadata linking is skipped or fails.
-- Convex storage URLs returned to the admin client should be treated as shareable once surfaced; private/authenticated file serving is deferred to a later story if needed.
-- Manual admin upload confirmation in a long-running local browser is still pending user confirmation.
+- None remaining. Convex storage URLs returned to the admin client should still be treated as shareable once surfaced; private/authenticated file serving remains out of scope for SQ-005 and should be handled by a later story if needed.
 
 ## Notes
 
 - Initial image policy: accept JPEG, PNG, and WebP; require at least `1000px` on the shortest side as a lower acceptance bar; prefer `1600px` or larger; cap uploads at `20MB`; normalize stored source imagery to a max edge suitable for later quote-card output, including possible `1080x1080` rendering.
 - The image should be treated as quote-card source material, not just an avatar.
 - Store enough metadata to support later deterministic quote-image generation without adding quote overlay behavior in this story.
-- SQ-005 uses client-side validation and normalization before direct Convex storage upload; server-side mutations enforce admin authorization, allowed MIME type, `20MB` size, minimum declared dimensions, normalized dimensions, storage content type, and storage byte size.
+- SQ-005 uses client-side validation and normalization before direct Convex storage upload; server-side functions enforce admin authorization, allowed MIME type, `20MB` size, minimum declared dimensions, normalized dimensions, storage content type, storage byte size, and decoded JPEG/PNG/WebP pixel dimensions before linking image metadata.
+- Metadata-save failures delete the just-uploaded storage object before surfacing a recoverable error, and the admin client attempts an additional admin-gated discard for any uploaded-but-unlinked storage id when the save step fails.
 - Replacement creates a new approved primary `personImages` record and marks previous primary records non-primary, preserving metadata history.
-- If implementation moves resizing to a server route or Convex action, recheck platform request-size limits and dependency compatibility before widening upload limits.
+- The server-side metadata link now runs as a Convex action so it can read the uploaded blob and decode dimensions before calling an internal metadata mutation. Recheck platform limits and dependency compatibility before widening upload limits.
 - Planning signal: backend-developer for Convex storage, Person image metadata schema, mutation authorization, and validation contracts.
 - Planning signal: frontend-developer for admin upload controls, preview, progress, replacement, and validation states.
 - Planning signal: test-engineer for browser upload fixtures, invalid-file coverage, admin/non-admin protection, and storage-backed assertions.

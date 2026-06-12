@@ -385,6 +385,7 @@ export const cleanupSq005TestPeople = mutation({
     assertTestAdminHelpersEnabled();
     let archivedPeople = 0;
     let deletedImageRecords = 0;
+    let deletedStoredImages = 0;
 
     for (const slug of args.slugs) {
       assertSq005PersonSlug(slug);
@@ -401,6 +402,11 @@ export const cleanupSq005TestPeople = mutation({
           .take(50);
 
         for (const personImage of personImages) {
+          if (personImage.storageId !== undefined) {
+            await ctx.storage.delete(personImage.storageId);
+            deletedStoredImages += 1;
+          }
+
           await ctx.db.delete(personImage._id);
           deletedImageRecords += 1;
         }
@@ -410,7 +416,7 @@ export const cleanupSq005TestPeople = mutation({
       }
     }
 
-    return { archivedPeople, deletedImageRecords };
+    return { archivedPeople, deletedImageRecords, deletedStoredImages };
   },
 });
 
