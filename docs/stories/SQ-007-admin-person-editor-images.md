@@ -83,9 +83,10 @@ so that I can manage the Person's source imagery without returning to the dashbo
 
 - The dedicated Person editor page exists through verified SQ-006 behavior.
 - Person image upload exists in the inline `/admin` People list flow from SQ-005 and in the Person editor page through a shared browser upload policy helper.
-- Person image listing and deletion backend functions exist, but they are not wired into the Person editor UI yet.
-- Editor image delete controls, confirmation, validation, non-admin, and unauthenticated browser states are not implemented or verified.
+- Person image listing, upload, and deletion are wired into the Person editor UI.
+- Editor image validation, non-admin, and unauthenticated browser states are not verified yet.
 - Editor image upload has lint/build coverage but not browser-level upload proof yet.
+- Editor image deletion has lint/build coverage but not browser-level delete proof yet.
 
 ## Notes
 

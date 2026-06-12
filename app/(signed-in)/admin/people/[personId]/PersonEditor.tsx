@@ -116,6 +116,7 @@ function EditablePersonEditor({ person }: { person: EditablePerson }) {
   const discardUnlinkedUpload = useMutation(
     api.personImages.discardUnlinkedUploadForAdmin,
   );
+  const deleteImage = useMutation(api.personImages.deleteForAdmin);
   const saveUploadedImage = useAction(api.personImages.saveUploadedForAdmin);
   const [displayName, setDisplayName] = useState(person.displayName);
   const [formError, setFormError] = useState<string | null>(null);
@@ -127,6 +128,10 @@ function EditablePersonEditor({ person }: { person: EditablePerson }) {
     status: null,
   });
   const [isUploading, setIsUploading] = useState(false);
+  const [confirmingDeleteId, setConfirmingDeleteId] =
+    useState<Id<"personImages"> | null>(null);
+  const [deletingImageId, setDeletingImageId] =
+    useState<Id<"personImages"> | null>(null);
   const primaryImage =
     personImages?.find((personImage) => personImage.isPrimary) ?? null;
   const imageStatusId = "person-editor-image-status";
@@ -269,6 +274,37 @@ function EditablePersonEditor({ person }: { person: EditablePerson }) {
     }
   }
 
+  async function removeImage(personImageId: Id<"personImages">) {
+    if (deletingImageId !== null) {
+      return;
+    }
+
+    setDeletingImageId(personImageId);
+    setImageState({
+      error: null,
+      status: "Deleting image...",
+    });
+
+    try {
+      await deleteImage({
+        personId: person._id,
+        personImageId,
+      });
+      setConfirmingDeleteId(null);
+      setImageState({
+        error: null,
+        status: "Image deleted.",
+      });
+    } catch (error) {
+      setImageState({
+        error: getErrorMessage(error),
+        status: null,
+      });
+    } finally {
+      setDeletingImageId(null);
+    }
+  }
+
   return (
     <section
       aria-labelledby="person-editor-heading"
@@ -387,7 +423,7 @@ function EditablePersonEditor({ person }: { person: EditablePerson }) {
               {personImages.map((personImage) => (
                 <li
                   key={personImage._id}
-                  className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2 max-[640px]:items-start"
+                  className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2 max-[640px]:grid"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium">
@@ -399,6 +435,53 @@ function EditablePersonEditor({ person }: { person: EditablePerson }) {
                         ? `${personImage.width} x ${personImage.height}`
                         : "Dimensions unavailable"}
                     </p>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-end gap-2 max-[640px]:justify-start">
+                    {confirmingDeleteId === personImage._id ? (
+                      <>
+                        <span className="text-xs text-muted-foreground">
+                          Confirm deletion?
+                        </span>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="destructive"
+                          disabled={deletingImageId !== null || isUploading}
+                          onClick={() => removeImage(personImage._id)}
+                        >
+                          {deletingImageId === personImage._id
+                            ? "Deleting..."
+                            : "Confirm Delete"}
+                        </Button>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          disabled={deletingImageId !== null}
+                          onClick={() => setConfirmingDeleteId(null)}
+                        >
+                          Cancel
+                        </Button>
+                      </>
+                    ) : (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        disabled={deletingImageId !== null || isUploading}
+                        onClick={() => {
+                          setConfirmingDeleteId(personImage._id);
+                          setImageState({
+                            error: null,
+                            status: `Confirm deletion for ${
+                              personImage.originalFileName ?? "Person image"
+                            }.`,
+                          });
+                        }}
+                      >
+                        Delete
+                      </Button>
+                    )}
                   </div>
                 </li>
               ))}
