@@ -12,7 +12,7 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | [`SQ-004`](SQ-004-admin-manage-people.md) Admin Manage People | `verified` | `docs/stories/SQ-004-admin-manage-people.md` | 13 | 0 | 1 | 0 |
 | [`SQ-005`](SQ-005-admin-person-images.md) Admin Person Images | `verified` | `docs/stories/SQ-005-admin-person-images.md` | 10 | 0 | 3 | 0 |
 | [`SQ-006`](SQ-006-admin-open-person-editor.md) Admin Open Person Editor | `verified` | `docs/stories/SQ-006-admin-open-person-editor.md` | 7 | 0 | 1 | 0 |
-| [`SQ-007`](SQ-007-admin-person-editor-images.md) Admin Person Editor Images | `planned` | `docs/stories/SQ-007-admin-person-editor-images.md` | 0 | 9 | 0 | 1 |
+| [`SQ-007`](SQ-007-admin-person-editor-images.md) Admin Person Editor Images | `planned` | `docs/stories/SQ-007-admin-person-editor-images.md` | 2 | 7 | 0 | 1 |
 | [`SQ-008`](SQ-008-admin-person-editor-quotes.md) Admin Person Editor Quotes | `planned` | `docs/stories/SQ-008-admin-person-editor-quotes.md` | 0 | 8 | 0 | 1 |
 
 ## File To Stories
@@ -44,10 +44,10 @@ Generated from canonical story files. Do not edit by hand; update `docs/stories/
 | `convex/http.ts` | `SQ-002` role: implemented; status: verified |
 | `convex/imageDimensions.ts` | `SQ-005` role: implemented; status: verified |
 | `convex/people.ts` | `SQ-004` role: implemented; status: verified<br>`SQ-005` role: implemented; status: verified<br>`SQ-006` role: implemented; status: verified<br>`SQ-007` role: planned; status: planned<br>`SQ-008` role: planned; status: planned |
-| `convex/personImages.ts` | `SQ-005` role: implemented; status: verified<br>`SQ-007` role: planned; status: planned |
+| `convex/personImages.ts` | `SQ-005` role: implemented; status: verified<br>`SQ-007` role: implemented; status: planned |
 | `convex/quotes.ts` | `SQ-008` role: planned; status: planned |
 | `convex/schema.ts` | `SQ-002` role: implemented; status: verified<br>`SQ-003` role: implemented; status: verified<br>`SQ-004` role: implemented; status: verified<br>`SQ-005` role: implemented; status: verified<br>`SQ-007` role: planned; status: planned<br>`SQ-008` role: planned; status: planned |
-| `convex/testAdmin.ts` | `SQ-003` role: implemented; status: verified<br>`SQ-004` role: implemented; status: verified<br>`SQ-005` role: implemented; status: verified<br>`SQ-006` role: implemented; status: verified<br>`SQ-007` role: planned; status: planned<br>`SQ-008` role: planned; status: planned |
+| `convex/testAdmin.ts` | `SQ-003` role: implemented; status: verified<br>`SQ-004` role: implemented; status: verified<br>`SQ-005` role: implemented; status: verified<br>`SQ-006` role: implemented; status: verified<br>`SQ-007` role: implemented; status: planned<br>`SQ-008` role: planned; status: planned |
 | `convex/testAuthCleanup.ts` | `SQ-002` role: implemented; status: verified |
 | `convex/users.ts` | `SQ-002` role: implemented; status: verified<br>`SQ-003` role: implemented; status: verified<br>`SQ-004` role: implemented; status: verified<br>`SQ-005` role: implemented; status: verified |
 | `docs/admin-operations.md` | `SQ-003` role: implemented; status: verified |

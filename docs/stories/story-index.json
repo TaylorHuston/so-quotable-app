@@ -239,16 +239,17 @@
       "title": "Admin Person Editor Images",
       "status": "planned",
       "path": "docs/stories/SQ-007-admin-person-editor-images.md",
-      "implemented_by": [],
+      "implemented_by": [
+        "convex/personImages.ts",
+        "convex/testAdmin.ts"
+      ],
       "planned_by": [
         "app/(signed-in)/admin/people/[personId]/page.tsx",
         "app/(signed-in)/admin/people/[personId]/PersonEditor.tsx",
         "app/(signed-in)/admin/PeopleAdmin.tsx",
         "convex/_generated/api.d.ts",
         "convex/people.ts",
-        "convex/personImages.ts",
         "convex/schema.ts",
-        "convex/testAdmin.ts",
         "tests/e2e/admin-people.spec.ts"
       ],
       "verification_paths": [],
@@ -734,7 +735,7 @@
         "title": "Admin Person Editor Images",
         "status": "planned",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
-        "role": "planned"
+        "role": "implemented"
       }
     ],
     "convex/quotes.ts": [
@@ -824,7 +825,7 @@
         "title": "Admin Person Editor Images",
         "status": "planned",
         "story_path": "docs/stories/SQ-007-admin-person-editor-images.md",
-        "role": "planned"
+        "role": "implemented"
       },
       {
         "story_id": "SQ-008",

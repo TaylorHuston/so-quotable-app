@@ -206,6 +206,60 @@ export const getPrimaryForAdmin = query({
   },
 });
 
+export const listForAdmin = query({
+  args: {
+    personId: v.id("people"),
+  },
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx);
+    await getActivePerson(ctx, args.personId);
+
+    const personImages = await ctx.db
+      .query("personImages")
+      .withIndex("by_personId", (q) => q.eq("personId", args.personId))
+      .order("desc")
+      .take(50);
+
+    return await Promise.all(
+      personImages.map((personImage) =>
+        toAdminPersonImageWithUrl(ctx, personImage),
+      ),
+    );
+  },
+});
+
+export const deleteForAdmin = mutation({
+  args: {
+    personId: v.id("people"),
+    personImageId: v.id("personImages"),
+  },
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx);
+    await getActivePerson(ctx, args.personId);
+
+    const personImage = await ctx.db.get(args.personImageId);
+    if (personImage === null) {
+      throw new Error("Person image was not found.");
+    }
+
+    if (personImage.personId !== args.personId) {
+      throw new Error("Person image does not belong to this Person.");
+    }
+
+    if (personImage.storageId !== undefined) {
+      await ctx.storage.delete(personImage.storageId);
+    }
+
+    await ctx.db.delete(personImage._id);
+
+    return {
+      deleted: true,
+      deletedImageId: personImage._id,
+      wasPrimary: personImage.isPrimary === true,
+    };
+  },
+});
+
 export const saveUploadedForAdmin = action({
   args: {
     personId: v.id("people"),

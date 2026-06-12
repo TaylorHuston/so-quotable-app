@@ -53,7 +53,8 @@ so that I can manage the Person's source imagery without returning to the dashbo
 
 | Path | Role | Recheck Trigger |
 |---|---|---|
-| `TBD` | TBD | No Person editor image upload/delete behavior is implemented yet. Existing SQ-005 upload/replace support is dashboard-list behavior, not editor-page image management. |
+| `convex/personImages.ts` | Backend image contract | Recheck when admin image listing, upload metadata linking, deletion, primary image handling, storage cleanup, or server-trusted admin authorization changes. |
+| `convex/testAdmin.ts` | E2E helper support | Recheck when SQ-007 account cleanup, admin flagging, test Person cleanup, or image summary assertions change. |
 
 ## Planned Verification
 
@@ -71,20 +72,21 @@ so that I can manage the Person's source imagery without returning to the dashbo
 
 | Type | Test / Scenario | Proves | Status |
 |---|---|---|---|
-| `TBD` | `TBD` | No passing SQ-007 verification exists yet. | Not run |
+| Automated | `npx convex dev --once` | Convex accepts the SQ-007 image list/delete functions and test helper exports. | Passed 2026-06-12 |
+| Automated | `npm run lint` | The SQ-007 backend and helper changes satisfy the project ESLint rules. | Passed 2026-06-12 |
 
 ## Verification Gaps
 
 - The dedicated Person editor page exists through verified SQ-006 behavior.
 - Person image upload currently exists only in the inline `/admin` People list flow from SQ-005, not in the Person editor page.
-- Person image deletion is not implemented or verified.
-- Editor image listing, upload, delete, confirmation, validation, non-admin, and unauthenticated states are not implemented or verified.
+- Person image listing and deletion backend functions exist, but they are not wired into the Person editor UI yet.
+- Editor image upload, delete controls, confirmation, validation, non-admin, and unauthenticated browser states are not implemented or verified.
 
 ## Notes
 
 - SQ-007 should reuse SQ-005's upload policy unless the user explicitly asks to change image validation or normalization rules.
 - SQ-007 depends on the verified SQ-006 Person editor route.
-- Deletion should remove the image from the admin-visible Person image set. Whether storage bytes are deleted immediately or image metadata is soft-deleted should be decided during implementation and captured in this story if it affects user-visible behavior or audit history.
+- Deletion hard-deletes the Person image metadata and deletes the associated Convex storage object when present; the Person record is not deleted or archived.
 - If the app keeps historical non-primary image records, the editor should make the admin-visible deletion result clear without corrupting audit metadata.
 - Planning signal: Convex for image listing, delete mutation, storage cleanup, primary image state, validators, and server-trusted admin authorization.
 - Planning signal: Next.js for integration with the planned Person editor route.
